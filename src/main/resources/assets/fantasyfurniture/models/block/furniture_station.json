@@ -1,9 +1,7 @@
 {
-	"credit": "Made with Blockbench",
-	"texture_size": [64, 64],
 	"textures": {
-		"furniture_station": "fantasyfurniture:block/models/furniture_station",
-		"particle": "fantasyfurniture:block/particles/furniture_station"
+		"furniture_station": "fantasyfurniture:block/furniture_station/furniture_station",
+		"particle": "fantasyfurniture:block/furniture_station/particle"
 	},
 	"elements": [
 		{
