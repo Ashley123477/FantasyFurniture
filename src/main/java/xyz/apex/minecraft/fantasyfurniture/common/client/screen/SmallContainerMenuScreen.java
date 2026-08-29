@@ -1,7 +1,9 @@
 package xyz.apex.minecraft.fantasyfurniture.common.client.screen;
 
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Inventory;
+import xyz.apex.minecraft.fantasyfurniture.internal.core.InternalCore;
 import xyz.apex.minecraft.fantasyfurniture.internal.lib.PhysicalSide;
 import xyz.apex.minecraft.fantasyfurniture.internal.lib.SideOnly;
 import xyz.apex.minecraft.fantasyfurniture.internal.lib.menu.SimpleContainerMenuScreen;
@@ -10,8 +12,26 @@ import xyz.apex.minecraft.fantasyfurniture.common.menu.SmallContainerMenu;
 @SideOnly(PhysicalSide.CLIENT)
 public final class SmallContainerMenuScreen extends SimpleContainerMenuScreen<SmallContainerMenu>
 {
+    private static final ResourceLocation SPRITE_SMALL_STORAGE = ResourceLocation.fromNamespaceAndPath(InternalCore.ID, "container/small_storage/background");
+
     public SmallContainerMenuScreen(SmallContainerMenu menu, Inventory playerInventory, Component title)
     {
         super(menu, playerInventory, title);
+    }
+
+    @Override
+    protected void init()
+    {
+        super.init();
+
+        // draw the restored 1.20.2 small storage texture 1:1; its baked slot
+        // positions match the menu slot coordinates
+        setFrameSize(176, 166);
+    }
+
+    @Override
+    protected ResourceLocation backgroundSprite()
+    {
+        return SPRITE_SMALL_STORAGE;
     }
 }

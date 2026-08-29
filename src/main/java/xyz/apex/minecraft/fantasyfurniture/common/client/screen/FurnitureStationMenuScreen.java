@@ -16,6 +16,7 @@ import xyz.apex.minecraft.fantasyfurniture.common.menu.FurnitureStationMenu;
 @SideOnly(PhysicalSide.CLIENT)
 public final class FurnitureStationMenuScreen extends SimpleContainerMenuScreen<FurnitureStationMenu>
 {
+    public static final ResourceLocation SPRITE_BACKGROUND_STATION = ResourceLocation.fromNamespaceAndPath(FantasyFurniture.ID, "container/furniture_station/background");
     public static final ResourceLocation SPRITE_RECIPE = ResourceLocation.fromNamespaceAndPath(FantasyFurniture.ID, "container/furniture_station/recipe");
     public static final ResourceLocation SPRITE_RECIPE_BACKGROUND = ResourceLocation.fromNamespaceAndPath(FantasyFurniture.ID, "container/furniture_station/recipe_background");
     public static final ResourceLocation SPRITE_RECIPE_HIGHLIGHTED = ResourceLocation.fromNamespaceAndPath(FantasyFurniture.ID, "container/furniture_station/recipe_highlighted");
@@ -59,7 +60,17 @@ public final class FurnitureStationMenuScreen extends SimpleContainerMenuScreen<
     {
         super.init();
 
+        // draw the restored 1.20.2 station texture 1:1 (the 176x222 frame; the
+        // recipe UI and scroller are separate sprites)
+        setFrameSize(176, 222);
+
         updatePositions();
+    }
+
+    @Override
+    protected ResourceLocation backgroundSprite()
+    {
+        return SPRITE_BACKGROUND_STATION;
     }
 
     private void updatePositions()
