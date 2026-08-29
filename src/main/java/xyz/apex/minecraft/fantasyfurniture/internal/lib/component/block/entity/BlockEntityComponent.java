@@ -3,6 +3,7 @@ package xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.entity;
 import com.google.errorprone.annotations.DoNotCall;
 import com.google.errorprone.annotations.ForOverride;
 import net.minecraft.core.Direction;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -48,11 +49,11 @@ public sealed interface BlockEntityComponent permits BaseBlockEntityComponent
     // region: Events
     @DoNotCall
     @ForOverride
-    void serializeInto(CompoundTag tag, boolean forNetwork);
+    void serializeInto(CompoundTag tag, boolean forNetwork, HolderLookup.Provider registries);
 
     @DoNotCall
     @ForOverride
-    void deserializeFrom(CompoundTag tag, boolean fromNetwork);
+    void deserializeFrom(CompoundTag tag, boolean fromNetwork, HolderLookup.Provider registries);
 
     @DoNotCall
     @ForOverride

@@ -7,6 +7,7 @@ import net.minecraft.client.gui.screens.recipebook.AbstractFurnaceRecipeBookComp
 import net.minecraft.client.gui.screens.recipebook.SmeltingRecipeBookComponent;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
@@ -309,9 +310,9 @@ public final class FurnaceBlockEntityComponent extends BaseContainerBlockEntityC
     }
 
     @Override
-    public void deserializeFrom(CompoundTag tag, boolean fromNetwork)
+    public void deserializeFrom(CompoundTag tag, boolean fromNetwork, HolderLookup.Provider registries)
     {
-        super.deserializeFrom(tag, fromNetwork);
+        super.deserializeFrom(tag, fromNetwork, registries);
 
         litTime = tag.getShort("BurnTime");
         cookingProgress = tag.getShort("CookTime");
@@ -324,9 +325,9 @@ public final class FurnaceBlockEntityComponent extends BaseContainerBlockEntityC
     }
 
     @Override
-    public void serializeInto(CompoundTag tag, boolean forNetwork)
+    public void serializeInto(CompoundTag tag, boolean forNetwork, HolderLookup.Provider registries)
     {
-        super.serializeInto(tag, forNetwork);
+        super.serializeInto(tag, forNetwork, registries);
 
         tag.putShort("BurnTime", (short) litTime);
         tag.putShort("CookTime", (short) cookingProgress);

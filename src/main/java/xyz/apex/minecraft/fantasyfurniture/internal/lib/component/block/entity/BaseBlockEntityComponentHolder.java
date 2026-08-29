@@ -9,6 +9,7 @@ import com.google.errorprone.annotations.ForOverride;
 import com.google.errorprone.annotations.OverridingMethodsMustInvokeSuper;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
@@ -137,9 +138,9 @@ public non-sealed class BaseBlockEntityComponentHolder extends BaseBlockEntity i
 
     // region: Events
     @Override
-    protected void serializeInto(CompoundTag tag, boolean forNetwork)
+    protected void serializeInto(CompoundTag tag, boolean forNetwork, HolderLookup.Provider registries)
     {
-        super.serializeInto(tag, forNetwork);
+        super.serializeInto(tag, forNetwork, registries);
 
         // serialize components after inheritors
         // we dont want them to mess with the data
@@ -147,7 +148,7 @@ public non-sealed class BaseBlockEntityComponentHolder extends BaseBlockEntity i
 
         componentRegistry.forEach((componentType, component) -> {
             var componentTag = new CompoundTag();
-            component.serializeInto(componentTag, forNetwork);
+            component.serializeInto(componentTag, forNetwork, registries);
 
             if(!componentTag.isEmpty())
                 componentsTag.put(componentType.registryName().toString(), componentTag);
@@ -157,7 +158,7 @@ public non-sealed class BaseBlockEntityComponentHolder extends BaseBlockEntity i
     }
 
     @Override
-    protected void deserializeFrom(CompoundTag tag, boolean fromNetwork)
+    protected void deserializeFrom(CompoundTag tag, boolean fromNetwork, HolderLookup.Provider registries)
     {
         // deserialize components before inheritors
         // we dont want them to mess with the data
@@ -171,7 +172,7 @@ public non-sealed class BaseBlockEntityComponentHolder extends BaseBlockEntity i
                 if(componentsTag.contains(key, Tag.TAG_COMPOUND))
                 {
                     var componentTag = componentsTag.getCompound(key);
-                    component.deserializeFrom(componentTag, fromNetwork);
+                    component.deserializeFrom(componentTag, fromNetwork, registries);
                 }
             });
         }
@@ -180,7 +181,7 @@ public non-sealed class BaseBlockEntityComponentHolder extends BaseBlockEntity i
         if(tag.contains(NBT_COMPONENTS))
             tag.remove(NBT_COMPONENTS);
 
-        super.deserializeFrom(tag, fromNetwork);
+        super.deserializeFrom(tag, fromNetwork, registries);
     }
 
     @Override

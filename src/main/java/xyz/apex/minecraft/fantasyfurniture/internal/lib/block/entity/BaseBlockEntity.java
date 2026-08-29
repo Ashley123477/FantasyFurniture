@@ -20,11 +20,11 @@ public class BaseBlockEntity extends BlockEntity
         super(blockEntityType, pos, blockState);
     }
 
-    protected void deserializeFrom(CompoundTag tag, boolean fromNetwork)
+    protected void deserializeFrom(CompoundTag tag, boolean fromNetwork, HolderLookup.Provider registries)
     {
     }
 
-    protected void serializeInto(CompoundTag tag, boolean forNetwork)
+    protected void serializeInto(CompoundTag tag, boolean forNetwork, HolderLookup.Provider registries)
     {
     }
 
@@ -42,7 +42,7 @@ public class BaseBlockEntity extends BlockEntity
 
         // deserialize after super has handled everything
         // to stop inheritors from potentially modifying data
-        deserializeFrom(tag, fromNetwork);
+        deserializeFrom(tag, fromNetwork, registries);
     }
 
     @Override
@@ -50,7 +50,7 @@ public class BaseBlockEntity extends BlockEntity
     {
         // serialize before super writes any data
         // to stop inheritors from potentially modifying data
-        serializeInto(tag, false);
+        serializeInto(tag, false, registries);
 
         super.saveAdditional(tag, registries);
     }
@@ -65,7 +65,7 @@ public class BaseBlockEntity extends BlockEntity
     public final CompoundTag getUpdateTag(HolderLookup.Provider registries)
     {
         var tag = new CompoundTag();
-        serializeInto(tag, true);
+        serializeInto(tag, true, registries);
         // add network marker
         tag.putBoolean(NBT_NETWORK_MARKER, true);
         return tag;
