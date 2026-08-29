@@ -86,9 +86,19 @@ public class SimpleContainerMenuScreen<T extends AbstractContainerMenu> extends 
         renderSlotBackgrounds(graphics);
     }
 
+    /**
+     * Sprite used for the container frame background. Set screens override this
+     * with their own texture (e.g. {@code container/small_storage/background});
+     * the generic fallback is {@link #SPRITE_BACKGROUND}.
+     */
+    protected ResourceLocation backgroundSprite()
+    {
+        return SPRITE_BACKGROUND;
+    }
+
     protected void renderFrameBackground(GuiGraphics graphics)
     {
-        graphics.blitSprite(SPRITE_BACKGROUND, leftPos, topPos, imageWidth, imageHeight);
+        graphics.blitSprite(backgroundSprite(), leftPos, topPos, imageWidth, imageHeight);
     }
 
     protected void renderSlotBackgrounds(GuiGraphics graphics)
