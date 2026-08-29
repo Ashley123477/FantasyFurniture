@@ -7,14 +7,12 @@ import net.minecraft.advancements.AdvancementRequirements;
 import net.minecraft.advancements.AdvancementRewards;
 import net.minecraft.advancements.Criterion;
 import net.minecraft.advancements.critereon.RecipeUnlockedTrigger;
-import net.minecraft.data.recipes.FinishedRecipe;
 import net.minecraft.data.recipes.RecipeBuilder;
 import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.crafting.Ingredient;
-import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.level.ItemLike;
 import org.jetbrains.annotations.Nullable;
 import xyz.apex.minecraft.fantasyfurniture.common.FantasyFurniture;
@@ -71,31 +69,6 @@ public final class FurnitureStationRecipeBuilder implements RecipeBuilder
 
         criteriaMap.forEach(advancement::addCriterion);
 
-        writer.accept(new FinishedRecipeImpl(
-                recipeId,
-                new FurnitureStationRecipe(group, ingredientA, ingredientB, result, count),
-                advancement.build(recipeId.withPrefix("recipes/%s/".formatted(category.getFolderName())))
-        ));
-    }
-
-    private record FinishedRecipeImpl(ResourceLocation recipeId, FurnitureStationRecipe recipe, AdvancementHolder advancement) implements FinishedRecipe
-    {
-        @Override
-        public void serializeRecipeData(JsonObject json)
-        {
-            FurnitureStationRecipe.toJson(json, recipe);
-        }
-
-        @Override
-        public ResourceLocation id()
-        {
-            return recipeId;
-        }
-
-        @Override
-        public RecipeSerializer<?> type()
-        {
-            return FantasyFurniture.FURNITURE_STATION_RECIPE.value();
-        }
+        writer.accept(recipeId, new FurnitureStationRecipe(group, ingredientA, ingredientB, result, count), advancement.build(recipeId.withPrefix("recipes/%s/".formatted(category.getFolderName()))));
     }
 }

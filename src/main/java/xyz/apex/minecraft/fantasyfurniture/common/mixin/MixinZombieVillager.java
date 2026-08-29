@@ -5,7 +5,7 @@ import net.minecraft.world.level.block.BedBlock;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.Constant;
 import org.spongepowered.asm.mixin.injection.ModifyConstant;
-import xyz.apex.minecraft.apexcore.common.lib.component.block.BlockComponentHolder;
+import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.BlockComponentHolder;
 import xyz.apex.minecraft.fantasyfurniture.common.block.component.BedComponent;
 
 @Mixin(ZombieVillager.class)

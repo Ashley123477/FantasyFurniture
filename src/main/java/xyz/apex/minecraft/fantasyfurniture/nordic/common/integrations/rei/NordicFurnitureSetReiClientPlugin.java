@@ -6,7 +6,7 @@ import me.shedaniel.rei.api.common.util.EntryStacks;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
-import xyz.apex.minecraft.apexcore.common.lib.registry.entry.ItemEntry;
+import xyz.apex.minecraft.fantasyfurniture.internal.lib.registry.entry.ItemEntry;
 import xyz.apex.minecraft.fantasyfurniture.nordic.common.NordicFurnitureSet;
 
 public class NordicFurnitureSetReiClientPlugin implements REIClientPlugin
@@ -15,7 +15,7 @@ public class NordicFurnitureSetReiClientPlugin implements REIClientPlugin
     public void registerCollapsibleEntries(CollapsibleEntryRegistry registry)
     {
         registry.group(
-                new ResourceLocation(NordicFurnitureSet.ID, "rei_group"),
+                ResourceLocation.fromNamespaceAndPath(NordicFurnitureSet.ID, "rei_group"),
                 Component.literal("Nordic"),
                 NordicFurnitureSet.REGISTRAR
                         .getAll(Registries.ITEM)

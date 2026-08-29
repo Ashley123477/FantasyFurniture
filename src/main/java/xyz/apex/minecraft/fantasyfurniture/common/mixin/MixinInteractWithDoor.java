@@ -12,7 +12,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.LocalCapture;
-import xyz.apex.minecraft.apexcore.common.lib.component.block.BlockComponentHolder;
+import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.BlockComponentHolder;
 import xyz.apex.minecraft.fantasyfurniture.common.block.component.DoorComponent;
 
 import java.util.Iterator;

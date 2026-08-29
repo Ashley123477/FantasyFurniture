@@ -10,11 +10,11 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
-import xyz.apex.minecraft.apexcore.common.lib.component.block.BaseBlockComponent;
-import xyz.apex.minecraft.apexcore.common.lib.component.block.BlockComponentHolder;
-import xyz.apex.minecraft.apexcore.common.lib.component.block.BlockComponentType;
-import xyz.apex.minecraft.apexcore.common.lib.component.block.types.BlockComponentTypes;
-import xyz.apex.minecraft.apexcore.common.lib.component.block.types.HorizontalFacingBlockComponent;
+import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.BaseBlockComponent;
+import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.BlockComponentHolder;
+import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.BlockComponentType;
+import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.types.BlockComponentTypes;
+import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.types.HorizontalFacingBlockComponent;
 import xyz.apex.minecraft.fantasyfurniture.common.FantasyFurniture;
 import xyz.apex.minecraft.fantasyfurniture.common.block.property.ConnectionType;
 

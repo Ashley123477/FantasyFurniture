@@ -1,5 +1,6 @@
 package xyz.apex.minecraft.fantasyfurniture.common;
 
+import com.mojang.serialization.MapCodec;
 import net.minecraft.client.renderer.entity.NoopRenderer;
 import net.minecraft.core.NonNullList;
 import net.minecraft.core.RegistryAccess;
@@ -12,7 +13,7 @@ import net.minecraft.tags.EntityTypeTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.WorldlyContainer;
+import net.minecraft.world.item.crafting.SingleRecipeInput;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
@@ -26,18 +27,17 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.pathfinder.BlockPathTypes;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.Nullable;
-import xyz.apex.lib.Services;
-import xyz.apex.minecraft.apexcore.common.lib.helper.TagHelper;
-import xyz.apex.minecraft.apexcore.common.lib.registry.Registrar;
-import xyz.apex.minecraft.apexcore.common.lib.registry.entry.*;
-import xyz.apex.minecraft.apexcore.common.lib.resgen.ProviderTypes;
-import xyz.apex.minecraft.apexcore.common.lib.resgen.state.MultiVariantBuilder;
-import xyz.apex.minecraft.apexcore.common.lib.resgen.state.Variant;
+import xyz.apex.minecraft.fantasyfurniture.internal.Services;
+import xyz.apex.minecraft.fantasyfurniture.internal.lib.helper.TagHelper;
+import xyz.apex.minecraft.fantasyfurniture.internal.lib.registry.Registrar;
+import xyz.apex.minecraft.fantasyfurniture.internal.lib.registry.entry.*;
+import xyz.apex.minecraft.fantasyfurniture.internal.lib.resgen.ProviderTypes;
+import xyz.apex.minecraft.fantasyfurniture.internal.lib.resgen.state.MultiVariantBuilder;
+import xyz.apex.minecraft.fantasyfurniture.internal.lib.resgen.state.Variant;
 import xyz.apex.minecraft.fantasyfurniture.common.block.FurnitureStationBlock;
 import xyz.apex.minecraft.fantasyfurniture.common.client.screen.*;
 import xyz.apex.minecraft.fantasyfurniture.common.entity.SeatEntity;
@@ -63,7 +63,7 @@ public interface FantasyFurniture
 
     BlockEntry<FurnitureStationBlock> FURNITURE_STATION_BLOCK = furnitureStation();
     MenuEntry<FurnitureStationMenu> FURNITURE_STATION_MENU = REGISTRAR.menu(FurnitureStationMenu::forNetwork, () -> () -> FurnitureStationMenuScreen::new);
-    RecipeEntry<FurnitureStationRecipe> FURNITURE_STATION_RECIPE = REGISTRAR.recipe(FurnitureStationRecipe.CODEC, FurnitureStationRecipe::fromNetwork, FurnitureStationRecipe::toNetwork);
+    RecipeEntry<FurnitureStationRecipe> FURNITURE_STATION_RECIPE = REGISTRAR.recipe(MapCodec.assumeMapUnsafe(FurnitureStationRecipe.CODEC), FurnitureStationRecipe.STREAM_CODEC);
     Component FURNITURE_STATION_JEI_NAME = Component.translatable("gui.jei.category.furniture_station");
     TagKey<Item> FURNITURE_STATION_BINDING_AGENT = TagHelper.itemTag(ID, "binding_agent");
 
@@ -83,13 +83,12 @@ public interface FantasyFurniture
         return SeatEntity.tryStandUp(level, entity);
     }
 
-    void registerPathNodeType(Block block, BiFunction<BlockState, Boolean, @Nullable BlockPathTypes> getPathNodeType);
 
     // because forge made them none static in AbstractFurnaceBlockEntity
     // why would you do this forge?
-    boolean canBurn(WorldlyContainer container, RegistryAccess registryAccess, @Nullable RecipeHolder<?> recipe, NonNullList<ItemStack> items, int amount);
+    boolean canBurn(SingleRecipeInput input, RegistryAccess registryAccess, @Nullable RecipeHolder<?> recipe, NonNullList<ItemStack> items, int amount);
 
-    boolean burn(WorldlyContainer container, RegistryAccess registryAccess, @Nullable RecipeHolder<?> recipe, NonNullList<ItemStack> items, int amount);
+    boolean burn(SingleRecipeInput input, RegistryAccess registryAccess, @Nullable RecipeHolder<?> recipe, NonNullList<ItemStack> items, int amount);
 
     private void registerGenerators()
     {

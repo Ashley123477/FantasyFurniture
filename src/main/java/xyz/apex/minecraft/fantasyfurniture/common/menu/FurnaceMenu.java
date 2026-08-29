@@ -2,6 +2,7 @@ package xyz.apex.minecraft.fantasyfurniture.common.menu;
 
 import net.minecraft.client.gui.screens.recipebook.AbstractFurnaceRecipeBookComponent;
 import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
@@ -10,9 +11,9 @@ import net.minecraft.world.inventory.AbstractFurnaceMenu;
 import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.inventory.SimpleContainerData;
-import xyz.apex.minecraft.apexcore.common.lib.PhysicalSide;
-import xyz.apex.minecraft.apexcore.common.lib.SideOnly;
-import xyz.apex.minecraft.apexcore.common.lib.component.block.entity.BlockEntityComponentHolder;
+import xyz.apex.minecraft.fantasyfurniture.internal.lib.PhysicalSide;
+import xyz.apex.minecraft.fantasyfurniture.internal.lib.SideOnly;
+import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.entity.BlockEntityComponentHolder;
 import xyz.apex.minecraft.fantasyfurniture.common.block.entity.component.FurnaceBlockEntityComponent;
 
 public final class FurnaceMenu extends AbstractFurnaceMenu
@@ -52,7 +53,7 @@ public final class FurnaceMenu extends AbstractFurnaceMenu
         return furnace.getRecipeBookComponent();
     }
 
-    public static FurnaceMenu forNetwork(MenuType<? extends FurnaceMenu> menuType, int syncId, Inventory inventory, FriendlyByteBuf buffer)
+    public static FurnaceMenu forNetwork(MenuType<? extends FurnaceMenu> menuType, int syncId, Inventory inventory, RegistryFriendlyByteBuf buffer)
     {
         var pos = buffer.readBlockPos();
 

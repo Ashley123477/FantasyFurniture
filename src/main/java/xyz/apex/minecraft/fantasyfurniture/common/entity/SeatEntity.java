@@ -17,9 +17,9 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.PushReaction;
 import org.jetbrains.annotations.Nullable;
-import org.joml.Vector3f;
-import xyz.apex.minecraft.apexcore.common.lib.component.block.BlockComponentHolder;
-import xyz.apex.minecraft.apexcore.common.lib.helper.EntityHelper;
+import net.minecraft.world.phys.Vec3;
+import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.BlockComponentHolder;
+import xyz.apex.minecraft.fantasyfurniture.internal.lib.helper.EntityHelper;
 import xyz.apex.minecraft.fantasyfurniture.common.FantasyFurniture;
 import xyz.apex.minecraft.fantasyfurniture.common.block.component.SeatComponent;
 
@@ -87,9 +87,9 @@ public final class SeatEntity extends Entity
     }
 
     @Override
-    protected void defineSynchedData()
+    protected void defineSynchedData(SynchedEntityData.Builder builder)
     {
-        entityData.define(DATA_POS, Optional.empty());
+        builder.define(DATA_POS, Optional.empty());
     }
 
     @Override
@@ -125,11 +125,11 @@ public final class SeatEntity extends Entity
     }
 
     @Override
-    protected Vector3f getPassengerAttachmentPoint(Entity entity, EntityDimensions entityDimensions, float f)
+    protected Vec3 getPassengerAttachmentPoint(Entity entity, EntityDimensions entityDimensions, float f)
     {
-        var defaultOffset = entityDimensions.height + (entity instanceof LivingEntity living && living.isBaby() ? -.19F : -.15625F) * f;
+        var defaultOffset = entityDimensions.height() + (entity instanceof LivingEntity living && living.isBaby() ? -.19F : -.15625F) * f;
         var actualOffset = getSittingBlockComponent().map(component -> component.getSittingOffset(entity, entityDimensions, f, defaultOffset)).orElse(defaultOffset);
-        return new Vector3f(0F, actualOffset, 0F);
+        return new Vec3(0D, actualOffset, 0D);
     }
 
     public static boolean canSit(EntityType<?> entityType)

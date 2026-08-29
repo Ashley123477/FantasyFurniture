@@ -4,9 +4,9 @@ import net.minecraft.network.chat.Component;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.jetbrains.annotations.ApiStatus;
-import xyz.apex.lib.Services;
-import xyz.apex.minecraft.apexcore.common.lib.registry.Registrar;
-import xyz.apex.minecraft.apexcore.common.lib.resgen.ProviderTypes;
+import xyz.apex.minecraft.fantasyfurniture.internal.Services;
+import xyz.apex.minecraft.fantasyfurniture.internal.lib.registry.Registrar;
+import xyz.apex.minecraft.fantasyfurniture.internal.lib.resgen.ProviderTypes;
 
 @ApiStatus.NonExtendable
 public interface CompleteFurnitureSet

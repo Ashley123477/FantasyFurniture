@@ -1,16 +1,16 @@
 package xyz.apex.minecraft.fantasyfurniture.common.recipe;
 
-import com.google.gson.JsonObject;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.recipes.RecipeCategory;
-import net.minecraft.network.FriendlyByteBuf;
-import net.minecraft.util.ExtraCodecs;
-import net.minecraft.world.Container;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.crafting.CraftingInput;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeSerializer;
@@ -23,7 +23,7 @@ import xyz.apex.minecraft.fantasyfurniture.common.menu.FurnitureStationMenu;
 
 import java.util.Objects;
 
-public final class FurnitureStationRecipe implements Recipe<Container>
+public final class FurnitureStationRecipe implements Recipe<CraftingInput>
 {
     private static final String JSON_GROUP = "group";
     private static final String JSON_INGREDIENT_A = "ingredient_a";
@@ -34,13 +34,15 @@ public final class FurnitureStationRecipe implements Recipe<Container>
 
     public static final Codec<FurnitureStationRecipe> CODEC = RecordCodecBuilder.create(instance -> instance
             .group(
-                    ExtraCodecs.strictOptionalField(Codec.STRING, JSON_GROUP, "").forGetter(FurnitureStationRecipe::getGroup),
+                    Codec.STRING.optionalFieldOf(JSON_GROUP, "").forGetter(FurnitureStationRecipe::getGroup),
                     Ingredient.CODEC_NONEMPTY.fieldOf(JSON_INGREDIENT_A).forGetter(recipe -> recipe.ingredientA),
                     Ingredient.CODEC_NONEMPTY.fieldOf(JSON_INGREDIENT_B).forGetter(recipe -> recipe.ingredientB),
                     BuiltInRegistries.ITEM.byNameCodec().fieldOf(JSON_RESULT).forGetter(recipe -> recipe.result.asItem()),
                     Codec.INT.fieldOf(JSON_COUNT).forGetter(recipe -> recipe.count)
             ).apply(instance, FurnitureStationRecipe::new)
     );
+    public static final StreamCodec<RegistryFriendlyByteBuf, FurnitureStationRecipe> STREAM_CODEC = StreamCodec.of(FurnitureStationRecipe::toNetwork, FurnitureStationRecipe::fromNetwork);
+
 
     @Nullable private final String group;
     private final Ingredient ingredientA;
@@ -57,11 +59,11 @@ public final class FurnitureStationRecipe implements Recipe<Container>
         this.count = count;
     }
 
-    private boolean matches(Container container)
+    private boolean matches(CraftingInput input)
     {
-        var inputA = container.getItem(FurnitureStationMenu.SLOT_INGREDIENT_A);
-        var inputB = container.getItem(FurnitureStationMenu.SLOT_INGREDIENT_B);
-        var bindingAgent = container.getItem(FurnitureStationMenu.SLOT_BINDING_AGENT);
+        var inputA = input.getItem(FurnitureStationMenu.SLOT_INGREDIENT_A);
+        var inputB = input.getItem(FurnitureStationMenu.SLOT_INGREDIENT_B);
+        var bindingAgent = input.getItem(FurnitureStationMenu.SLOT_BINDING_AGENT);
 
         return ingredientA.test(inputA) && ingredientB.test(inputB) && bindingAgent.is(FantasyFurniture.FURNITURE_STATION_BINDING_AGENT);
     }
@@ -94,15 +96,15 @@ public final class FurnitureStationRecipe implements Recipe<Container>
     }
 
     @Override
-    public boolean matches(Container container, Level level)
+    public boolean matches(CraftingInput input, Level level)
     {
-        return matches(container);
+        return matches(input);
     }
 
     @Override
-    public ItemStack assemble(Container container, RegistryAccess registryAccess)
+    public ItemStack assemble(CraftingInput input, HolderLookup.Provider registryAccess)
     {
-        return matches(container) ? getResultItem(registryAccess) : ItemStack.EMPTY;
+        return matches(input) ? getResultItem(registryAccess) : ItemStack.EMPTY;
     }
 
     @Override
@@ -112,7 +114,7 @@ public final class FurnitureStationRecipe implements Recipe<Container>
     }
 
     @Override
-    public ItemStack getResultItem(RegistryAccess registryAccess)
+    public ItemStack getResultItem(HolderLookup.Provider registryAccess)
     {
         var result = this.result.asItem().getDefaultInstance();
         result.setCount(count);
@@ -141,38 +143,26 @@ public final class FurnitureStationRecipe implements Recipe<Container>
         return builder(category, ingredientA, ingredientB, result, 1);
     }
 
-    public static void toJson(JsonObject json, FurnitureStationRecipe recipe)
-    {
-        // why do we now use codecs but FinishedRecipe still wants this legacy method?
-        if(recipe.group != null && !recipe.group.isEmpty())
-            json.addProperty("group", recipe.group);
-
-        json.add("ingredient_a", recipe.ingredientA.toJson(true));
-        json.add("ingredient_b", recipe.ingredientB.toJson(true));
-        json.addProperty("result", BuiltInRegistries.ITEM.getKey(recipe.result.asItem()).toString());
-        json.addProperty("count", recipe.count);
-    }
-
-    public static FurnitureStationRecipe fromNetwork(FriendlyByteBuf buffer)
+    public static FurnitureStationRecipe fromNetwork(RegistryFriendlyByteBuf buffer)
     {
         var group = buffer.readBoolean() ? buffer.readUtf() : null;
-        var ingredientA = Ingredient.fromNetwork(buffer);
-        var ingredientB = Ingredient.fromNetwork(buffer);
+        var ingredientA = Ingredient.CONTENTS_STREAM_CODEC.decode(buffer);
+        var ingredientB = Ingredient.CONTENTS_STREAM_CODEC.decode(buffer);
         var result = BuiltInRegistries.ITEM.get(buffer.readResourceLocation());
         var count = buffer.readBoolean() ? buffer.readVarInt() : 1;
 
         return new FurnitureStationRecipe(group, ingredientA, ingredientB, result, count);
     }
 
-    public static void toNetwork(FriendlyByteBuf buffer, FurnitureStationRecipe recipe)
+    public static void toNetwork(RegistryFriendlyByteBuf buffer, FurnitureStationRecipe recipe)
     {
         buffer.writeBoolean(recipe.group != null);
 
         if(recipe.group != null)
             buffer.writeUtf(recipe.group);
 
-        recipe.ingredientA.toNetwork(buffer);
-        recipe.ingredientB.toNetwork(buffer);
+        Ingredient.CONTENTS_STREAM_CODEC.encode(buffer, recipe.ingredientA);
+        Ingredient.CONTENTS_STREAM_CODEC.encode(buffer, recipe.ingredientB);
         buffer.writeResourceLocation(BuiltInRegistries.ITEM.getKey(recipe.result.asItem()));
 
         buffer.writeBoolean(recipe.count > 1);

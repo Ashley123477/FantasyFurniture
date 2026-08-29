@@ -4,9 +4,9 @@ import net.minecraft.core.Direction;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.Nullable;
-import xyz.apex.minecraft.apexcore.common.lib.component.block.entity.BaseContainerBlockEntityComponent;
-import xyz.apex.minecraft.apexcore.common.lib.component.block.entity.BlockEntityComponentHolder;
-import xyz.apex.minecraft.apexcore.common.lib.component.block.entity.BlockEntityComponentType;
+import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.entity.BaseContainerBlockEntityComponent;
+import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.entity.BlockEntityComponentHolder;
+import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.entity.BlockEntityComponentType;
 import xyz.apex.minecraft.fantasyfurniture.common.FantasyFurniture;
 
 public final class BookshelfInventoryBlockEntityComponent extends BaseContainerBlockEntityComponent<BookshelfInventoryBlockEntityComponent>

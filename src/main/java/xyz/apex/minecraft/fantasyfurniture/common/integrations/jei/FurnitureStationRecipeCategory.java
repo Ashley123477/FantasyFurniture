@@ -20,7 +20,7 @@ import xyz.apex.minecraft.fantasyfurniture.common.recipe.FurnitureStationRecipe;
 
 public final class FurnitureStationRecipeCategory implements IRecipeCategory<RecipeHolder<FurnitureStationRecipe>>
 {
-    private static final ResourceLocation SPRITE_ARROW_JEI = new ResourceLocation(FantasyFurniture.ID, "container/furniture_station/arrow_jei");
+    private static final ResourceLocation SPRITE_ARROW_JEI = ResourceLocation.fromNamespaceAndPath(FantasyFurniture.ID, "container/furniture_station/arrow_jei");
 
     private final IDrawable background;
     private final IDrawable icon;
