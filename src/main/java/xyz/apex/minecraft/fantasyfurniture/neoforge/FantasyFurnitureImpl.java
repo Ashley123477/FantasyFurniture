@@ -13,10 +13,14 @@ import net.minecraft.world.level.block.entity.AbstractFurnaceBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.Nullable;
+import net.minecraft.world.entity.ai.village.poi.PoiTypes;
+import net.neoforged.neoforge.common.world.poi.ExtendPoiTypesEvent;
+import xyz.apex.minecraft.fantasyfurniture.internal.core.InternalCore;
 import xyz.apex.minecraft.fantasyfurniture.internal.lib.PhysicalSide;
 import xyz.apex.minecraft.fantasyfurniture.internal.neoforge.lib.EventBuses;
 import xyz.apex.minecraft.fantasyfurniture.common.FantasyFurniture;
 import xyz.apex.minecraft.fantasyfurniture.common.FantasyFurnitureClient;
+import xyz.apex.minecraft.fantasyfurniture.common.FurnitureSets;
 
 import java.util.function.BiFunction;
 
@@ -29,6 +33,16 @@ public final class FantasyFurnitureImpl implements FantasyFurniture
         FantasyFurniture.super.bootstrap();
         EventBuses.registerForJavaFML();
         PhysicalSide.CLIENT.runWhenOn(() -> FantasyFurnitureClient.INSTANCE::bootstrap);
+
+        // Beds are wired into the HOME poi type through NeoForge's dedicated event,
+        // which fires once after the registry phase (blocks are registered by then).
+        // The listener drains the pending bed blocks exactly once; later dispatches
+        // of the event (other mod containers in this jar) find an empty list.
+        EventBuses.addListener(InternalCore.ID, modBus -> modBus.addListener(ExtendPoiTypesEvent.class, event -> {
+            var states = FurnitureSets.takeHomePoiBlockStates();
+            if(!states.isEmpty())
+                event.addStatesToPoi(PoiTypes.HOME, states);
+        }));
     }
 
     @Override
