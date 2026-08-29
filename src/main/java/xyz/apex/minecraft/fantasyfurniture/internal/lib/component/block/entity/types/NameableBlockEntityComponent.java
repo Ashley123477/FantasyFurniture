@@ -1,5 +1,6 @@
 package xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.entity.types;
 
+import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
@@ -58,14 +59,14 @@ public final class NameableBlockEntityComponent extends BaseBlockEntityComponent
     }
 
     @Override
-    public void serializeInto(CompoundTag tag, boolean forNetwork)
+    public void serializeInto(CompoundTag tag, boolean forNetwork, HolderLookup.Provider registries)
     {
         if(customName != null)
             tag.putString(NBT_CUSTOM_NAME, Component.Serializer.toJson(customName, getGameObject().getLevel().registryAccess()));
     }
 
     @Override
-    public void deserializeFrom(CompoundTag tag, boolean fromNetwork)
+    public void deserializeFrom(CompoundTag tag, boolean fromNetwork, HolderLookup.Provider registries)
     {
         customName = null;
 
