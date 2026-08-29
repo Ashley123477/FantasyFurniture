@@ -2,7 +2,9 @@ package xyz.apex.minecraft.fantasyfurniture.common.menu;
 
 import com.google.common.collect.Lists;
 import com.google.common.util.concurrent.Runnables;
-import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.core.NonNullList;
+import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.Container;
@@ -11,10 +13,11 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.*;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.crafting.CraftingInput;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.level.Level;
-import xyz.apex.minecraft.apexcore.common.lib.menu.EnhancedSlot;
-import xyz.apex.minecraft.apexcore.common.lib.menu.SimpleContainerMenu;
+import xyz.apex.minecraft.fantasyfurniture.internal.lib.menu.EnhancedSlot;
+import xyz.apex.minecraft.fantasyfurniture.internal.lib.menu.SimpleContainerMenu;
 import xyz.apex.minecraft.fantasyfurniture.common.FantasyFurniture;
 import xyz.apex.minecraft.fantasyfurniture.common.recipe.FurnitureStationRecipe;
 
@@ -95,6 +98,12 @@ public final class FurnitureStationMenu extends AbstractContainerMenu
         return index >= 0 && index < recipes.size();
     }
 
+
+    private CraftingInput createCraftingInput()
+    {
+        return CraftingInput.of(SLOT_COUNT, 1, NonNullList.of(ItemStack.EMPTY, inputSlotA.getItem(), inputSlotB.getItem(), bindingAgentSlot.getItem()));
+    }
+
     private void setupRecipeList(Container container)
     {
         var inputA = inputSlotA.getItem();
@@ -106,7 +115,7 @@ public final class FurnitureStationMenu extends AbstractContainerMenu
 
         recipes.clear();
         recipeSlot.set(ItemStack.EMPTY);
-        recipes.addAll(level.getRecipeManager().getRecipesFor(FantasyFurniture.FURNITURE_STATION_RECIPE, container, level));
+        recipes.addAll(level.getRecipeManager().getRecipesFor(FantasyFurniture.FURNITURE_STATION_RECIPE, createCraftingInput(), level));
 
         var index = selectedRecipeIndex.get();
 
@@ -114,7 +123,7 @@ public final class FurnitureStationMenu extends AbstractContainerMenu
         {
             var recipeHolder = recipes.get(index);
             var recipe = recipeHolder.value();
-            var result = recipe.assemble(inputContainer, level.registryAccess());
+            var result = recipe.assemble(createCraftingInput(), level.registryAccess());
 
             if(result.isItemEnabled(level.enabledFeatures()))
             {
@@ -141,7 +150,7 @@ public final class FurnitureStationMenu extends AbstractContainerMenu
         {
             var recipeHolder = recipes.get(index);
             var recipe = recipeHolder.value();
-            var result = recipe.assemble(inputContainer, level.registryAccess());
+            var result = recipe.assemble(createCraftingInput(), level.registryAccess());
 
             if(result.isItemEnabled(level.enabledFeatures()))
             {
@@ -252,7 +261,7 @@ public final class FurnitureStationMenu extends AbstractContainerMenu
         return new FurnitureStationMenu(FantasyFurniture.FURNITURE_STATION_MENU.value(), syncId, inventory, levelAccess);
     }
 
-    public static FurnitureStationMenu forNetwork(MenuType<? extends FurnitureStationMenu> menuType, int syncId, Inventory inventory, FriendlyByteBuf buffer)
+    public static FurnitureStationMenu forNetwork(MenuType<? extends FurnitureStationMenu> menuType, int syncId, Inventory inventory, RegistryFriendlyByteBuf buffer)
     {
         return create(syncId, inventory, ContainerLevelAccess.NULL);
     }

@@ -1,8 +1,8 @@
 package xyz.apex.minecraft.fantasyfurniture.nordic.neoforge;
 
 import org.jetbrains.annotations.ApiStatus;
-import xyz.apex.minecraft.apexcore.common.lib.PhysicalSide;
-import xyz.apex.minecraft.apexcore.mcforge.lib.EventBuses;
+import xyz.apex.minecraft.fantasyfurniture.internal.lib.PhysicalSide;
+import xyz.apex.minecraft.fantasyfurniture.internal.neoforge.lib.EventBuses;
 import xyz.apex.minecraft.fantasyfurniture.nordic.common.NordicFurnitureSet;
 import xyz.apex.minecraft.fantasyfurniture.nordic.common.NordicFurnitureSetClient;
 

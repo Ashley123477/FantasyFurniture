@@ -22,23 +22,23 @@ import net.minecraft.world.level.block.state.properties.WoodType;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
 import org.jetbrains.annotations.ApiStatus;
-import xyz.apex.minecraft.apexcore.common.core.ApexTags;
-import xyz.apex.minecraft.apexcore.common.lib.component.block.BaseBlockComponentHolder;
-import xyz.apex.minecraft.apexcore.common.lib.component.block.BlockComponentType;
-import xyz.apex.minecraft.apexcore.common.lib.component.block.types.HorizontalFacingBlockComponent;
-import xyz.apex.minecraft.apexcore.common.lib.multiblock.MultiBlockType;
-import xyz.apex.minecraft.apexcore.common.lib.registry.AbstractRegistrar;
-import xyz.apex.minecraft.apexcore.common.lib.registry.builder.BlockBuilder;
-import xyz.apex.minecraft.apexcore.common.lib.registry.builder.BlockEntityBuilder;
-import xyz.apex.minecraft.apexcore.common.lib.registry.entry.BlockEntry;
-import xyz.apex.minecraft.apexcore.common.lib.registry.entry.ItemEntry;
-import xyz.apex.minecraft.apexcore.common.lib.registry.entry.RegistryEntry;
-import xyz.apex.minecraft.apexcore.common.lib.registry.factory.BlockFactory;
-import xyz.apex.minecraft.apexcore.common.lib.registry.generic.WoodTypeBuilder;
-import xyz.apex.minecraft.apexcore.common.lib.resgen.ProviderTypes;
-import xyz.apex.minecraft.apexcore.common.lib.resgen.state.MultiVariantBuilder;
-import xyz.apex.minecraft.apexcore.common.lib.resgen.state.PropertyDispatch;
-import xyz.apex.minecraft.apexcore.common.lib.resgen.state.Variant;
+import xyz.apex.minecraft.fantasyfurniture.internal.core.Tags;
+import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.BaseBlockComponentHolder;
+import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.BlockComponentType;
+import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.types.HorizontalFacingBlockComponent;
+import xyz.apex.minecraft.fantasyfurniture.internal.lib.multiblock.MultiBlockType;
+import xyz.apex.minecraft.fantasyfurniture.internal.lib.registry.AbstractRegistrar;
+import xyz.apex.minecraft.fantasyfurniture.internal.lib.registry.builder.BlockBuilder;
+import xyz.apex.minecraft.fantasyfurniture.internal.lib.registry.builder.BlockEntityBuilder;
+import xyz.apex.minecraft.fantasyfurniture.internal.lib.registry.entry.BlockEntry;
+import xyz.apex.minecraft.fantasyfurniture.internal.lib.registry.entry.ItemEntry;
+import xyz.apex.minecraft.fantasyfurniture.internal.lib.registry.entry.RegistryEntry;
+import xyz.apex.minecraft.fantasyfurniture.internal.lib.registry.factory.BlockFactory;
+import xyz.apex.minecraft.fantasyfurniture.internal.lib.registry.generic.WoodTypeBuilder;
+import xyz.apex.minecraft.fantasyfurniture.internal.lib.resgen.ProviderTypes;
+import xyz.apex.minecraft.fantasyfurniture.internal.lib.resgen.state.MultiVariantBuilder;
+import xyz.apex.minecraft.fantasyfurniture.internal.lib.resgen.state.PropertyDispatch;
+import xyz.apex.minecraft.fantasyfurniture.internal.lib.resgen.state.Variant;
 import xyz.apex.minecraft.fantasyfurniture.common.block.FurnaceBlock;
 import xyz.apex.minecraft.fantasyfurniture.common.block.component.*;
 import xyz.apex.minecraft.fantasyfurniture.common.block.entity.LargeContainerBlockEntity;
@@ -63,7 +63,7 @@ public interface FurnitureSets
 
     static WoodType woodType(AbstractRegistrar<?> registrar, UnaryOperator<WoodTypeBuilder> builder)
     {
-        return builder.apply(WoodTypeBuilder.builder()).register(new ResourceLocation(registrar.getOwnerId(), "wood_type"));
+        return builder.apply(WoodTypeBuilder.builder()).register(ResourceLocation.fromNamespaceAndPath(registrar.getOwnerId(), "wood_type"));
     }
 
     static WoodType woodType(AbstractRegistrar<?> registrar)
@@ -122,7 +122,7 @@ public interface FurnitureSets
                 .sound(woodType.soundType())
                 .lightLevel(14)
                 .blockState((lookup, entry) -> MultiVariantBuilder.builder(entry.value(), Variant.variant().model(ModelLocationUtils.getModelLocation(entry.value()))))
-                .tag(ApexTags.Blocks.PLACEMENT_VISUALIZER)
+                .tag(Tags.Blocks.PLACEMENT_VISUALIZER)
                 .defaultItem()
         ;
     }
@@ -214,7 +214,7 @@ public interface FurnitureSets
                         )
                         .with(facingProperties())
                 )
-                .tag(BlockTags.MINEABLE_WITH_AXE, ApexTags.Blocks.PLACEMENT_VISUALIZER)
+                .tag(BlockTags.MINEABLE_WITH_AXE, Tags.Blocks.PLACEMENT_VISUALIZER)
                 .defaultItem()
         ;
     }
@@ -293,7 +293,7 @@ public interface FurnitureSets
                         )
                         .with(facingProperties())
                 )
-                .tag(BlockTags.MINEABLE_WITH_AXE, ApexTags.Blocks.PLACEMENT_VISUALIZER)
+                .tag(BlockTags.MINEABLE_WITH_AXE, Tags.Blocks.PLACEMENT_VISUALIZER)
                 .defaultItem()
         ;
     }
@@ -312,7 +312,7 @@ public interface FurnitureSets
                         )
                         .with(facingProperties())
                 )
-                .tag(BlockTags.MINEABLE_WITH_AXE, ApexTags.Blocks.PLACEMENT_VISUALIZER)
+                .tag(BlockTags.MINEABLE_WITH_AXE, Tags.Blocks.PLACEMENT_VISUALIZER)
                 .defaultItem()
         ;
     }
@@ -331,7 +331,7 @@ public interface FurnitureSets
                         )
                         .with(facingProperties())
                 )
-                .tag(BlockTags.MINEABLE_WITH_AXE, ApexTags.Blocks.PLACEMENT_VISUALIZER)
+                .tag(BlockTags.MINEABLE_WITH_AXE, Tags.Blocks.PLACEMENT_VISUALIZER)
                 .defaultItem()
         ;
     }
@@ -350,7 +350,7 @@ public interface FurnitureSets
                         )
                         .with(facingProperties())
                 )
-                .tag(BlockTags.MINEABLE_WITH_AXE, ApexTags.Blocks.PLACEMENT_VISUALIZER)
+                .tag(BlockTags.MINEABLE_WITH_AXE, Tags.Blocks.PLACEMENT_VISUALIZER)
                 .defaultItem()
         ;
     }
@@ -369,7 +369,7 @@ public interface FurnitureSets
                         )
                         .with(facingProperties())
                 )
-                .tag(BlockTags.MINEABLE_WITH_AXE, ApexTags.Blocks.PLACEMENT_VISUALIZER)
+                .tag(BlockTags.MINEABLE_WITH_AXE, Tags.Blocks.PLACEMENT_VISUALIZER)
                 .defaultItem()
         ;
     }
@@ -388,7 +388,7 @@ public interface FurnitureSets
                         )
                         .with(facingProperties())
                 )
-                .tag(BlockTags.MINEABLE_WITH_AXE, ApexTags.Blocks.PLACEMENT_VISUALIZER)
+                .tag(BlockTags.MINEABLE_WITH_AXE, Tags.Blocks.PLACEMENT_VISUALIZER)
                 .defaultItem()
         ;
     }
@@ -407,7 +407,7 @@ public interface FurnitureSets
                         )
                         .with(facingProperties())
                 )
-                .tag(BlockTags.MINEABLE_WITH_AXE, ApexTags.Blocks.PLACEMENT_VISUALIZER)
+                .tag(BlockTags.MINEABLE_WITH_AXE, Tags.Blocks.PLACEMENT_VISUALIZER)
                 .defaultItem()
         ;
     }
@@ -426,7 +426,7 @@ public interface FurnitureSets
                         )
                         .with(facingProperties())
                 )
-                .tag(BlockTags.MINEABLE_WITH_AXE, ApexTags.Blocks.PLACEMENT_VISUALIZER)
+                .tag(BlockTags.MINEABLE_WITH_AXE, Tags.Blocks.PLACEMENT_VISUALIZER)
                 .defaultItem()
         ;
     }
@@ -445,7 +445,7 @@ public interface FurnitureSets
                         )
                         .with(facingProperties())
                 )
-                .tag(BlockTags.MINEABLE_WITH_AXE, ApexTags.Blocks.PLACEMENT_VISUALIZER)
+                .tag(BlockTags.MINEABLE_WITH_AXE, Tags.Blocks.PLACEMENT_VISUALIZER)
                 .noOcclusion()
                 .defaultItem()
         ;
@@ -474,7 +474,7 @@ public interface FurnitureSets
                         )
                         .with(facingProperties())
                 )
-                .tag(BlockTags.MINEABLE_WITH_AXE, ApexTags.Blocks.PLACEMENT_VISUALIZER, BlockTags.BEDS)
+                .tag(BlockTags.MINEABLE_WITH_AXE, Tags.Blocks.PLACEMENT_VISUALIZER, BlockTags.BEDS)
                 .defaultItem()
                 .onRegisterAfter(Registries.POINT_OF_INTEREST_TYPE, block -> registerHomePoiBlock(block, BedComponent::isBedHead))
         ;
@@ -503,7 +503,7 @@ public interface FurnitureSets
                         )
                         .with(facingProperties())
                 )
-                .tag(BlockTags.MINEABLE_WITH_AXE, ApexTags.Blocks.PLACEMENT_VISUALIZER, BlockTags.BEDS)
+                .tag(BlockTags.MINEABLE_WITH_AXE, Tags.Blocks.PLACEMENT_VISUALIZER, BlockTags.BEDS)
                 .defaultItem()
                 .onRegisterAfter(Registries.POINT_OF_INTEREST_TYPE, block -> registerHomePoiBlock(block, BedComponent::isBedHead))
         ;
@@ -520,18 +520,17 @@ public interface FurnitureSets
                         .builder(entry.value())
                         .with(doorProperties(lookup.lookup(ProviderTypes.MODELS).getModelPath(entry.value())))
                 )
-                .tag(BlockTags.MINEABLE_WITH_AXE, ApexTags.Blocks.PLACEMENT_VISUALIZER, BlockTags.DOORS)
+                .tag(BlockTags.MINEABLE_WITH_AXE, Tags.Blocks.PLACEMENT_VISUALIZER, BlockTags.DOORS)
                 .defaultItem()
                 .with(builder -> {
                     // TODO: because implementation for builder provider callbacks is whack
                     //  each call to setProvider replaces the last
                     //  meaning this 2nd call to `.tag` replaces the first
                     if(woodType.setType().canOpenByHand())
-                        builder.tag(BlockTags.MINEABLE_WITH_AXE, ApexTags.Blocks.PLACEMENT_VISUALIZER, BlockTags.DOORS, BlockTags.WOODEN_DOORS);
+                        builder.tag(BlockTags.MINEABLE_WITH_AXE, Tags.Blocks.PLACEMENT_VISUALIZER, BlockTags.DOORS, BlockTags.WOODEN_DOORS);
                     else
-                        builder.tag(BlockTags.MINEABLE_WITH_AXE, ApexTags.Blocks.PLACEMENT_VISUALIZER, BlockTags.DOORS, BlockTags.WOODEN_DOORS);
+                        builder.tag(BlockTags.MINEABLE_WITH_AXE, Tags.Blocks.PLACEMENT_VISUALIZER, BlockTags.DOORS, BlockTags.WOODEN_DOORS);
                 })
-                .onRegister(block -> FantasyFurniture.INSTANCE.registerPathNodeType(block, DoorComponent::getPathNodeType))
         ;
     }
 
@@ -546,18 +545,17 @@ public interface FurnitureSets
                         .builder(entry.value())
                         .with(doorProperties(lookup.lookup(ProviderTypes.MODELS).getModelPath(entry.value())))
                 )
-                .tag(BlockTags.MINEABLE_WITH_AXE, ApexTags.Blocks.PLACEMENT_VISUALIZER, BlockTags.DOORS)
+                .tag(BlockTags.MINEABLE_WITH_AXE, Tags.Blocks.PLACEMENT_VISUALIZER, BlockTags.DOORS)
                 .defaultItem()
                 .with(builder -> {
                     // TODO: because implementation for builder provider callbacks is whack
                     //  each call to setProvider replaces the last
                     //  meaning this 2nd call to `.tag` replaces the first
                     if(woodType.setType().canOpenByHand())
-                        builder.tag(BlockTags.MINEABLE_WITH_AXE, ApexTags.Blocks.PLACEMENT_VISUALIZER, BlockTags.DOORS, BlockTags.WOODEN_DOORS);
+                        builder.tag(BlockTags.MINEABLE_WITH_AXE, Tags.Blocks.PLACEMENT_VISUALIZER, BlockTags.DOORS, BlockTags.WOODEN_DOORS);
                     else
-                        builder.tag(BlockTags.MINEABLE_WITH_AXE, ApexTags.Blocks.PLACEMENT_VISUALIZER, BlockTags.DOORS, BlockTags.WOODEN_DOORS);
+                        builder.tag(BlockTags.MINEABLE_WITH_AXE, Tags.Blocks.PLACEMENT_VISUALIZER, BlockTags.DOORS, BlockTags.WOODEN_DOORS);
                 })
-                .onRegister(block -> FantasyFurniture.INSTANCE.registerPathNodeType(block, DoorComponent::getPathNodeType))
         ;
     }
 
@@ -793,13 +791,12 @@ public interface FurnitureSets
     {
         var blockStates = block.getStateDefinition().getPossibleStates().stream().filter(validBlockState).collect(Collectors.toSet());
         var holder = BuiltInRegistries.POINT_OF_INTEREST_TYPE.getHolder(PoiTypes.HOME).orElseThrow();
-        var poiType = holder.value();
 
-        // poiType.matchingStates = Sets.newHashSet(poiType.matchingStates);
-        PoiTypes.BEDS = Sets.newHashSet(PoiTypes.BEDS);
+        // registerBlockStates is a private vanilla method exposed via accesstransformer.cfg
         PoiTypes.registerBlockStates(holder, blockStates);
 
-        PoiTypes.BEDS.addAll(blockStates);
-        // poiType.matchingStates.addAll(blockStates);
+        // PoiType.matchingStates is built as an immutable set by vanilla;
+        // a mixin (PoiTypeMixin) copies it into a mutable set so we can extend it here
+        holder.value().matchingStates().addAll(blockStates);
     }
 }

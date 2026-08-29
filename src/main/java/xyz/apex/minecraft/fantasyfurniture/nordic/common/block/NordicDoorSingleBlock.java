@@ -8,12 +8,12 @@ import net.minecraft.world.level.block.state.properties.DoorHingeSide;
 import net.minecraft.world.level.pathfinder.PathComputationType;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import xyz.apex.minecraft.apexcore.common.lib.component.block.BaseBlockComponentHolder;
-import xyz.apex.minecraft.apexcore.common.lib.component.block.BlockComponentRegistrar;
-import xyz.apex.minecraft.apexcore.common.lib.component.block.types.BlockComponentTypes;
-import xyz.apex.minecraft.apexcore.common.lib.component.block.types.HorizontalFacingBlockComponent;
-import xyz.apex.minecraft.apexcore.common.lib.helper.VoxelShapeHelper;
-import xyz.apex.minecraft.apexcore.common.lib.multiblock.MultiBlockComponent;
+import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.BaseBlockComponentHolder;
+import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.BlockComponentRegistrar;
+import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.types.BlockComponentTypes;
+import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.types.HorizontalFacingBlockComponent;
+import xyz.apex.minecraft.fantasyfurniture.internal.lib.helper.VoxelShapeHelper;
+import xyz.apex.minecraft.fantasyfurniture.internal.lib.multiblock.MultiBlockComponent;
 import xyz.apex.minecraft.fantasyfurniture.common.FurnitureSets;
 import xyz.apex.minecraft.fantasyfurniture.common.block.component.DoorComponent;
 import xyz.apex.minecraft.fantasyfurniture.nordic.common.NordicFurnitureSet;
@@ -52,6 +52,13 @@ public final class NordicDoorSingleBlock extends BaseBlockComponentHolder
     {
         super(properties);
     }
+
+    @Override
+    protected NordicDoorSingleBlock createCodecInstance(Properties properties)
+    {
+        return new NordicDoorSingleBlock(properties);
+    }
+
 
     @Override
     protected void registerComponents(BlockComponentRegistrar registrar)
@@ -98,8 +105,8 @@ public final class NordicDoorSingleBlock extends BaseBlockComponentHolder
     }
 
     @Override
-    public boolean isPathfindable(BlockState blockState, BlockGetter level, BlockPos pos, PathComputationType pathType)
+    protected boolean isPathfindable(BlockState blockState, PathComputationType pathType)
     {
-        return getRequiredComponent(DoorComponent.COMPONENT_TYPE).isPathfindable(blockState, level, pos, pathType);
+        return getRequiredComponent(DoorComponent.COMPONENT_TYPE).isPathfindable(blockState, pathType);
     }
 }

@@ -1,14 +1,14 @@
 package xyz.apex.minecraft.fantasyfurniture.nordic.neoforge;
 
-import net.minecraftforge.fml.common.Mod;
+import net.neoforged.fml.common.Mod;
 import org.jetbrains.annotations.ApiStatus;
 import xyz.apex.minecraft.fantasyfurniture.nordic.common.NordicFurnitureSet;
 
 @ApiStatus.Internal
 @Mod(NordicFurnitureSet.ID)
-public final class NordicFurnitureSetForgeEP
+public final class NordicFurnitureSetNeoForgeEP
 {
-    public NordicFurnitureSetForgeEP()
+    public NordicFurnitureSetNeoForgeEP()
     {
         NordicFurnitureSet.INSTANCE.bootstrap();
     }

@@ -8,7 +8,7 @@ import mezz.jei.api.registration.*;
 import net.minecraft.client.Minecraft;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.crafting.RecipeHolder;
-import xyz.apex.minecraft.apexcore.common.lib.menu.SimpleContainerMenu;
+import xyz.apex.minecraft.fantasyfurniture.internal.lib.menu.SimpleContainerMenu;
 import xyz.apex.minecraft.fantasyfurniture.common.FantasyFurniture;
 import xyz.apex.minecraft.fantasyfurniture.common.client.screen.FurnitureStationMenuScreen;
 import xyz.apex.minecraft.fantasyfurniture.common.menu.FurnitureStationMenu;
@@ -19,7 +19,7 @@ import java.util.function.Supplier;
 @JeiPlugin
 public final class FurnitureStationJeiPlugin implements IModPlugin
 {
-    public static final ResourceLocation PLUGIN_UID = new ResourceLocation(FantasyFurniture.ID, "jei/furniture_station");
+    public static final ResourceLocation PLUGIN_UID = ResourceLocation.fromNamespaceAndPath(FantasyFurniture.ID, "jei/furniture_station");
     public static final Supplier<RecipeType<RecipeHolder<FurnitureStationRecipe>>> RECIPE_TYPE = Suppliers.memoize(() -> RecipeType.createFromVanilla(FantasyFurniture.FURNITURE_STATION_RECIPE));
 
     @Override

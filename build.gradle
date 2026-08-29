@@ -1,7 +1,7 @@
 plugins {
 	id 'java-library'
 	id 'maven-publish'
-	id 'net.neoforged.moddev' version moddev_version
+	id 'net.neoforged.moddev' version '2.0.144'
 	id 'idea'
 }
 
@@ -85,8 +85,7 @@ dependencies {
 	// Optional integrations (compile-only; mods are optional at runtime).
 	compileOnly "mezz.jei:jei-${minecraft_version}-common-api:${jei_version}"
 	compileOnly "mezz.jei:jei-${minecraft_version}-neoforge-api:${jei_version}"
-	compileOnly "me.shedaniel:RoughlyEnoughItems-api:${rei_version}"
-	compileOnly "me.shedaniel:RoughlyEnoughItems-mod:${rei_version}"
+	compileOnly "me.shedaniel:RoughlyEnoughItems-api-neoforge:${rei_version}"
 }
 
 // Expands declared properties into neoforge.mods.toml. A missing property is an error.
@@ -108,8 +107,10 @@ var generateModMetadata = tasks.register("generateModMetadata", ProcessResources
 	]
 	inputs.properties replaceProperties
 	expand replaceProperties
-	from "src/main/resources/META-INF/neoforge.mods.toml"
-	into "build/generated/modMetadata/META-INF"
+	from("src/modmetadata/neoforge.mods.toml") {
+		into "META-INF"
+	}
+	into "build/generated/modMetadata"
 }
 
 sourceSets.main.resources.srcDir generateModMetadata
