@@ -1,0 +1,28 @@
+{
+  "jars": [
+    {
+      "identifier": {
+        "group": "${mod_id_nordic}",
+        "artifact": "${mod_id_nordic}"
+      },
+      "version": {
+        "range": "[${mod_version},)",
+        "artifactVersion": "${mod_version}"
+      },
+      "path": "META-INF/jarjar/${mod_id_nordic}-${minecraft_version}-${mod_version}.jar",
+      "isObfuscated": false
+    },
+    {
+      "identifier": {
+        "group": "${mod_id_complete}",
+        "artifact": "${mod_id_complete}"
+      },
+      "version": {
+        "range": "[${mod_version},)",
+        "artifactVersion": "${mod_version}"
+      },
+      "path": "META-INF/jarjar/${mod_id_complete}-${minecraft_version}-${mod_version}.jar",
+      "isObfuscated": false
+    }
+  ]
+}
