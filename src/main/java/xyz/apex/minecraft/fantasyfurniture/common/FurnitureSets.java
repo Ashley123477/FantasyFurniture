@@ -2,12 +2,10 @@ package xyz.apex.minecraft.fantasyfurniture.common;
 
 import com.google.common.collect.Sets;
 import net.minecraft.core.Direction;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.models.model.ModelLocationUtils;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.BlockTags;
-import net.minecraft.world.entity.ai.village.poi.PoiTypes;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
@@ -46,6 +44,9 @@ import xyz.apex.minecraft.fantasyfurniture.common.block.entity.MediumContainerBl
 import xyz.apex.minecraft.fantasyfurniture.common.block.entity.SmallContainerBlockEntity;
 import xyz.apex.minecraft.fantasyfurniture.common.block.property.ConnectionType;
 
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Set;
 import java.util.function.Function;
 import java.util.function.Predicate;
 import java.util.function.Supplier;
@@ -787,16 +788,26 @@ public interface FurnitureSets
         ;
     }
 
+    // Beds are registered to the HOME poi type through NeoForge's ExtendPoiTypesEvent,
+    // which fires once after the registry phase. The blocks are recorded here and
+    // drained by the event listener (see FantasyFurnitureImpl).
+    static final List<Block> HOME_POI_BLOCKS = new ArrayList<>();
+
     static void registerHomePoiBlock(Block block, Predicate<BlockState> validBlockState)
     {
-        var blockStates = block.getStateDefinition().getPossibleStates().stream().filter(validBlockState).collect(Collectors.toSet());
-        var holder = BuiltInRegistries.POINT_OF_INTEREST_TYPE.getHolder(PoiTypes.HOME).orElseThrow();
+        HOME_POI_BLOCKS.add(block);
+    }
 
-        // registerBlockStates is a private vanilla method exposed via accesstransformer.cfg
-        PoiTypes.registerBlockStates(holder, blockStates);
-
-        // PoiType.matchingStates is built as an immutable set by vanilla;
-        // a mixin (PoiTypeMixin) copies it into a mutable set so we can extend it here
-        holder.value().matchingStates().addAll(blockStates);
+    /**
+     * Takes (and clears) the pending HOME poi blocks, resolving each to its valid block states.
+     */
+    public static Set<BlockState> takeHomePoiBlockStates()
+    {
+        var states = HOME_POI_BLOCKS.stream()
+                .flatMap(block -> block.getStateDefinition().getPossibleStates().stream())
+                .filter(BedComponent::isBedHead)
+                .collect(Collectors.toSet());
+        HOME_POI_BLOCKS.clear();
+        return states;
     }
 }
