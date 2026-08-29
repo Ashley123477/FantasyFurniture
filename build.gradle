@@ -19,7 +19,11 @@ sourceSets.main.resources {
 	// their own embedded mod jars (see nordicJar / completeJar below).
 	srcDir('src/generated/resources/fantasyfurniture')
 
-	// Set resources ship in the embedded set jars, not the core pack.
+	// Set resources ship in the embedded set jars, not the core pack. The sets'
+	// ServiceLoader registration files live in the sets' development source sets
+	// (see configureSetDevSourceSet), NOT here: a "provides ... with" clause in the
+	// core mod file's module descriptor would force the core module to provide the
+	// sets' impl packages, which the ModLauncher module layer rejects.
 	exclude('assets/fantasyfurniture_nordic/**')
 	exclude('assets/fantasyfurniture_complete/**')
 
@@ -40,61 +44,6 @@ repositories {
 		name = 'Shedaniel'
 		url = 'https://maven.shedaniel.me'
 	}
-}
-
-neoForge {
-	version = project.neo_version
-
-	parchment {
-		mappingsVersion = project.parchment_mappings_version
-		minecraftVersion = project.parchment_minecraft_version
-	}
-
-	runs {
-		client {
-			client()
-		}
-
-		server {
-			server()
-			programArgument '--nogui'
-		}
-
-		data {
-			data()
-			programArguments.addAll '--mod', mod_id_core, '--mod', mod_id_nordic, '--mod', mod_id_complete, '--all', '--output', file('src/generated/resources/').absolutePath, '--existing', file('src/main/resources/').absolutePath
-		}
-
-		configureEach {
-			systemProperty 'forge.logging.markers', 'REGISTRIES'
-			systemProperty 'forge.logging.marker.loading', 'INFO'
-			systemProperty 'forge.logging.marker.scan', 'INFO'
-			logLevel = org.slf4j.event.Level.INFO
-		}
-	}
-
-	// Multi-mod jar: all three mods share this single source set.
-	// Registry namespaces stay fantasyfurniture / fantasyfurniture_nordic / fantasyfurniture_complete.
-	mods {
-		"${mod_id_core}" {
-			sourceSet(sourceSets.main)
-		}
-
-		"${mod_id_nordic}" {
-			sourceSet(sourceSets.main)
-		}
-
-		"${mod_id_complete}" {
-			sourceSet(sourceSets.main)
-		}
-	}
-}
-
-dependencies {
-	// Optional integrations (compile-only; mods are optional at runtime).
-	compileOnly "mezz.jei:jei-${minecraft_version}-common-api:${jei_version}"
-	compileOnly "mezz.jei:jei-${minecraft_version}-neoforge-api:${jei_version}"
-	compileOnly "me.shedaniel:RoughlyEnoughItems-api-neoforge:${rei_version}"
 }
 
 // Expands declared properties into the per-mod neoforge.mods.toml files.
@@ -124,11 +73,21 @@ var generateCoreMetadata = tasks.register("generateCoreMetadata", ProcessResourc
 		into "META-INF"
 		rename 'neoforge.mods.core.toml', 'neoforge.mods.toml'
 	}
+	into "build/generated/modMetadata/core"
+}
+
+// The jar-in-jar manifest is a production-only artifact: it belongs in the core jar
+// next to the embedded set jars (see the jar task below). It must NOT enter the
+// development main output, because NeoForge's JarInJarDependencyLocator would read it
+// from the exploded development mod folder and fail to locate the nested jars there.
+var generateJarJarMetadata = tasks.register("generateJarJarMetadata", ProcessResources) {
+	inputs.properties replaceProperties
+	expand replaceProperties
 	from("src/modmetadata/jarjar.metadata.json") {
 		into "META-INF/jarjar"
 		rename 'jarjar.metadata.json', 'metadata.json'
 	}
-	into "build/generated/modMetadata/core"
+	into "build/generated/modMetadata/jarjar"
 }
 
 var generateNordicMetadata = tasks.register("generateNordicMetadata", ProcessResources) {
@@ -155,6 +114,121 @@ sourceSets.main.resources.srcDir(generateCoreMetadata)
 
 tasks.named('processResources', ProcessResources) {
 	duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+}
+
+// Development mod folders for the set mods. In production the sets ship as
+// standalone jars embedded under META-INF/jarjar/ of the core jar (see
+// nordicJar / completeJar below). In development runs, ModDevGradle exposes each
+// mod's source set output as a mod folder for NeoForge to discover, so each set
+// needs its own folder containing its own mod file, its resource pack and its
+// @Mod entry point class (FML validates that a mod file only contains entry
+// points for the mods declared in that file). The rest of the sets' code (and
+// their ServiceLoader registration files, which live in the main resources)
+// stays in the main source set, which is on the development classpath.
+def configureSetDevSourceSet = { String modId, TaskProvider metadataTask ->
+	def setSuffix = modId.startsWith('fantasyfurniture_') ? modId.substring('fantasyfurniture_'.length()) : modId
+	sourceSets.register("${setSuffix}Mod") { set ->
+		set.resources {
+			srcDir(metadataTask)
+			srcDir("src/generated/resources/${modId}")
+			// This set's ServiceLoader registration files. They must be in this set's
+			// mod folder (and thus on the development classpath via the main runtime
+			// classpath wiring below): the set @Mod entry points resolve their set
+			// singletons via ServiceLoader. In production each set jar carries its own
+			// copy (see configureSetJar).
+			srcDir("src/main/resources-${setSuffix}")
+			exclude('**/.cache/**') // datagen cache files
+		}
+	}
+	// The hand-authored set assets live under the core resource pack root; the
+	// process task copies them into the set's own pack namespace. Logo/banner come
+	// from the core resource root, mirroring the production set jars.
+	tasks.named("process${setSuffix.capitalize()}ModResources", ProcessResources) {
+		from("src/main/resources/assets/${modId}") {
+			into "assets/${modId}"
+		}
+		from("src/main/resources/logo.png")
+		from("src/main/resources/banner.png")
+	}
+}
+configureSetDevSourceSet(mod_id_nordic, generateNordicMetadata)
+configureSetDevSourceSet(mod_id_complete, generateCompleteMetadata)
+
+// The set development source sets compile the full set packages against the core
+// classes (and the modding platform). The sets' code also uses the project's own
+// compile-only integration dependencies (REI/JEI), so the main compile classpath is
+// inherited. The development runs must be able to load the sets' classes, so the
+// main runtime classpath includes the sets' outputs.
+sourceSets.nordicMod.compileClasspath += sourceSets.main.output
+sourceSets.nordicMod.compileClasspath += sourceSets.main.compileClasspath
+sourceSets.completeMod.compileClasspath += sourceSets.main.output
+sourceSets.completeMod.compileClasspath += sourceSets.main.compileClasspath
+sourceSets.main.runtimeClasspath += sourceSets.nordicMod.output
+sourceSets.main.runtimeClasspath += sourceSets.completeMod.output
+
+neoForge {
+	// The set development source sets compile the sets' @Mod entry point classes
+	// against the core classes, so they need the Minecraft/NeoForge compile
+	// classpath as well.
+	enable {
+		enabledSourceSets = [sourceSets.main, sourceSets.nordicMod, sourceSets.completeMod]
+		version = project.neo_version
+	}
+
+	parchment {
+		mappingsVersion = project.parchment_mappings_version
+		minecraftVersion = project.parchment_minecraft_version
+	}
+
+	runs {
+		client {
+			client()
+		}
+
+		server {
+			server()
+			programArgument '--nogui'
+		}
+
+		data {
+			data()
+			programArguments.addAll '--mod', mod_id_core, '--mod', mod_id_nordic, '--mod', mod_id_complete, '--all', '--output', file('src/generated/resources/').absolutePath, '--existing', file('src/main/resources/').absolutePath
+		}
+
+		configureEach {
+			systemProperty 'forge.logging.markers', 'REGISTRIES'
+			systemProperty 'forge.logging.marker.loading', 'INFO'
+			systemProperty 'forge.logging.marker.scan', 'INFO'
+			logLevel = org.slf4j.event.Level.INFO
+		}
+	}
+
+	// All three mods share the main source set for their Java code (one dev
+	// classpath, registry namespaces stay fantasyfurniture / fantasyfurniture_nordic /
+	// fantasyfurniture_complete). Each mod gets its own mod folder in development
+	// runs: the core mod uses the main source set output, the sets use their
+	// resource-only development source sets (see configureSetDevSourceSet). In
+	// production the sets are instead embedded jar-in-jar (see the jar task).
+	mods {
+		"${mod_id_core}" {
+			sourceSet(sourceSets.main)
+		}
+
+		"${mod_id_nordic}" {
+			sourceSet(sourceSets.nordicMod)
+		}
+
+		"${mod_id_complete}" {
+			sourceSet(sourceSets.completeMod)
+		}
+	}
+}
+
+dependencies {
+	// Optional integrations (compile-only; mods are optional at runtime).
+	compileOnly "mezz.jei:jei-${minecraft_version}-common-api:${jei_version}"
+	compileOnly "mezz.jei:jei-${minecraft_version}-neoforge-api:${jei_version}"
+	compileOnly "me.shedaniel:RoughlyEnoughItems-api-neoforge:${rei_version}"
 }
 
 // NeoForge datagen runs per mod, so each mod's pack root may write its own copy of
@@ -214,11 +288,11 @@ def configureSetJar = { String modId, TaskProvider metadataTask ->
 		duplicatesStrategy = DuplicatesStrategy.EXCLUDE
 		exclude('**/.cache/**')
 
+		// All of this set's code lives in xyz.apex.minecraft.fantasyfurniture.<suffix>
+		// and is compiled in the set's development source set (src/<suffix>Mod/java).
 		// Only this set's own packages — the core module already provides the shared
 		// classes, and the ModLauncher module layer rejects duplicate packages.
-		from(sourceSets.main.output.classesDirs) {
-			include "xyz/apex/minecraft/fantasyfurniture/${suffix}/**"
-		}
+		from(sourceSets.getByName("${suffix}Mod").output.classesDirs)
 		from("src/main/resources/assets/${modId}") {
 			into "assets/${modId}"
 		}
@@ -240,21 +314,32 @@ configureSetJar(mod_id_complete, generateCompleteMetadata)
 var nordicJar = tasks.named("${mod_id_nordic}Jar", Jar)
 var completeJar = tasks.named("${mod_id_complete}Jar", Jar)
 
-// The shipped core jar: core mod file + core resources + the embedded set jars.
-// The set packages are excluded from the core jar: they are provided by the embedded
-// set modules, and the ModLauncher module layer rejects packages present in two jars.
+// The shipped core jar: core mod file + core resources + the jar-in-jar manifest +
+// the embedded set jars. The set packages are excluded from the core jar: they are
+// provided by the embedded set modules, and the ModLauncher module layer rejects
+// packages present in two jars.
 tasks.named('jar', Jar) {
-	dependsOn nordicJar, completeJar, mergeSharedTags
+	dependsOn nordicJar, completeJar, mergeSharedTags, generateJarJarMetadata
 	duplicatesStrategy = DuplicatesStrategy.EXCLUDE
 	exclude('**/.cache/**')
 	exclude('xyz/apex/minecraft/fantasyfurniture/nordic/**')
 	exclude('xyz/apex/minecraft/fantasyfurniture/complete/**')
+	// Defensive: the sets' ServiceLoader registration files live in the sets' dev
+	// source sets (see configureSetDevSourceSet), so they are not in the main output
+	// anymore; each set jar carries its own copy (see configureSetJar). If they ever
+	// end up in the core jar again, the ModLauncher module layer would reject the
+	// core module for providing the set impl packages.
+	[mod_id_nordic, mod_id_complete].each { setModId ->
+		def setSuffix = setModId.startsWith('fantasyfurniture_') ? setModId.substring('fantasyfurniture_'.length()) : setModId
+		exclude "META-INF/services/${mod_group_id}.${setSuffix}.*"
+	}
 	from(nordicJar) {
 		into 'META-INF/jarjar'
 	}
 	from(completeJar) {
 		into 'META-INF/jarjar'
 	}
+	from(generateJarJarMetadata)
 }
 
 tasks.withType(JavaCompile).configureEach {
