@@ -12,8 +12,8 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import xyz.apex.minecraft.apexcore.common.lib.component.block.types.HorizontalFacingBlockComponent;
-import xyz.apex.minecraft.apexcore.common.lib.helper.VoxelShapeHelper;
+import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.types.HorizontalFacingBlockComponent;
+import xyz.apex.minecraft.fantasyfurniture.internal.lib.helper.VoxelShapeHelper;
 import xyz.apex.minecraft.fantasyfurniture.common.block.FurnaceBlock;
 import xyz.apex.minecraft.fantasyfurniture.common.block.component.FurnaceBlockComponent;
 import xyz.apex.minecraft.fantasyfurniture.nordic.common.NordicFurnitureSet;
@@ -37,6 +37,13 @@ public final class NordicOvenBlock extends FurnaceBlock
     {
         super(properties);
     }
+
+    @Override
+    protected NordicOvenBlock createCodecInstance(Properties properties)
+    {
+        return new NordicOvenBlock(properties);
+    }
+
 
     @Override
     protected BlockEntityType<?> getBlockEntityType()

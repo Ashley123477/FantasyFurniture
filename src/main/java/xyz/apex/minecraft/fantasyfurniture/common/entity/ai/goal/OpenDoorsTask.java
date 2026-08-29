@@ -14,7 +14,7 @@ import net.minecraft.world.level.pathfinder.Node;
 import org.apache.commons.lang3.mutable.MutableInt;
 import org.apache.commons.lang3.mutable.MutableObject;
 import org.jetbrains.annotations.Nullable;
-import xyz.apex.minecraft.apexcore.common.lib.component.block.BlockComponentHolder;
+import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.BlockComponentHolder;
 import xyz.apex.minecraft.fantasyfurniture.common.block.component.DoorComponent;
 
 import java.util.Objects;

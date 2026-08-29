@@ -2,20 +2,19 @@ package xyz.apex.minecraft.fantasyfurniture.neoforge;
 
 import net.minecraft.core.NonNullList;
 import net.minecraft.core.RegistryAccess;
-import net.minecraft.world.WorldlyContainer;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Recipe;
+import net.minecraft.world.item.crafting.SingleRecipeInput;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.AbstractFurnaceBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.pathfinder.BlockPathTypes;
 import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.Nullable;
-import xyz.apex.minecraft.apexcore.common.lib.PhysicalSide;
-import xyz.apex.minecraft.apexcore.mcforge.lib.EventBuses;
+import xyz.apex.minecraft.fantasyfurniture.internal.lib.PhysicalSide;
+import xyz.apex.minecraft.fantasyfurniture.internal.neoforge.lib.EventBuses;
 import xyz.apex.minecraft.fantasyfurniture.common.FantasyFurniture;
 import xyz.apex.minecraft.fantasyfurniture.common.FantasyFurnitureClient;
 
@@ -33,18 +32,11 @@ public final class FantasyFurnitureImpl implements FantasyFurniture
     }
 
     @Override
-    public void registerPathNodeType(Block block, BiFunction<BlockState, Boolean, @Nullable BlockPathTypes> getPathNodeType)
-    {
-        // TODO
-        //PathNodeTYp;
-    }
-
-    @Override
-    public boolean canBurn(WorldlyContainer container, RegistryAccess registryAccess, @Nullable RecipeHolder<?> recipe, NonNullList<ItemStack> items, int amount)
+    public boolean canBurn(SingleRecipeInput input, RegistryAccess registryAccess, @Nullable RecipeHolder<?> recipe, NonNullList<ItemStack> items, int amount)
     {
         if(!items.get(AbstractFurnaceBlockEntity.SLOT_INPUT).isEmpty() && recipe != null)
         {
-            var result = ((RecipeHolder<Recipe<WorldlyContainer>>) recipe).value().assemble(container, registryAccess);
+            var result = ((RecipeHolder<Recipe<SingleRecipeInput>>) recipe).value().assemble(input, registryAccess);
 
             if(result.isEmpty())
                 return false;
@@ -67,23 +59,23 @@ public final class FantasyFurnitureImpl implements FantasyFurniture
     }
 
     @Override
-    public boolean burn(WorldlyContainer container, RegistryAccess registryAccess, @Nullable RecipeHolder<?> recipe, NonNullList<ItemStack> items, int amount)
+    public boolean burn(SingleRecipeInput input, RegistryAccess registryAccess, @Nullable RecipeHolder<?> recipe, NonNullList<ItemStack> items, int amount)
     {
-        if(recipe != null && canBurn(container, registryAccess, recipe, items, amount))
+        if(recipe != null && canBurn(input, registryAccess, recipe, items, amount))
         {
-            var input = items.get(AbstractFurnaceBlockEntity.SLOT_INPUT);
-            var result = ((RecipeHolder<Recipe<WorldlyContainer>>) recipe).value().assemble(container, registryAccess);
+            var result = ((RecipeHolder<Recipe<SingleRecipeInput>>) recipe).value().assemble(input, registryAccess);
             var current = items.get(AbstractFurnaceBlockEntity.SLOT_RESULT);
+            var inputStack = items.get(AbstractFurnaceBlockEntity.SLOT_INPUT);
 
             if(current.isEmpty())
                 items.set(AbstractFurnaceBlockEntity.SLOT_RESULT, result.copy());
             else if(current.is(result.getItem()))
                 current.grow(result.getCount());
 
-            if(input.is(Blocks.WET_SPONGE.asItem()) && !items.get(AbstractFurnaceBlockEntity.SLOT_FUEL).isEmpty() && items.get(AbstractFurnaceBlockEntity.SLOT_FUEL).is(Items.BUCKET))
+            if(inputStack.is(Blocks.WET_SPONGE.asItem()) && !items.get(AbstractFurnaceBlockEntity.SLOT_FUEL).isEmpty() && items.get(AbstractFurnaceBlockEntity.SLOT_FUEL).is(Items.BUCKET))
                 items.set(AbstractFurnaceBlockEntity.SLOT_FUEL, new ItemStack(Items.WATER_BUCKET));
 
-            input.shrink(1);
+            inputStack.shrink(1);
             return true;
         }
         else

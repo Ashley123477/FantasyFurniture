@@ -9,11 +9,11 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import xyz.apex.minecraft.apexcore.common.lib.component.block.BaseBlockComponentHolder;
-import xyz.apex.minecraft.apexcore.common.lib.component.block.BlockComponentRegistrar;
-import xyz.apex.minecraft.apexcore.common.lib.component.block.types.BlockComponentTypes;
-import xyz.apex.minecraft.apexcore.common.lib.helper.VoxelShapeHelper;
-import xyz.apex.minecraft.apexcore.common.lib.multiblock.MultiBlockComponent;
+import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.BaseBlockComponentHolder;
+import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.BlockComponentRegistrar;
+import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.types.BlockComponentTypes;
+import xyz.apex.minecraft.fantasyfurniture.internal.lib.helper.VoxelShapeHelper;
+import xyz.apex.minecraft.fantasyfurniture.internal.lib.multiblock.MultiBlockComponent;
 import xyz.apex.minecraft.fantasyfurniture.common.FurnitureSets;
 import xyz.apex.minecraft.fantasyfurniture.common.block.component.FaceAttachingComponent;
 
@@ -45,6 +45,13 @@ public final class NordicFloorLightBlock extends BaseBlockComponentHolder
     {
         super(properties);
     }
+
+    @Override
+    protected NordicFloorLightBlock createCodecInstance(Properties properties)
+    {
+        return new NordicFloorLightBlock(properties);
+    }
+
 
     @Override
     protected void registerComponents(BlockComponentRegistrar registrar)

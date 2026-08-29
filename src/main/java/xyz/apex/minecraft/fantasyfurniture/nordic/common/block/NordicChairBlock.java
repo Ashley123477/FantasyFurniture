@@ -9,12 +9,12 @@ import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import xyz.apex.minecraft.apexcore.common.lib.component.block.BaseBlockComponentHolder;
-import xyz.apex.minecraft.apexcore.common.lib.component.block.BlockComponentRegistrar;
-import xyz.apex.minecraft.apexcore.common.lib.component.block.types.BlockComponentTypes;
-import xyz.apex.minecraft.apexcore.common.lib.component.block.types.HorizontalFacingBlockComponent;
-import xyz.apex.minecraft.apexcore.common.lib.helper.VoxelShapeHelper;
-import xyz.apex.minecraft.apexcore.common.lib.multiblock.MultiBlockComponent;
+import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.BaseBlockComponentHolder;
+import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.BlockComponentRegistrar;
+import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.types.BlockComponentTypes;
+import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.types.HorizontalFacingBlockComponent;
+import xyz.apex.minecraft.fantasyfurniture.internal.lib.helper.VoxelShapeHelper;
+import xyz.apex.minecraft.fantasyfurniture.internal.lib.multiblock.MultiBlockComponent;
 import xyz.apex.minecraft.fantasyfurniture.common.FurnitureSets;
 import xyz.apex.minecraft.fantasyfurniture.common.block.SeatBlock;
 import xyz.apex.minecraft.fantasyfurniture.common.block.component.SeatComponent;
@@ -45,6 +45,13 @@ public final class NordicChairBlock extends BaseBlockComponentHolder implements 
     {
         super(properties);
     }
+
+    @Override
+    protected NordicChairBlock createCodecInstance(Properties properties)
+    {
+        return new NordicChairBlock(properties);
+    }
+
 
     @Override
     public BlockPos getSittingPos(BlockGetter level, BlockState blockState, BlockPos pos)

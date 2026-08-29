@@ -6,6 +6,7 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.*;
@@ -15,23 +16,23 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.*;
 import net.minecraft.world.level.gameevent.GameEvent;
-import net.minecraft.world.level.pathfinder.BlockPathTypes;
+import net.minecraft.world.level.pathfinder.PathType;
 import net.minecraft.world.level.pathfinder.PathComputationType;
 import net.minecraft.world.phys.BlockHitResult;
 import org.apache.commons.lang3.Validate;
 import org.jetbrains.annotations.Nullable;
-import xyz.apex.minecraft.apexcore.common.lib.component.block.BaseBlockComponent;
-import xyz.apex.minecraft.apexcore.common.lib.component.block.BlockComponentHolder;
-import xyz.apex.minecraft.apexcore.common.lib.component.block.BlockComponentType;
-import xyz.apex.minecraft.apexcore.common.lib.component.block.types.BlockComponentTypes;
-import xyz.apex.minecraft.apexcore.common.lib.helper.InteractionResultHelper;
-import xyz.apex.minecraft.apexcore.common.lib.multiblock.MultiBlockComponent;
+import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.BaseBlockComponent;
+import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.BlockComponentHolder;
+import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.BlockComponentType;
+import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.types.BlockComponentTypes;
+import xyz.apex.minecraft.fantasyfurniture.internal.lib.helper.InteractionResultHelper;
+import xyz.apex.minecraft.fantasyfurniture.internal.lib.multiblock.MultiBlockComponent;
 import xyz.apex.minecraft.fantasyfurniture.common.FantasyFurniture;
 
 import java.util.Objects;
 import java.util.function.UnaryOperator;
 
-// TODO: Move into ApexCore
+// TODO: Move into InternalCore
 public final class DoorComponent extends BaseBlockComponent
 {
     public static final BlockComponentType<DoorComponent> COMPONENT_TYPE = BlockComponentType.register(FantasyFurniture.ID, "door", DoorComponent::new);
@@ -137,8 +138,8 @@ public final class DoorComponent extends BaseBlockComponent
         return MultiBlockComponent.setIndex(multiBlockType, rootBlockState, index);
     }
 
-    // TODO: Move to override in ApexCore
-    public boolean isPathfindable(BlockState blockState, BlockGetter level, BlockPos pos, PathComputationType pathType)
+    // TODO: Move to override in InternalCore
+    public boolean isPathfindable(BlockState blockState, PathComputationType pathType)
     {
         return switch(pathType) {
             default -> false;
@@ -246,14 +247,12 @@ public final class DoorComponent extends BaseBlockComponent
         }
     }
 
-    @Nullable
-    public static BlockPathTypes getPathNodeType(BlockState blockState, boolean neighbor)
+    @Override
+    public PathType getPathType(BlockState blockState, Mob mob)
     {
-        return BlockComponentHolder.mapAsComponent(blockState, COMPONENT_TYPE, component -> {
-            if(blockState.getValue(DoorComponent.OPEN))
-                return BlockPathTypes.DOOR_OPEN;
-            else
-                return component.getBlockSetType().canOpenByHand() ? BlockPathTypes.DOOR_WOOD_CLOSED : BlockPathTypes.DOOR_IRON_CLOSED;
-        }).orElse(null);
+        if(blockState.getValue(DoorComponent.OPEN))
+            return PathType.DOOR_OPEN;
+        else
+            return getBlockSetType().canOpenByHand() ? PathType.DOOR_WOOD_CLOSED : PathType.DOOR_IRON_CLOSED;
     }
 }

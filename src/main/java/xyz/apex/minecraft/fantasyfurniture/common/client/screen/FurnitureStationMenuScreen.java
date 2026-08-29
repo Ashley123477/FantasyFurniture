@@ -7,23 +7,23 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Inventory;
-import xyz.apex.minecraft.apexcore.common.lib.PhysicalSide;
-import xyz.apex.minecraft.apexcore.common.lib.SideOnly;
-import xyz.apex.minecraft.apexcore.common.lib.menu.SimpleContainerMenuScreen;
+import xyz.apex.minecraft.fantasyfurniture.internal.lib.PhysicalSide;
+import xyz.apex.minecraft.fantasyfurniture.internal.lib.SideOnly;
+import xyz.apex.minecraft.fantasyfurniture.internal.lib.menu.SimpleContainerMenuScreen;
 import xyz.apex.minecraft.fantasyfurniture.common.FantasyFurniture;
 import xyz.apex.minecraft.fantasyfurniture.common.menu.FurnitureStationMenu;
 
 @SideOnly(PhysicalSide.CLIENT)
 public final class FurnitureStationMenuScreen extends SimpleContainerMenuScreen<FurnitureStationMenu>
 {
-    public static final ResourceLocation SPRITE_RECIPE = new ResourceLocation(FantasyFurniture.ID, "container/furniture_station/recipe");
-    public static final ResourceLocation SPRITE_RECIPE_BACKGROUND = new ResourceLocation(FantasyFurniture.ID, "container/furniture_station/recipe_background");
-    public static final ResourceLocation SPRITE_RECIPE_HIGHLIGHTED = new ResourceLocation(FantasyFurniture.ID, "container/furniture_station/recipe_highlighted");
-    public static final ResourceLocation SPRITE_RECIPE_SELECTED = new ResourceLocation(FantasyFurniture.ID, "container/furniture_station/recipe_selected");
-    public static final ResourceLocation SPRITE_SCROLLER = new ResourceLocation(FantasyFurniture.ID, "container/furniture_station/scroller");
-    public static final ResourceLocation SPRITE_SCROLLER_BACKGROUND = new ResourceLocation(FantasyFurniture.ID, "container/furniture_station/scroller_background");
-    public static final ResourceLocation SPRITE_SCROLLER_DISABLED = new ResourceLocation(FantasyFurniture.ID, "container/furniture_station/scroller_disabled");
-    public static final ResourceLocation SPRITE_ARROW = new ResourceLocation(FantasyFurniture.ID, "container/furniture_station/arrow");
+    public static final ResourceLocation SPRITE_RECIPE = ResourceLocation.fromNamespaceAndPath(FantasyFurniture.ID, "container/furniture_station/recipe");
+    public static final ResourceLocation SPRITE_RECIPE_BACKGROUND = ResourceLocation.fromNamespaceAndPath(FantasyFurniture.ID, "container/furniture_station/recipe_background");
+    public static final ResourceLocation SPRITE_RECIPE_HIGHLIGHTED = ResourceLocation.fromNamespaceAndPath(FantasyFurniture.ID, "container/furniture_station/recipe_highlighted");
+    public static final ResourceLocation SPRITE_RECIPE_SELECTED = ResourceLocation.fromNamespaceAndPath(FantasyFurniture.ID, "container/furniture_station/recipe_selected");
+    public static final ResourceLocation SPRITE_SCROLLER = ResourceLocation.fromNamespaceAndPath(FantasyFurniture.ID, "container/furniture_station/scroller");
+    public static final ResourceLocation SPRITE_SCROLLER_BACKGROUND = ResourceLocation.fromNamespaceAndPath(FantasyFurniture.ID, "container/furniture_station/scroller_background");
+    public static final ResourceLocation SPRITE_SCROLLER_DISABLED = ResourceLocation.fromNamespaceAndPath(FantasyFurniture.ID, "container/furniture_station/scroller_disabled");
+    public static final ResourceLocation SPRITE_ARROW = ResourceLocation.fromNamespaceAndPath(FantasyFurniture.ID, "container/furniture_station/arrow");
 
     private float scrollOffs = 0F;
     private boolean scrolling = false;

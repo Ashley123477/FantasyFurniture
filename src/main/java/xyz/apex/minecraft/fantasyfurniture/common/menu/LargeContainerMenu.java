@@ -1,11 +1,12 @@
 package xyz.apex.minecraft.fantasyfurniture.common.menu;
 
 import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.MenuType;
-import xyz.apex.minecraft.apexcore.common.lib.menu.SimpleContainerMenu;
+import xyz.apex.minecraft.fantasyfurniture.internal.lib.menu.SimpleContainerMenu;
 
 public class LargeContainerMenu extends SimpleContainerMenu
 {
@@ -25,7 +26,7 @@ public class LargeContainerMenu extends SimpleContainerMenu
         bindPlayerInventory(playerInventory, SLOT_BORDER_OFFSET, 140, this::addSlot);
     }
 
-    public static LargeContainerMenu forNetwork(MenuType<? extends LargeContainerMenu> menuType, int syncId, Inventory inventory, FriendlyByteBuf buffer)
+    public static LargeContainerMenu forNetwork(MenuType<? extends LargeContainerMenu> menuType, int syncId, Inventory inventory, RegistryFriendlyByteBuf buffer)
     {
         return new LargeContainerMenu(menuType, syncId, inventory, new SimpleContainer(SLOT_COUNT));
     }

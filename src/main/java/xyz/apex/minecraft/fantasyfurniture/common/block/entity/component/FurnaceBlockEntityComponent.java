@@ -23,7 +23,9 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.AbstractCookingRecipe;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeManager;
+import net.minecraft.world.item.crafting.RecipeInput;
 import net.minecraft.world.item.crafting.RecipeType;
+import net.minecraft.world.item.crafting.SingleRecipeInput;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.AbstractFurnaceBlockEntity;
@@ -32,11 +34,11 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 import org.apache.commons.lang3.Validate;
 import org.jetbrains.annotations.Nullable;
-import xyz.apex.minecraft.apexcore.common.lib.PhysicalSide;
-import xyz.apex.minecraft.apexcore.common.lib.SideOnly;
-import xyz.apex.minecraft.apexcore.common.lib.component.block.entity.BaseContainerBlockEntityComponent;
-import xyz.apex.minecraft.apexcore.common.lib.component.block.entity.BlockEntityComponentHolder;
-import xyz.apex.minecraft.apexcore.common.lib.component.block.entity.BlockEntityComponentType;
+import xyz.apex.minecraft.fantasyfurniture.internal.lib.PhysicalSide;
+import xyz.apex.minecraft.fantasyfurniture.internal.lib.SideOnly;
+import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.entity.BaseContainerBlockEntityComponent;
+import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.entity.BlockEntityComponentHolder;
+import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.entity.BlockEntityComponentType;
 import xyz.apex.minecraft.fantasyfurniture.common.FantasyFurniture;
 import xyz.apex.minecraft.fantasyfurniture.common.block.component.FurnaceBlockComponent;
 
@@ -72,12 +74,12 @@ public final class FurnaceBlockEntityComponent extends BaseContainerBlockEntityC
 
     @Nullable private RecipeBookType recipeBookType;
     @Nullable private RecipeType<? extends AbstractCookingRecipe> recipeType;
-    @Nullable private RecipeManager.CachedCheck<Container, ? extends AbstractCookingRecipe> quickCheck;
+    @Nullable private RecipeManager.CachedCheck<SingleRecipeInput, ? extends AbstractCookingRecipe> quickCheck;
     private ToIntBiFunction<ItemStack, Integer> burnDurationModifier = (stack, burnDuration) -> burnDuration;
     private Supplier<Supplier<AbstractFurnaceRecipeBookComponent>> recipeBookComponent = () -> SmeltingRecipeBookComponent::new;
-    private ResourceLocation menuTexture = new ResourceLocation("textures/gui/container/furnace.png");
-    private ResourceLocation litProgressSprite = new ResourceLocation("container/furnace/lit_progress");
-    private ResourceLocation burnProgressSprite = new ResourceLocation("container/furnace/burn_progress");
+    private ResourceLocation menuTexture = ResourceLocation.parse("textures/gui/container/furnace.png");
+    private ResourceLocation litProgressSprite = ResourceLocation.parse("container/furnace/lit_progress");
+    private ResourceLocation burnProgressSprite = ResourceLocation.parse("container/furnace/burn_progress");
 
     private FurnaceBlockEntityComponent(BlockEntityComponentHolder componentHolder)
     {
@@ -152,7 +154,7 @@ public final class FurnaceBlockEntityComponent extends BaseContainerBlockEntityC
         return Objects.requireNonNull(recipeBookType);
     }
 
-    private RecipeManager.CachedCheck<Container, ? extends AbstractCookingRecipe> getQuickCheck()
+    private RecipeManager.CachedCheck<SingleRecipeInput, ? extends AbstractCookingRecipe> getQuickCheck()
     {
         return Objects.requireNonNull(quickCheck);
     }
@@ -318,7 +320,7 @@ public final class FurnaceBlockEntityComponent extends BaseContainerBlockEntityC
 
         recipesUsed.clear();
         var recipesUsedTag = tag.getCompound("RecipesUsed");
-        recipesUsedTag.getAllKeys().forEach(key -> recipesUsed.put(new ResourceLocation(key), recipesUsedTag.getInt(key)));
+        recipesUsedTag.getAllKeys().forEach(key -> recipesUsed.put(ResourceLocation.parse(key), recipesUsedTag.getInt(key)));
     }
 
     @Override
@@ -355,7 +357,7 @@ public final class FurnaceBlockEntityComponent extends BaseContainerBlockEntityC
         var currentInput = furnace.getInput();
         var changed = false;
 
-        if(!ItemStack.isSameItemSameTags(furnace.lastInput, currentInput))
+        if(!ItemStack.isSameItem(furnace.lastInput, currentInput))
         {
             furnace.cookingTotalTime = getTotalCookTime(level, furnace);
             furnace.cookingProgress = 0;
@@ -375,10 +377,10 @@ public final class FurnaceBlockEntityComponent extends BaseContainerBlockEntityC
 
         if(furnace.isLit() || hasFuel && hasInput)
         {
-            var recipe = hasInput ? furnace.getQuickCheck().getRecipeFor(furnace, level).orElse(null) : null;
+            var recipe = hasInput ? furnace.getQuickCheck().getRecipeFor(new SingleRecipeInput(furnace.getInput()), level).orElse(null) : null;
             var maxStackSize = furnace.getMaxStackSize();
 
-            if(!furnace.isLit() && FantasyFurniture.INSTANCE.canBurn(furnace, level.registryAccess(), recipe, items, maxStackSize))
+            if(!furnace.isLit() && FantasyFurniture.INSTANCE.canBurn(new SingleRecipeInput(furnace.getInput()), level.registryAccess(), recipe, items, maxStackSize))
             {
                 furnace.litTime = furnace.getBurnDuration(fuel);
                 furnace.litDuration = furnace.litTime;
@@ -401,7 +403,7 @@ public final class FurnaceBlockEntityComponent extends BaseContainerBlockEntityC
                 }
             }
 
-            if(furnace.isLit() && FantasyFurniture.INSTANCE.canBurn(furnace, level.registryAccess(), recipe, items, maxStackSize))
+            if(furnace.isLit() && FantasyFurniture.INSTANCE.canBurn(new SingleRecipeInput(furnace.getInput()), level.registryAccess(), recipe, items, maxStackSize))
             {
                 furnace.cookingProgress++;
 
@@ -410,7 +412,7 @@ public final class FurnaceBlockEntityComponent extends BaseContainerBlockEntityC
                     furnace.cookingProgress = 0;
                     furnace.cookingTotalTime = getTotalCookTime(level, furnace);
 
-                    if(FantasyFurniture.INSTANCE.burn(furnace, level.registryAccess(), recipe, items, maxStackSize))
+                    if(FantasyFurniture.INSTANCE.burn(new SingleRecipeInput(furnace.getInput()), level.registryAccess(), recipe, items, maxStackSize))
                         furnace.setRecipeUsed(recipe);
 
                     changed = true;
@@ -435,6 +437,6 @@ public final class FurnaceBlockEntityComponent extends BaseContainerBlockEntityC
 
     private static int getTotalCookTime(Level level, FurnaceBlockEntityComponent component)
     {
-        return component.getQuickCheck().getRecipeFor(component, level).map(RecipeHolder::value).map(AbstractCookingRecipe::getCookingTime).orElse(BURN_TIME_STANDARD);
+        return component.getQuickCheck().getRecipeFor(new SingleRecipeInput(component.getInput()), level).map(RecipeHolder::value).map(AbstractCookingRecipe::getCookingTime).orElse(BURN_TIME_STANDARD);
     }
 }
