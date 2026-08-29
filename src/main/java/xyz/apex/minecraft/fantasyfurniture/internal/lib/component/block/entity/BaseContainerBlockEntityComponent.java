@@ -2,6 +2,7 @@ package xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.entity;
 
 import net.minecraft.core.Direction;
 import net.minecraft.core.NonNullList;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.Container;
 import net.minecraft.world.ContainerHelper;
@@ -58,18 +59,18 @@ public class BaseContainerBlockEntityComponent<T extends BaseContainerBlockEntit
 
     @MustBeInvokedByOverriders
     @Override
-    public void serializeInto(CompoundTag tag, boolean forNetwork)
+    public void serializeInto(CompoundTag tag, boolean forNetwork, HolderLookup.Provider registries)
     {
-        ContainerHelper.saveAllItems(tag, getItems(), getGameObject().getLevel().registryAccess());
+        ContainerHelper.saveAllItems(tag, getItems(), registries);
     }
 
     @MustBeInvokedByOverriders
     @Override
-    public void deserializeFrom(CompoundTag tag, boolean fromNetwork)
+    public void deserializeFrom(CompoundTag tag, boolean fromNetwork, HolderLookup.Provider registries)
     {
         var items = getItems();
         items.clear();
-        ContainerHelper.loadAllItems(tag, items, getGameObject().getLevel().registryAccess());
+        ContainerHelper.loadAllItems(tag, items, registries);
     }
 
     @Override

@@ -1,5 +1,6 @@
 package xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.entity.types;
 
+import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.LockCode;
 import net.minecraft.world.entity.player.Player;
@@ -66,13 +67,13 @@ public final class LockCodeBlockEntityComponent extends BaseBlockEntityComponent
     }
 
     @Override
-    public void serializeInto(CompoundTag tag, boolean forNetwork)
+    public void serializeInto(CompoundTag tag, boolean forNetwork, HolderLookup.Provider registries)
     {
         lockCode.addToTag(tag);
     }
 
     @Override
-    public void deserializeFrom(CompoundTag tag, boolean fromNetwork)
+    public void deserializeFrom(CompoundTag tag, boolean fromNetwork, HolderLookup.Provider registries)
     {
         lockCode = LockCode.fromTag(tag);
     }

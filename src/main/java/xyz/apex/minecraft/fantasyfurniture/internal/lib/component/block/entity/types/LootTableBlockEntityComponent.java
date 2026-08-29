@@ -3,6 +3,7 @@ package xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.entity.
 import net.minecraft.advancements.CriteriaTriggers;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.storage.loot.LootTable;
@@ -90,7 +91,7 @@ public final class LootTableBlockEntityComponent extends BaseBlockEntityComponen
     }
 
     @Override
-    public void serializeInto(CompoundTag tag, boolean forNetwork)
+    public void serializeInto(CompoundTag tag, boolean forNetwork, HolderLookup.Provider registries)
     {
         if(lootTableId == null)
             return;
@@ -102,7 +103,7 @@ public final class LootTableBlockEntityComponent extends BaseBlockEntityComponen
     }
 
     @Override
-    public void deserializeFrom(CompoundTag tag, boolean fromNetwork)
+    public void deserializeFrom(CompoundTag tag, boolean fromNetwork, HolderLookup.Provider registries)
     {
         clearLootTable();
 
