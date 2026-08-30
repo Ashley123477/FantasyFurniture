@@ -10,7 +10,6 @@ import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.crafting.CraftingInput;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeSerializer;
@@ -19,11 +18,10 @@ import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.Nullable;
 import xyz.apex.minecraft.fantasyfurniture.common.FantasyFurniture;
-import xyz.apex.minecraft.fantasyfurniture.common.menu.FurnitureStationMenu;
 
 import java.util.Objects;
 
-public final class FurnitureStationRecipe implements Recipe<CraftingInput>
+public final class FurnitureStationRecipe implements Recipe<FurnitureStationRecipeInput>
 {
     private static final String JSON_GROUP = "group";
     private static final String JSON_INGREDIENT_A = "ingredient_a";
@@ -59,11 +57,13 @@ public final class FurnitureStationRecipe implements Recipe<CraftingInput>
         this.count = count;
     }
 
-    private boolean matches(CraftingInput input)
+    private boolean matches(FurnitureStationRecipeInput input)
     {
-        var inputA = input.getItem(FurnitureStationMenu.SLOT_INGREDIENT_A);
-        var inputB = input.getItem(FurnitureStationMenu.SLOT_INGREDIENT_B);
-        var bindingAgent = input.getItem(FurnitureStationMenu.SLOT_BINDING_AGENT);
+        // The input is the station's fixed three-position view (see FurnitureStationRecipeInput),
+        // so these semantic slot indices are stable even when slots are empty.
+        var inputA = input.getItem(FurnitureStationRecipeInput.SLOT_INGREDIENT_A);
+        var inputB = input.getItem(FurnitureStationRecipeInput.SLOT_INGREDIENT_B);
+        var bindingAgent = input.getItem(FurnitureStationRecipeInput.SLOT_BINDING_AGENT);
 
         return ingredientA.test(inputA) && ingredientB.test(inputB) && bindingAgent.is(FantasyFurniture.FURNITURE_STATION_BINDING_AGENT);
     }
@@ -96,13 +96,13 @@ public final class FurnitureStationRecipe implements Recipe<CraftingInput>
     }
 
     @Override
-    public boolean matches(CraftingInput input, Level level)
+    public boolean matches(FurnitureStationRecipeInput input, Level level)
     {
         return matches(input);
     }
 
     @Override
-    public ItemStack assemble(CraftingInput input, HolderLookup.Provider registryAccess)
+    public ItemStack assemble(FurnitureStationRecipeInput input, HolderLookup.Provider registryAccess)
     {
         return matches(input) ? getResultItem(registryAccess) : ItemStack.EMPTY;
     }
@@ -110,7 +110,8 @@ public final class FurnitureStationRecipe implements Recipe<CraftingInput>
     @Override
     public boolean canCraftInDimensions(int width, int height)
     {
-        return width * height >= 3;
+        // Not a crafting-grid recipe; dimension checks only apply to the vanilla crafting table.
+        return true;
     }
 
     @Override
