@@ -33,7 +33,7 @@ import java.util.stream.Stream;
 
 public final class RecipeProvider implements DataProvider, RecipeOutput
 {
-    public static final ProviderType<RecipeProvider> PROVIDER_TYPE = ProviderType.register(ResourceLocation.fromNamespaceAndPath(InternalCore.ID, "recipes"), RecipeProvider::new);
+    public static final ProviderType<RecipeProvider> PROVIDER_TYPE = ProviderType.register(ResourceLocation.fromNamespaceAndPath(InternalCore.ID, "recipe"), RecipeProvider::new);
 
     private final ProviderType.ProviderContext context;
     private final List<Entry> entries = Lists.newArrayList();
@@ -107,8 +107,8 @@ public final class RecipeProvider implements DataProvider, RecipeOutput
             var set = Sets.<ResourceLocation>newHashSet();
 
             var packOutput = context.packOutput();
-            var recipePaths = packOutput.createPathProvider(PackOutput.Target.DATA_PACK, "recipes");
-            var advancementPaths = packOutput.createPathProvider(PackOutput.Target.DATA_PACK, "advancements");
+            var recipePaths = packOutput.createPathProvider(PackOutput.Target.DATA_PACK, "recipe");
+            var advancementPaths = packOutput.createPathProvider(PackOutput.Target.DATA_PACK, "advancement");
 
             for(var entry : entries)
             {
