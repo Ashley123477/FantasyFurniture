@@ -6,7 +6,9 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.data.models.model.ModelLocationUtils;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.BlockTags;
+import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -184,7 +186,7 @@ public interface FurnitureSets
 
     static <R extends AbstractRegistrar<R>, B extends Block> BlockBuilder<R, B, R> paintingSmall(R registrar, WoodType woodType, BlockFactory<B> blockFactory)
     {
-        return registrar
+        var builder = registrar
                 .object("painting_small")
                 .block(blockFactory)
                 .copyInitialPropertiesFrom(() -> Blocks.OAK_PLANKS)
@@ -196,9 +198,25 @@ public interface FurnitureSets
                         )
                         .with(facingProperties())
                 )
-                .tag(BlockTags.MINEABLE_WITH_AXE)
-                .defaultItem()
-        ;
+                .tag(BlockTags.MINEABLE_WITH_AXE);
+
+        // The block model geometry is a wall-mounted flat panel (z = 14..16), so its geometric
+        // centre is offset in Z and the inventory icon renders off-centre. The item model
+        // inherits the parent display transforms per context, so only the GUI transform is
+        // overridden here to add the correction translation; all other contexts are unchanged.
+        builder.item(BlockItem::new)
+               .model((provider, lookup, entry) ->
+               {
+                   var modelBuilder = provider.blockItem(entry.value());
+
+                   modelBuilder.transform(ItemDisplayContext.GUI)
+                              .rotation(30F, 225F, 0F)
+                              .translation(3.0936F, -1.5468F, 2.6791F)
+                              .scale(0.625F);
+               })
+               .build();
+
+        return builder;
     }
 
     static <R extends AbstractRegistrar<R>, B extends Block> BlockBuilder<R, B, R> paintingWide(R registrar, WoodType woodType, BlockFactory<B> blockFactory)
