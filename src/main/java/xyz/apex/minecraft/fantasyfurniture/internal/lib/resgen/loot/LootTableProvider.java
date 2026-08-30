@@ -38,7 +38,7 @@ import java.util.stream.Stream;
 
 public final class LootTableProvider extends net.minecraft.data.loot.LootTableProvider
 {
-    public static final ProviderType<LootTableProvider> PROVIDER_TYPE = ProviderType.register(ResourceLocation.fromNamespaceAndPath(InternalCore.ID, "loot_tables"), LootTableProvider::new);
+    public static final ProviderType<LootTableProvider> PROVIDER_TYPE = ProviderType.register(ResourceLocation.fromNamespaceAndPath(InternalCore.ID, "loot_table"), LootTableProvider::new);
     private static final Map<ResourceLocation, LootType<?>> LOOT_TYPES = Maps.newHashMap();
 
     private static final Set<Item> VANILLA_EXPLOSION_RESISTANT = Stream.of(
@@ -131,7 +131,7 @@ public final class LootTableProvider extends net.minecraft.data.loot.LootTablePr
             throw new IllegalStateException("Failed to validate loot tables, see logs");
         }
 
-        var pathProvider = context.packOutput().createPathProvider(PackOutput.Target.DATA_PACK, "loot_tables");
+        var pathProvider = context.packOutput().createPathProvider(PackOutput.Target.DATA_PACK, "loot_table");
 
         return CompletableFuture.allOf(lootTables.entrySet().stream().map(entry -> DataProvider.saveStable(
                 cache,
