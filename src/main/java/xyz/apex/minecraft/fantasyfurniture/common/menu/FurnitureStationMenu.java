@@ -3,7 +3,6 @@ package xyz.apex.minecraft.fantasyfurniture.common.menu;
 import com.google.common.collect.Lists;
 import com.google.common.util.concurrent.Runnables;
 import net.minecraft.core.HolderLookup;
-import net.minecraft.core.NonNullList;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -13,13 +12,13 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.*;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.crafting.CraftingInput;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.level.Level;
 import xyz.apex.minecraft.fantasyfurniture.internal.lib.menu.EnhancedSlot;
 import xyz.apex.minecraft.fantasyfurniture.internal.lib.menu.SimpleContainerMenu;
 import xyz.apex.minecraft.fantasyfurniture.common.FantasyFurniture;
 import xyz.apex.minecraft.fantasyfurniture.common.recipe.FurnitureStationRecipe;
+import xyz.apex.minecraft.fantasyfurniture.common.recipe.FurnitureStationRecipeInput;
 
 import java.util.List;
 
@@ -99,9 +98,12 @@ public final class FurnitureStationMenu extends AbstractContainerMenu
     }
 
 
-    private CraftingInput createCraftingInput()
+    private FurnitureStationRecipeInput createRecipeInput()
     {
-        return CraftingInput.of(SLOT_COUNT, 1, NonNullList.of(ItemStack.EMPTY, inputSlotA.getItem(), inputSlotB.getItem(), bindingAgentSlot.getItem()));
+        // Fixed three-position view: 0 = ingredient A, 1 = ingredient B, 2 = binding agent.
+        // Empty slots are preserved as EMPTY so a partially-filled station still exposes every
+        // semantic position to recipe matching (CraftingInput would crop/reposition them).
+        return new FurnitureStationRecipeInput(inputSlotA.getItem(), inputSlotB.getItem(), bindingAgentSlot.getItem());
     }
 
     private void setupRecipeList(Container container)
@@ -115,7 +117,7 @@ public final class FurnitureStationMenu extends AbstractContainerMenu
 
         recipes.clear();
         recipeSlot.set(ItemStack.EMPTY);
-        recipes.addAll(level.getRecipeManager().getRecipesFor(FantasyFurniture.FURNITURE_STATION_RECIPE, createCraftingInput(), level));
+        recipes.addAll(level.getRecipeManager().getRecipesFor(FantasyFurniture.FURNITURE_STATION_RECIPE, createRecipeInput(), level));
 
         var index = selectedRecipeIndex.get();
 
@@ -123,7 +125,7 @@ public final class FurnitureStationMenu extends AbstractContainerMenu
         {
             var recipeHolder = recipes.get(index);
             var recipe = recipeHolder.value();
-            var result = recipe.assemble(createCraftingInput(), level.registryAccess());
+            var result = recipe.assemble(createRecipeInput(), level.registryAccess());
 
             if(result.isItemEnabled(level.enabledFeatures()))
             {
@@ -150,7 +152,7 @@ public final class FurnitureStationMenu extends AbstractContainerMenu
         {
             var recipeHolder = recipes.get(index);
             var recipe = recipeHolder.value();
-            var result = recipe.assemble(createCraftingInput(), level.registryAccess());
+            var result = recipe.assemble(createRecipeInput(), level.registryAccess());
 
             if(result.isItemEnabled(level.enabledFeatures()))
             {
