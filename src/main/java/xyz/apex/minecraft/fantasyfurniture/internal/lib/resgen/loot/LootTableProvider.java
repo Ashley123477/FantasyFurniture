@@ -39,7 +39,7 @@ import java.util.stream.Stream;
 public final class LootTableProvider extends net.minecraft.data.loot.LootTableProvider
 {
     public static final ProviderType<LootTableProvider> PROVIDER_TYPE = ProviderType.register(ResourceLocation.fromNamespaceAndPath(InternalCore.ID, "loot_table"), LootTableProvider::new);
-    private static final Map<ResourceLocation, LootType<?>> LOOT_TYPES = Maps.newHashMap();
+    private static final Map<ResourceLocation, LootType<?>> LOOT_TYPES = Maps.newConcurrentMap();
 
     private static final Set<Item> VANILLA_EXPLOSION_RESISTANT = Stream.of(
             Blocks.DRAGON_EGG, Blocks.BEACON, Blocks.CONDUIT, Blocks.SKELETON_SKULL, Blocks.WITHER_SKELETON_SKULL,

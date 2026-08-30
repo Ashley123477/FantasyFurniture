@@ -3,23 +3,26 @@ package xyz.apex.minecraft.fantasyfurniture.internal.lib.multiblock;
 import com.google.common.collect.ImmutableList;
 import com.google.common.collect.Lists;
 import com.google.common.collect.Sets;
-import it.unimi.dsi.fastutil.ints.Int2ObjectMap;
-import it.unimi.dsi.fastutil.ints.Int2ObjectOpenHashMap;
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 
+import java.util.Collection;
 import java.util.List;
 
 public final class MultiBlockType
 {
-    private static final Int2ObjectMap<IntegerProperty> BLOCK_STATE_PROPERTIES = new Int2ObjectOpenHashMap<>();
+    private static final Map<Integer, IntegerProperty> BLOCK_STATE_PROPERTIES = new ConcurrentHashMap<>();
 
     private final List<BlockPos> localPositions;
     private final boolean renderAtOriginOnly;
+    private final boolean modelFrame;
 
-    private MultiBlockType(List<String[]> pattern, boolean renderAtOriginOnly)
+    private MultiBlockType(List<String[]> pattern, boolean renderAtOriginOnly, boolean modelFrame)
     {
         this.renderAtOriginOnly = renderAtOriginOnly;
+        this.modelFrame = modelFrame;
 
         var positions = Sets.<BlockPos>newHashSet();
 
@@ -44,9 +47,27 @@ public final class MultiBlockType
         localPositions = ImmutableList.copyOf(positions);
     }
 
+    private MultiBlockType(Collection<BlockPos> positions, boolean renderAtOriginOnly, boolean modelFrame)
+    {
+        this.renderAtOriginOnly = renderAtOriginOnly;
+        this.modelFrame = modelFrame;
+        this.localPositions = ImmutableList.copyOf(positions);
+    }
+
     public boolean renderAtOriginOnly()
     {
         return renderAtOriginOnly;
+    }
+
+    /**
+     * {@code true} when the pattern's canonical frame is the model frame, i.e. the geometry
+     * and blockstate rotation used for {@code facing = NORTH} (no rotation). The default is
+     * {@code false}, preserving the historical local-position rotation table. See
+     * {@link MultiBlockComponent#rotateLocalPosition(MultiBlockType, BlockPos, Direction)}.
+     */
+    public boolean isModelFrame()
+    {
+        return modelFrame;
     }
 
     public List<BlockPos> getLocalPositions()
@@ -61,7 +82,11 @@ public final class MultiBlockType
 
     public IntegerProperty getProperty()
     {
-        return property(localPositions.size());
+        // The property's max value is the last valid local-position index (size - 1).
+        // Passing the size itself would create a phantom block state whose index is
+        // out of range for {@link #getLocalPositions()}, which crashes any consumer
+        // that maps a state to a position (e.g. shape computation during registry bake).
+        return property(localPositions.size() - 1);
     }
 
     public static Builder builder()
@@ -77,7 +102,9 @@ public final class MultiBlockType
     public static final class Builder
     {
         private final List<String[]> pattern = Lists.newArrayList();
+        private List<BlockPos> positions = null;
         private boolean renderAtOriginOnly = false;
+        private boolean modelFrame = false;
 
         private Builder()
         {
@@ -89,15 +116,43 @@ public final class MultiBlockType
             return this;
         }
 
+        /**
+         * Defines the pattern's local positions explicitly, in index order. Unlike the row
+         * based {@link #with(String...)} form this supports arbitrary offsets (including
+         * negative coordinates), which is required by models whose geometry extends behind
+         * the pattern root in the canonical (north-facing) model frame.
+         */
+        public Builder withPositions(BlockPos firstPosition, BlockPos... positions)
+        {
+            if(this.positions == null)
+                this.positions = Lists.newArrayList();
+
+            this.positions.add(firstPosition);
+            this.positions.addAll(List.of(positions));
+            return this;
+        }
+
         public Builder renderAtOriginOnly()
         {
             renderAtOriginOnly = true;
             return this;
         }
 
+        /**
+         * Marks the pattern as defined in the model frame (see {@link MultiBlockType#isModelFrame()}).
+         */
+        public Builder modelFrame()
+        {
+            modelFrame = true;
+            return this;
+        }
+
         public MultiBlockType build()
         {
-            return new MultiBlockType(pattern, renderAtOriginOnly);
+            if(positions != null)
+                return new MultiBlockType(positions, renderAtOriginOnly, modelFrame);
+
+            return new MultiBlockType(pattern, renderAtOriginOnly, modelFrame);
         }
     }
 }

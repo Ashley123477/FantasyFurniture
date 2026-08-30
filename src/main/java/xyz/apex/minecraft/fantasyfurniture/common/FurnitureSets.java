@@ -47,6 +47,7 @@ import xyz.apex.minecraft.fantasyfurniture.common.block.entity.SmallContainerBlo
 import xyz.apex.minecraft.fantasyfurniture.common.block.property.ConnectionType;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Set;
 import java.util.function.Function;
@@ -76,8 +77,13 @@ public interface FurnitureSets
 
     static <R extends AbstractRegistrar<R>, B extends Block> BlockBuilder<R, B, R> wool(R registrar, BlockFactory<B> blockFactory)
     {
+        return wool(registrar, blockFactory, "");
+    }
+
+    static <R extends AbstractRegistrar<R>, B extends Block> BlockBuilder<R, B, R> wool(R registrar, BlockFactory<B> blockFactory, String family)
+    {
         return registrar
-                .object("wool")
+                .object(objectName(family, "wool"))
                 .block(blockFactory)
                 .copyInitialPropertiesFrom(() -> Blocks.WHITE_WOOL)
                 .tag(BlockTags.WOOL)
@@ -87,8 +93,13 @@ public interface FurnitureSets
 
     static <R extends AbstractRegistrar<R>, B extends CarpetBlock> BlockBuilder<R, B, R> carpet(R registrar, BlockFactory<B> blockFactory, BlockEntry<? extends Block> wool)
     {
+        return carpet(registrar, blockFactory, wool, "");
+    }
+
+    static <R extends AbstractRegistrar<R>, B extends CarpetBlock> BlockBuilder<R, B, R> carpet(R registrar, BlockFactory<B> blockFactory, BlockEntry<? extends Block> wool, String family)
+    {
         return registrar
-                .object("carpet")
+                .object(objectName(family, "carpet"))
                 .block(blockFactory)
                 .copyInitialPropertiesFrom(() -> Blocks.WHITE_CARPET)
                 .tag(BlockTags.WOOL_CARPETS)
@@ -97,10 +108,25 @@ public interface FurnitureSets
         ;
     }
 
+    /**
+     * Builds the registration name for an object of the given furniture family. An empty
+     * family produces the plain name, a non-empty family produces a nested
+     * {@code family/name} path (see {@link net.minecraft.resources.ResourceLocation}).
+     */
+    private static String objectName(String family, String name)
+    {
+        return family == null || family.isEmpty() ? name : family + "/" + name;
+    }
+
     static <R extends AbstractRegistrar<R>, B extends Block> BlockBuilder<R, B, R> wallLight(R registrar, WoodType woodType, BlockFactory<B> blockFactory)
     {
+        return wallLight(registrar, woodType, blockFactory, "");
+    }
+
+    static <R extends AbstractRegistrar<R>, B extends Block> BlockBuilder<R, B, R> wallLight(R registrar, WoodType woodType, BlockFactory<B> blockFactory, String family)
+    {
         return registrar
-                .object("wall_light")
+                .object(objectName(family, "wall_light"))
                 .block(blockFactory)
                 .copyInitialPropertiesFrom(() -> Blocks.WALL_TORCH)
                 .sound(woodType.soundType())
@@ -130,6 +156,28 @@ public interface FurnitureSets
         ;
     }
 
+    static <R extends AbstractRegistrar<R>, B extends Block> BlockBuilder<R, B, R> floorLightMulti(R registrar, WoodType woodType, BlockFactory<B> blockFactory, String family)
+    {
+        // A floor light that occupies two vertical blocks (the block class registers the
+        // multi-block component) and rotates with horizontal facing, like the wall light.
+        return registrar
+                .object(objectName(family, "floor_light"))
+                .block(blockFactory)
+                .copyInitialPropertiesFrom(() -> Blocks.TORCH)
+                .sound(woodType.soundType())
+                .lightLevel(14)
+                .blockState((lookup, entry) -> MultiVariantBuilder
+                        .builder(
+                                entry.value(),
+                                Variant.variant().model(ModelLocationUtils.getModelLocation(entry.value()))
+                        )
+                        .with(facingProperties())
+                )
+                .tag(Tags.Blocks.PLACEMENT_VISUALIZER)
+                .defaultItem()
+        ;
+    }
+
     static <R extends AbstractRegistrar<R>, B extends Block> BlockBuilder<R, B, R> table(R registrar, WoodType woodType, BlockFactory<B> blockFactory)
     {
         return registrar
@@ -146,10 +194,72 @@ public interface FurnitureSets
         ;
     }
 
-    static <R extends AbstractRegistrar<R>, B extends Block> BlockBuilder<R, B, R> stool(R registrar, WoodType woodType, BlockFactory<B> blockFactory)
+    static <R extends AbstractRegistrar<R>, B extends Block> BlockBuilder<R, B, R> tableSmall(R registrar, WoodType woodType, BlockFactory<B> blockFactory, String family)
     {
         return registrar
-                .object("stool")
+                .object(objectName(family, "table_small"))
+                .block(blockFactory)
+                .copyInitialPropertiesFrom(() -> Blocks.OAK_PLANKS)
+                .sound(woodType.soundType())
+                .blockState((lookup, entry) -> MultiVariantBuilder
+                        .builder(
+                                entry.value(),
+                                Variant.variant().model(ModelLocationUtils.getModelLocation(entry.value()))
+                        )
+                        .with(facingProperties())
+                )
+                .tag(BlockTags.MINEABLE_WITH_AXE, Tags.Blocks.PLACEMENT_VISUALIZER)
+                .defaultItem()
+        ;
+    }
+
+    static <R extends AbstractRegistrar<R>, B extends Block> BlockBuilder<R, B, R> tableWide(R registrar, WoodType woodType, BlockFactory<B> blockFactory, String family)
+    {
+        return registrar
+                .object(objectName(family, "table_wide"))
+                .block(blockFactory)
+                .copyInitialPropertiesFrom(() -> Blocks.OAK_PLANKS)
+                .sound(woodType.soundType())
+                .blockState((lookup, entry) -> MultiVariantBuilder
+                        .builder(
+                                entry.value(),
+                                Variant.variant().model(ModelLocationUtils.getModelLocation(entry.value()))
+                        )
+                        .with(facingProperties())
+                )
+                .tag(BlockTags.MINEABLE_WITH_AXE, Tags.Blocks.PLACEMENT_VISUALIZER)
+                .defaultItem()
+        ;
+    }
+
+    static <R extends AbstractRegistrar<R>, B extends Block> BlockBuilder<R, B, R> tableLarge(R registrar, WoodType woodType, BlockFactory<B> blockFactory, String family)
+    {
+        return registrar
+                .object(objectName(family, "table_large"))
+                .block(blockFactory)
+                .copyInitialPropertiesFrom(() -> Blocks.OAK_PLANKS)
+                .sound(woodType.soundType())
+                .blockState((lookup, entry) -> MultiVariantBuilder
+                        .builder(
+                                entry.value(),
+                                Variant.variant().model(ModelLocationUtils.getModelLocation(entry.value()))
+                        )
+                        .with(facingProperties())
+                )
+                .tag(BlockTags.MINEABLE_WITH_AXE, Tags.Blocks.PLACEMENT_VISUALIZER)
+                .defaultItem()
+        ;
+    }
+
+    static <R extends AbstractRegistrar<R>, B extends Block> BlockBuilder<R, B, R> stool(R registrar, WoodType woodType, BlockFactory<B> blockFactory)
+    {
+        return stool(registrar, woodType, blockFactory, "");
+    }
+
+    static <R extends AbstractRegistrar<R>, B extends Block> BlockBuilder<R, B, R> stool(R registrar, WoodType woodType, BlockFactory<B> blockFactory, String family)
+    {
+        return registrar
+                .object(objectName(family, "stool"))
                 .block(blockFactory)
                 .copyInitialPropertiesFrom(() -> Blocks.OAK_PLANKS)
                 .sound(woodType.soundType())
@@ -184,10 +294,35 @@ public interface FurnitureSets
         ;
     }
 
+    static <R extends AbstractRegistrar<R>, B extends Block> BlockBuilder<R, B, R> skull(R registrar, WoodType woodType, BlockFactory<B> blockFactory, String family)
+    {
+        // Skull-shaped seat block, behaviourally identical to a cushion.
+        return registrar
+                .object(objectName(family, "skull"))
+                .block(blockFactory)
+                .copyInitialPropertiesFrom(() -> Blocks.OAK_PLANKS)
+                .sound(woodType.soundType())
+                .blockState((lookup, entry) -> MultiVariantBuilder
+                        .builder(
+                                entry.value(),
+                                Variant.variant().model(ModelLocationUtils.getModelLocation(entry.value()))
+                        )
+                        .with(facingProperties())
+                )
+                .tag(BlockTags.MINEABLE_WITH_AXE)
+                .defaultItem()
+        ;
+    }
+
     static <R extends AbstractRegistrar<R>, B extends Block> BlockBuilder<R, B, R> paintingSmall(R registrar, WoodType woodType, BlockFactory<B> blockFactory)
     {
+        return paintingSmall(registrar, woodType, blockFactory, "");
+    }
+
+    static <R extends AbstractRegistrar<R>, B extends Block> BlockBuilder<R, B, R> paintingSmall(R registrar, WoodType woodType, BlockFactory<B> blockFactory, String family)
+    {
         var builder = registrar
-                .object("painting_small")
+                .object(objectName(family, "painting_small"))
                 .block(blockFactory)
                 .copyInitialPropertiesFrom(() -> Blocks.OAK_PLANKS)
                 .sound(woodType.soundType())
@@ -221,8 +356,13 @@ public interface FurnitureSets
 
     static <R extends AbstractRegistrar<R>, B extends Block> BlockBuilder<R, B, R> paintingWide(R registrar, WoodType woodType, BlockFactory<B> blockFactory)
     {
+        return paintingWide(registrar, woodType, blockFactory, "");
+    }
+
+    static <R extends AbstractRegistrar<R>, B extends Block> BlockBuilder<R, B, R> paintingWide(R registrar, WoodType woodType, BlockFactory<B> blockFactory, String family)
+    {
         return registrar
-                .object("painting_wide")
+                .object(objectName(family, "painting_wide"))
                 .block(blockFactory)
                 .copyInitialPropertiesFrom(() -> Blocks.OAK_PLANKS)
                 .sound(woodType.soundType())
@@ -240,8 +380,13 @@ public interface FurnitureSets
 
     static <R extends AbstractRegistrar<R>, B extends Block> BlockBuilder<R, B, R> drawer(R registrar, WoodType woodType, BlockFactory<B> blockFactory)
     {
+        return drawer(registrar, woodType, blockFactory, "");
+    }
+
+    static <R extends AbstractRegistrar<R>, B extends Block> BlockBuilder<R, B, R> drawer(R registrar, WoodType woodType, BlockFactory<B> blockFactory, String family)
+    {
         return registrar
-                .object("drawer")
+                .object(objectName(family, "drawer"))
                 .block(blockFactory)
                 .copyInitialPropertiesFrom(() -> Blocks.CHEST)
                 .sound(woodType.soundType())
@@ -259,8 +404,13 @@ public interface FurnitureSets
 
     static <R extends AbstractRegistrar<R>, B extends BaseBlockComponentHolder> BlockBuilder<R, B, R> shelf(R registrar, WoodType woodType, BlockFactory<B> blockFactory)
     {
+        return shelf(registrar, woodType, blockFactory, "");
+    }
+
+    static <R extends AbstractRegistrar<R>, B extends BaseBlockComponentHolder> BlockBuilder<R, B, R> shelf(R registrar, WoodType woodType, BlockFactory<B> blockFactory, String family)
+    {
         return registrar
-                .object("shelf")
+                .object(objectName(family, "shelf"))
                 .block(blockFactory)
                 .copyInitialPropertiesFrom(() -> Blocks.OAK_PLANKS)
                 .sound(woodType.soundType())
@@ -277,8 +427,13 @@ public interface FurnitureSets
 
     static <R extends AbstractRegistrar<R>, B extends BaseBlockComponentHolder> BlockBuilder<R, B, R> sofa(R registrar, WoodType woodType, BlockFactory<B> blockFactory)
     {
+        return sofa(registrar, woodType, blockFactory, "");
+    }
+
+    static <R extends AbstractRegistrar<R>, B extends BaseBlockComponentHolder> BlockBuilder<R, B, R> sofa(R registrar, WoodType woodType, BlockFactory<B> blockFactory, String family)
+    {
         return registrar
-                .object("sofa")
+                .object(objectName(family, "sofa"))
                 .block(blockFactory)
                 .copyInitialPropertiesFrom(() -> Blocks.OAK_PLANKS)
                 .sound(woodType.soundType())
@@ -300,8 +455,13 @@ public interface FurnitureSets
 
     static <R extends AbstractRegistrar<R>, B extends Block> BlockBuilder<R, B, R> deskLeft(R registrar, WoodType woodType, BlockFactory<B> blockFactory)
     {
+        return deskLeft(registrar, woodType, blockFactory, "");
+    }
+
+    static <R extends AbstractRegistrar<R>, B extends Block> BlockBuilder<R, B, R> deskLeft(R registrar, WoodType woodType, BlockFactory<B> blockFactory, String family)
+    {
         return registrar
-                .object("desk_left")
+                .object(objectName(family, "desk_left"))
                 .block(blockFactory)
                 .copyInitialPropertiesFrom(() -> Blocks.CHEST)
                 .sound(woodType.soundType())
@@ -319,8 +479,13 @@ public interface FurnitureSets
 
     static <R extends AbstractRegistrar<R>, B extends Block> BlockBuilder<R, B, R> deskRight(R registrar, WoodType woodType, BlockFactory<B> blockFactory)
     {
+        return deskRight(registrar, woodType, blockFactory, "");
+    }
+
+    static <R extends AbstractRegistrar<R>, B extends Block> BlockBuilder<R, B, R> deskRight(R registrar, WoodType woodType, BlockFactory<B> blockFactory, String family)
+    {
         return registrar
-                .object("desk_right")
+                .object(objectName(family, "desk_right"))
                 .block(blockFactory)
                 .copyInitialPropertiesFrom(() -> Blocks.CHEST)
                 .sound(woodType.soundType())
@@ -338,8 +503,13 @@ public interface FurnitureSets
 
     static <R extends AbstractRegistrar<R>, B extends Block> BlockBuilder<R, B, R> chair(R registrar, WoodType woodType, BlockFactory<B> blockFactory)
     {
+        return chair(registrar, woodType, blockFactory, "");
+    }
+
+    static <R extends AbstractRegistrar<R>, B extends Block> BlockBuilder<R, B, R> chair(R registrar, WoodType woodType, BlockFactory<B> blockFactory, String family)
+    {
         return registrar
-                .object("chair")
+                .object(objectName(family, "chair"))
                 .block(blockFactory)
                 .copyInitialPropertiesFrom(() -> Blocks.OAK_PLANKS)
                 .sound(woodType.soundType())
@@ -357,8 +527,13 @@ public interface FurnitureSets
 
     static <R extends AbstractRegistrar<R>, B extends Block> BlockBuilder<R, B, R> bench(R registrar, WoodType woodType, BlockFactory<B> blockFactory)
     {
+        return bench(registrar, woodType, blockFactory, "");
+    }
+
+    static <R extends AbstractRegistrar<R>, B extends Block> BlockBuilder<R, B, R> bench(R registrar, WoodType woodType, BlockFactory<B> blockFactory, String family)
+    {
         return registrar
-                .object("bench")
+                .object(objectName(family, "bench"))
                 .block(blockFactory)
                 .copyInitialPropertiesFrom(() -> Blocks.OAK_PLANKS)
                 .sound(woodType.soundType())
@@ -376,8 +551,13 @@ public interface FurnitureSets
 
     static <R extends AbstractRegistrar<R>, B extends Block> BlockBuilder<R, B, R> bookshelf(R registrar, WoodType woodType, BlockFactory<B> blockFactory)
     {
+        return bookshelf(registrar, woodType, blockFactory, "");
+    }
+
+    static <R extends AbstractRegistrar<R>, B extends Block> BlockBuilder<R, B, R> bookshelf(R registrar, WoodType woodType, BlockFactory<B> blockFactory, String family)
+    {
         return registrar
-                .object("bookshelf")
+                .object(objectName(family, "bookshelf"))
                 .block(blockFactory)
                 .copyInitialPropertiesFrom(() -> Blocks.CHEST)
                 .sound(woodType.soundType())
@@ -395,8 +575,13 @@ public interface FurnitureSets
 
     static <R extends AbstractRegistrar<R>, B extends Block> BlockBuilder<R, B, R> chest(R registrar, WoodType woodType, BlockFactory<B> blockFactory)
     {
+        return chest(registrar, woodType, blockFactory, "");
+    }
+
+    static <R extends AbstractRegistrar<R>, B extends Block> BlockBuilder<R, B, R> chest(R registrar, WoodType woodType, BlockFactory<B> blockFactory, String family)
+    {
         return registrar
-                .object("chest")
+                .object(objectName(family, "chest"))
                 .block(blockFactory)
                 .copyInitialPropertiesFrom(() -> Blocks.CHEST)
                 .sound(woodType.soundType())
@@ -414,8 +599,13 @@ public interface FurnitureSets
 
     static <R extends AbstractRegistrar<R>, B extends Block> BlockBuilder<R, B, R> dresser(R registrar, WoodType woodType, BlockFactory<B> blockFactory)
     {
+        return dresser(registrar, woodType, blockFactory, "");
+    }
+
+    static <R extends AbstractRegistrar<R>, B extends Block> BlockBuilder<R, B, R> dresser(R registrar, WoodType woodType, BlockFactory<B> blockFactory, String family)
+    {
         return registrar
-                .object("dresser")
+                .object(objectName(family, "dresser"))
                 .block(blockFactory)
                 .copyInitialPropertiesFrom(() -> Blocks.CHEST)
                 .sound(woodType.soundType())
@@ -433,8 +623,13 @@ public interface FurnitureSets
 
     static <R extends AbstractRegistrar<R>, B extends Block> BlockBuilder<R, B, R> wardrobeBottom(R registrar, WoodType woodType, BlockFactory<B> blockFactory)
     {
+        return wardrobeBottom(registrar, woodType, blockFactory, "");
+    }
+
+    static <R extends AbstractRegistrar<R>, B extends Block> BlockBuilder<R, B, R> wardrobeBottom(R registrar, WoodType woodType, BlockFactory<B> blockFactory, String family)
+    {
         return registrar
-                .object("wardrobe_bottom")
+                .object(objectName(family, "wardrobe_bottom"))
                 .block(blockFactory)
                 .copyInitialPropertiesFrom(() -> Blocks.CHEST)
                 .sound(woodType.soundType())
@@ -452,8 +647,13 @@ public interface FurnitureSets
 
     static <R extends AbstractRegistrar<R>, B extends Block> BlockBuilder<R, B, R> wardrobeTop(R registrar, WoodType woodType, BlockFactory<B> blockFactory)
     {
+        return wardrobeTop(registrar, woodType, blockFactory, "");
+    }
+
+    static <R extends AbstractRegistrar<R>, B extends Block> BlockBuilder<R, B, R> wardrobeTop(R registrar, WoodType woodType, BlockFactory<B> blockFactory, String family)
+    {
         return registrar
-                .object("wardrobe_top")
+                .object(objectName(family, "wardrobe_top"))
                 .block(blockFactory)
                 .copyInitialPropertiesFrom(() -> Blocks.CHEST)
                 .sound(woodType.soundType())
@@ -472,8 +672,13 @@ public interface FurnitureSets
 
     static <R extends AbstractRegistrar<R>, B extends Block> BlockBuilder<R, B, R> bedSingle(R registrar, WoodType woodType, BlockFactory<B> blockFactory)
     {
+        return bedSingle(registrar, woodType, blockFactory, "");
+    }
+
+    static <R extends AbstractRegistrar<R>, B extends Block> BlockBuilder<R, B, R> bedSingle(R registrar, WoodType woodType, BlockFactory<B> blockFactory, String family)
+    {
         return registrar
-                .object("bed_single")
+                .object(objectName(family, "bed_single"))
                 .block(blockFactory)
                 // bed blocks have .mapColor() check the BedBlock.PART property which our blocks do not have
                 // .copyInitialPropertiesFrom(() -> Blocks.RED_BED)
@@ -501,8 +706,13 @@ public interface FurnitureSets
 
     static <R extends AbstractRegistrar<R>, B extends Block> BlockBuilder<R, B, R> bedDouble(R registrar, WoodType woodType, BlockFactory<B> blockFactory)
     {
+        return bedDouble(registrar, woodType, blockFactory, "");
+    }
+
+    static <R extends AbstractRegistrar<R>, B extends Block> BlockBuilder<R, B, R> bedDouble(R registrar, WoodType woodType, BlockFactory<B> blockFactory, String family)
+    {
         return registrar
-                .object("bed_double")
+                .object(objectName(family, "bed_double"))
                 .block(blockFactory)
                 // bed blocks have .mapColor() check the BedBlock.PART property which our blocks do not have
                 // .copyInitialPropertiesFrom(() -> Blocks.RED_BED)
@@ -530,8 +740,13 @@ public interface FurnitureSets
 
     static <R extends AbstractRegistrar<R>, B extends Block> BlockBuilder<R, B, R> doorSingle(R registrar, WoodType woodType, BlockFactory<B> blockFactory)
     {
+        return doorSingle(registrar, woodType, blockFactory, "");
+    }
+
+    static <R extends AbstractRegistrar<R>, B extends Block> BlockBuilder<R, B, R> doorSingle(R registrar, WoodType woodType, BlockFactory<B> blockFactory, String family)
+    {
         return registrar
-                .object("door_single")
+                .object(objectName(family, "door_single"))
                 .block(blockFactory)
                 .copyInitialPropertiesFrom(() -> Blocks.OAK_DOOR)
                 .sound(woodType.soundType())
@@ -555,8 +770,13 @@ public interface FurnitureSets
 
     static <R extends AbstractRegistrar<R>, B extends Block> BlockBuilder<R, B, R> doorDouble(R registrar, WoodType woodType, BlockFactory<B> blockFactory)
     {
+        return doorDouble(registrar, woodType, blockFactory, "");
+    }
+
+    static <R extends AbstractRegistrar<R>, B extends Block> BlockBuilder<R, B, R> doorDouble(R registrar, WoodType woodType, BlockFactory<B> blockFactory, String family)
+    {
         return registrar
-                .object("door_double")
+                .object(objectName(family, "door_double"))
                 .block(blockFactory)
                 .copyInitialPropertiesFrom(() -> Blocks.OAK_DOOR)
                 .sound(woodType.soundType())
@@ -580,8 +800,13 @@ public interface FurnitureSets
 
     static <R extends AbstractRegistrar<R>, B extends Block> BlockBuilder<R, B, R> chandelier(R registrar, WoodType woodType, BlockFactory<B> blockFactory)
     {
+        return chandelier(registrar, woodType, blockFactory, "");
+    }
+
+    static <R extends AbstractRegistrar<R>, B extends Block> BlockBuilder<R, B, R> chandelier(R registrar, WoodType woodType, BlockFactory<B> blockFactory, String family)
+    {
         return registrar
-                .object("chandelier")
+                .object(objectName(family, "chandelier"))
                 .block(blockFactory)
                 .copyInitialPropertiesFrom(() -> Blocks.OAK_PLANKS)
                 .sound(woodType.soundType())
@@ -593,8 +818,13 @@ public interface FurnitureSets
 
     static <R extends AbstractRegistrar<R>, B extends Block> BlockBuilder<R, B, R> lockbox(R registrar, WoodType woodType, BlockFactory<B> blockFactory)
     {
+        return lockbox(registrar, woodType, blockFactory, "");
+    }
+
+    static <R extends AbstractRegistrar<R>, B extends Block> BlockBuilder<R, B, R> lockbox(R registrar, WoodType woodType, BlockFactory<B> blockFactory, String family)
+    {
         return registrar
-                .object("lockbox")
+                .object(objectName(family, "lockbox"))
                 .block(blockFactory)
                 .copyInitialPropertiesFrom(() -> Blocks.CHEST)
                 .sound(woodType.soundType())
@@ -612,8 +842,13 @@ public interface FurnitureSets
 
     static <R extends AbstractRegistrar<R>, B extends BaseBlockComponentHolder> BlockBuilder<R, B, R> counter(R registrar, WoodType woodType, BlockFactory<B> blockFactory)
     {
+        return counter(registrar, woodType, blockFactory, "");
+    }
+
+    static <R extends AbstractRegistrar<R>, B extends BaseBlockComponentHolder> BlockBuilder<R, B, R> counter(R registrar, WoodType woodType, BlockFactory<B> blockFactory, String family)
+    {
         return registrar
-                .object("counter")
+                .object(objectName(family, "counter"))
                 .block(blockFactory)
                 .copyInitialPropertiesFrom(() -> Blocks.OAK_PLANKS)
                 .sound(woodType.soundType())
@@ -635,8 +870,13 @@ public interface FurnitureSets
 
     static <R extends AbstractRegistrar<R>, B extends FurnaceBlock> BlockBuilder<R, B, R> oven(R registrar, WoodType woodType, BlockFactory<B> blockFactory)
     {
+        return oven(registrar, woodType, blockFactory, "");
+    }
+
+    static <R extends AbstractRegistrar<R>, B extends FurnaceBlock> BlockBuilder<R, B, R> oven(R registrar, WoodType woodType, BlockFactory<B> blockFactory, String family)
+    {
         return registrar
-                .object("oven")
+                .object(objectName(family, "oven"))
                 .block(blockFactory)
                 // references LIT property before it is registered
                 // .copyInitialPropertiesFrom(() -> Blocks.SMOKER)
@@ -809,7 +1049,7 @@ public interface FurnitureSets
     // Beds are registered to the HOME poi type through NeoForge's ExtendPoiTypesEvent,
     // which fires once after the registry phase. The blocks are recorded here and
     // drained by the event listener (see FantasyFurnitureImpl).
-    static final List<Block> HOME_POI_BLOCKS = new ArrayList<>();
+    static final List<Block> HOME_POI_BLOCKS = Collections.synchronizedList(new ArrayList<>());
 
     static void registerHomePoiBlock(Block block, Predicate<BlockState> validBlockState)
     {
