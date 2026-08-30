@@ -134,7 +134,7 @@ public final class MultiBlockComponent extends BaseBlockComponent
     {
         var localPositions = multiBlockType.getLocalPositions();
         var index = getIndex(multiBlockType, blockState);
-        var localPosition = correctedLocalPosition(localPositions.get(index), blockState);
+        var localPosition = correctedLocalPosition(multiBlockType, localPositions.get(index), blockState);
         return worldPosition.subtract(localPosition);
     }
 
@@ -142,13 +142,32 @@ public final class MultiBlockComponent extends BaseBlockComponent
     {
         var localPositions = multiBlockType.getLocalPositions();
         var index = getIndex(multiBlockType, blockState);
-        var localPosition = correctedLocalPosition(localPositions.get(index), blockState);
+        var localPosition = correctedLocalPosition(multiBlockType, localPositions.get(index), blockState);
         return root.offset(localPosition);
     }
 
-    public static BlockPos correctedLocalPosition(BlockPos localPosition, BlockState blockState)
+    public static BlockPos correctedLocalPosition(MultiBlockType multiBlockType, BlockPos localPosition, BlockState blockState)
     {
-        return blockState.getOptionalValue(HorizontalDirectionalBlock.FACING).map(facing -> rotateLocalPosition(localPosition, facing)).orElse(localPosition);
+        return blockState.getOptionalValue(HorizontalDirectionalBlock.FACING).map(facing -> rotateLocalPosition(multiBlockType, localPosition, facing)).orElse(localPosition);
+    }
+
+    public static BlockPos rotateLocalPosition(MultiBlockType multiBlockType, BlockPos localPosition, Direction facing)
+    {
+        if(multiBlockType.isModelFrame())
+        {
+            // Model frame: the pattern's canonical frame is the model's facing = NORTH (no
+            // rotation), matching the standard blockstate facing rotations (NORTH -> R0,
+            // EAST -> R90, SOUTH -> R180, WEST -> R270) used by FurnitureSets.facingProperties.
+            // This is the same rotation table as VoxelShapeHelper.rotateHorizontal.
+            return localPosition.rotate(switch(facing) {
+                default -> Rotation.NONE;
+                case EAST -> Rotation.CLOCKWISE_90;
+                case SOUTH -> Rotation.CLOCKWISE_180;
+                case WEST -> Rotation.COUNTERCLOCKWISE_90;
+            });
+        }
+
+        return rotateLocalPosition(localPosition, facing);
     }
 
     public static BlockPos rotateLocalPosition(BlockPos localPosition, Direction facing)
