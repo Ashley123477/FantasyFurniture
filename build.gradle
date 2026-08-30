@@ -25,6 +25,7 @@ sourceSets.main.resources {
 	// core mod file's module descriptor would force the core module to provide the
 	// sets' impl packages, which the ModLauncher module layer rejects.
 	exclude('assets/fantasyfurniture_nordic/**')
+	exclude('assets/fantasyfurniture_bone/**')
 	exclude('assets/fantasyfurniture_complete/**')
 
 	// Exclude development-only resources from finalized outputs.
@@ -59,6 +60,7 @@ var replaceProperties = [
 		mod_id                 : mod_id,
 		mod_id_core            : mod_id_core,
 		mod_id_nordic          : mod_id_nordic,
+		mod_id_bone            : mod_id_bone,
 		mod_id_complete        : mod_id_complete,
 		mod_name               : mod_name,
 		mod_license            : mod_license,
@@ -98,6 +100,16 @@ var generateNordicMetadata = tasks.register("generateNordicMetadata", ProcessRes
 		rename 'neoforge.mods.nordic.toml', 'neoforge.mods.toml'
 	}
 	into "build/generated/modMetadata/nordic"
+}
+
+var generateBoneMetadata = tasks.register("generateBoneMetadata", ProcessResources) {
+	inputs.properties replaceProperties
+	expand replaceProperties
+	from("src/modmetadata/neoforge.mods.bone.toml") {
+		into "META-INF"
+		rename 'neoforge.mods.bone.toml', 'neoforge.mods.toml'
+	}
+	into "build/generated/modMetadata/bone"
 }
 
 var generateCompleteMetadata = tasks.register("generateCompleteMetadata", ProcessResources) {
@@ -152,6 +164,7 @@ def configureSetDevSourceSet = { String modId, TaskProvider metadataTask ->
 	}
 }
 configureSetDevSourceSet(mod_id_nordic, generateNordicMetadata)
+configureSetDevSourceSet(mod_id_bone, generateBoneMetadata)
 configureSetDevSourceSet(mod_id_complete, generateCompleteMetadata)
 
 // The set development source sets compile the full set packages against the core
@@ -161,9 +174,12 @@ configureSetDevSourceSet(mod_id_complete, generateCompleteMetadata)
 // main runtime classpath includes the sets' outputs.
 sourceSets.nordicMod.compileClasspath += sourceSets.main.output
 sourceSets.nordicMod.compileClasspath += sourceSets.main.compileClasspath
+sourceSets.boneMod.compileClasspath += sourceSets.main.output
+sourceSets.boneMod.compileClasspath += sourceSets.main.compileClasspath
 sourceSets.completeMod.compileClasspath += sourceSets.main.output
 sourceSets.completeMod.compileClasspath += sourceSets.main.compileClasspath
 sourceSets.main.runtimeClasspath += sourceSets.nordicMod.output
+sourceSets.main.runtimeClasspath += sourceSets.boneMod.output
 sourceSets.main.runtimeClasspath += sourceSets.completeMod.output
 
 neoForge {
@@ -171,7 +187,7 @@ neoForge {
 	// against the core classes, so they need the Minecraft/NeoForge compile
 	// classpath as well.
 	enable {
-		enabledSourceSets = [sourceSets.main, sourceSets.nordicMod, sourceSets.completeMod]
+		enabledSourceSets = [sourceSets.main, sourceSets.nordicMod, sourceSets.boneMod, sourceSets.completeMod]
 		version = project.neo_version
 	}
 
@@ -192,7 +208,7 @@ neoForge {
 
 		data {
 			data()
-			programArguments.addAll '--mod', mod_id_core, '--mod', mod_id_nordic, '--mod', mod_id_complete, '--all', '--output', file('src/generated/resources/').absolutePath, '--existing', file('src/main/resources/').absolutePath
+			programArguments.addAll '--mod', mod_id_core, '--mod', mod_id_nordic, '--mod', mod_id_bone, '--mod', mod_id_complete, '--all', '--output', file('src/generated/resources/').absolutePath, '--existing', file('src/main/resources/').absolutePath
 		}
 
 		configureEach {
@@ -218,6 +234,10 @@ neoForge {
 			sourceSet(sourceSets.nordicMod)
 		}
 
+		"${mod_id_bone}" {
+			sourceSet(sourceSets.boneMod)
+		}
+
 		"${mod_id_complete}" {
 			sourceSet(sourceSets.completeMod)
 		}
@@ -236,7 +256,7 @@ dependencies {
 // packs (the highest-precedence pack wins), so every shared tag is rewritten in all
 // pack roots with the union of the values. Idempotent.
 var mergeSharedTags = tasks.register("mergeSharedTags") {
-	var roots = [mod_id_core, mod_id_nordic, mod_id_complete]
+	var roots = [mod_id_core, mod_id_nordic, mod_id_bone, mod_id_complete]
 	var genDir = file('src/generated/resources')
 	outputs.upToDateWhen { false }
 	doLast {
@@ -309,9 +329,11 @@ def configureSetJar = { String modId, TaskProvider metadataTask ->
 }
 
 configureSetJar(mod_id_nordic, generateNordicMetadata)
+configureSetJar(mod_id_bone, generateBoneMetadata)
 configureSetJar(mod_id_complete, generateCompleteMetadata)
 
 var nordicJar = tasks.named("${mod_id_nordic}Jar", Jar)
+var boneJar = tasks.named("${mod_id_bone}Jar", Jar)
 var completeJar = tasks.named("${mod_id_complete}Jar", Jar)
 
 // The shipped core jar: core mod file + core resources + the jar-in-jar manifest +
@@ -319,21 +341,25 @@ var completeJar = tasks.named("${mod_id_complete}Jar", Jar)
 // provided by the embedded set modules, and the ModLauncher module layer rejects
 // packages present in two jars.
 tasks.named('jar', Jar) {
-	dependsOn nordicJar, completeJar, mergeSharedTags, generateJarJarMetadata
+	dependsOn nordicJar, boneJar, completeJar, mergeSharedTags, generateJarJarMetadata
 	duplicatesStrategy = DuplicatesStrategy.EXCLUDE
 	exclude('**/.cache/**')
 	exclude('xyz/apex/minecraft/fantasyfurniture/nordic/**')
+	exclude('xyz/apex/minecraft/fantasyfurniture/bone/**')
 	exclude('xyz/apex/minecraft/fantasyfurniture/complete/**')
 	// Defensive: the sets' ServiceLoader registration files live in the sets' dev
 	// source sets (see configureSetDevSourceSet), so they are not in the main output
 	// anymore; each set jar carries its own copy (see configureSetJar). If they ever
 	// end up in the core jar again, the ModLauncher module layer would reject the
 	// core module for providing the set impl packages.
-	[mod_id_nordic, mod_id_complete].each { setModId ->
+	[mod_id_nordic, mod_id_bone, mod_id_complete].each { setModId ->
 		def setSuffix = setModId.startsWith('fantasyfurniture_') ? setModId.substring('fantasyfurniture_'.length()) : setModId
 		exclude "META-INF/services/${mod_group_id}.${setSuffix}.*"
 	}
 	from(nordicJar) {
+		into 'META-INF/jarjar'
+	}
+	from(boneJar) {
 		into 'META-INF/jarjar'
 	}
 	from(completeJar) {
