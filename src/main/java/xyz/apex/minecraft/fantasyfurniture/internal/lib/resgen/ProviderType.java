@@ -3,6 +3,7 @@ package xyz.apex.minecraft.fantasyfurniture.internal.lib.resgen;
 import com.google.common.collect.Maps;
 import com.google.common.collect.Multimap;
 import com.google.common.collect.MultimapBuilder;
+import com.google.common.collect.Multimaps;
 import com.google.errorprone.annotations.DoNotCall;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.DataProvider;
@@ -53,11 +54,11 @@ public sealed interface ProviderType<P extends DataProvider>
     @ApiStatus.Internal
     final class ProviderTypeImpl<P extends DataProvider> implements ProviderType<P>
     {
-        private static final Map<ResourceLocation, ProviderType<?>> PROVIDER_TYPES = Maps.newHashMap();
+        private static final Map<ResourceLocation, ProviderType<?>> PROVIDER_TYPES = Maps.newConcurrentMap();
 
         private final ResourceLocation providerName;
         private final Function<ProviderContext, P> providerFactory;
-        private final Multimap<String, ProviderListener<P>> listeners = MultimapBuilder.hashKeys().linkedListValues().build();
+        private final Multimap<String, ProviderListener<P>> listeners = Multimaps.synchronizedMultimap(MultimapBuilder.hashKeys().linkedListValues().build());
         private final Collection<ProviderType<?>> parents;
 
         private ProviderTypeImpl(ResourceLocation providerName, Function<ProviderContext, P> providerFactory, ProviderType<?>... parents)

@@ -8,7 +8,7 @@ import java.util.Map;
 
 final class BlockEntityComponentTypeImpl<T extends BlockEntityComponent> implements BlockEntityComponentType<T>
 {
-    private static final Map<ResourceLocation, BlockEntityComponentType<?>> REGISTRY = Maps.newHashMap();
+    private static final Map<ResourceLocation, BlockEntityComponentType<?>> REGISTRY = Maps.newConcurrentMap();
 
     private final ResourceLocation registryName;
     private final BlockComponentFactory<T> componentFactory;
