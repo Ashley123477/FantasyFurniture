@@ -24,8 +24,8 @@ public final class LargeContainerMenuScreen extends SimpleContainerMenuScreen<La
     {
         super.init();
 
-        // draw the restored 1.20.2 large storage texture 1:1; its baked slot
-        // positions match the menu slot coordinates
+        // draw the restored 1.20.2 large storage frame 1:1; the texture contains
+        // no baked slot outlines, slot frames are drawn dynamically by the base class
         setFrameSize(176, 222);
     }
 
