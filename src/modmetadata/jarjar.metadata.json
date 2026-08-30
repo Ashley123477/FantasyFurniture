@@ -14,6 +14,18 @@
     },
     {
       "identifier": {
+        "group": "${mod_id_bone}",
+        "artifact": "${mod_id_bone}"
+      },
+      "version": {
+        "range": "[${mod_version},)",
+        "artifactVersion": "${mod_version}"
+      },
+      "path": "META-INF/jarjar/${mod_id_bone}-${minecraft_version}-${mod_version}.jar",
+      "isObfuscated": false
+    },
+    {
+      "identifier": {
         "group": "${mod_id_complete}",
         "artifact": "${mod_id_complete}"
       },
