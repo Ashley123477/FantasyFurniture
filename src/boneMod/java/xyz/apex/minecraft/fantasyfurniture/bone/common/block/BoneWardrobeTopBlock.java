@@ -12,13 +12,26 @@ import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.types.Bl
 import xyz.apex.minecraft.fantasyfurniture.internal.lib.helper.VoxelShapeHelper;
 
 /**
- * Two-by-two wardrobe top (decorative piece stacked on the wardrobe bottom).
+ * Wardrobe top: a decorative piece stacked on the wardrobe bottom, two wide by
+ * one tall by one deep (model frame: the pattern root is the +x corner, with the
+ * west member beside it). The shape is the exact historical Bone top geometry.
  */
 public final class BoneWardrobeTopBlock extends BaseBlockComponentHolder
 {
     public static final VoxelShape SHAPE = VoxelShapeHelper.combine(
-            box(-16D, 0D, 0D, 16D, 3D, 32D),
-            box(-15D, 3D, 1D, 15D, 16D, 31D)
+            box(11D, 10D, 1D, 15D, 12D, 5D),
+            box(-15D, 10D, 1D, -11D, 12D, 5D),
+            box(-15D, 10D, 11D, -11D, 12D, 15D),
+            box(11D, 10D, 11D, 15D, 12D, 15D),
+            box(11D, 7D, 11D, 15D, 9D, 15D),
+            box(11D, 7D, 1D, 15D, 9D, 5D),
+            box(-15D, 7D, 1D, -11D, 9D, 5D),
+            box(-15D, 7D, 11D, -11D, 9D, 15D),
+            box(12D, 0D, 12D, 14D, 10D, 14D),
+            box(12D, 0D, 2D, 14D, 10D, 4D),
+            box(-14D, 0D, 2D, -12D, 10D, 4D),
+            box(-14D, 0D, 12D, -12D, 10D, 14D),
+            box(-14D, 0D, 2D, 14D, 10.5D, 14D)
     );
 
     public BoneWardrobeTopBlock(Properties properties)
@@ -38,7 +51,7 @@ public final class BoneWardrobeTopBlock extends BaseBlockComponentHolder
     {
         registrar.register(BlockComponentTypes.HORIZONTAL_FACING);
         registrar.register(BlockComponentTypes.WATERLOGGED);
-        registrar.register(BlockComponentTypes.MULTI_BLOCK, component -> component.setMultiBlockType(BoneFurnitureSet.MB_2x2));
+        registrar.register(BlockComponentTypes.MULTI_BLOCK, component -> component.setMultiBlockType(BoneFurnitureSet.MB_2WIDE));
     }
 
     @Override

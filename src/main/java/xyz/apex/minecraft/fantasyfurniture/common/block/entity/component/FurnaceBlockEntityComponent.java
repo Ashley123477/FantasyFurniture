@@ -42,6 +42,8 @@ import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.entity.B
 import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.entity.BlockEntityComponentType;
 import xyz.apex.minecraft.fantasyfurniture.common.FantasyFurniture;
 import xyz.apex.minecraft.fantasyfurniture.common.block.component.FurnaceBlockComponent;
+import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.BlockComponentHolder;
+import xyz.apex.minecraft.fantasyfurniture.internal.lib.multiblock.MultiBlockComponent;
 
 import java.util.List;
 import java.util.Objects;
@@ -318,6 +320,8 @@ public final class FurnaceBlockEntityComponent extends BaseContainerBlockEntityC
         cookingProgress = tag.getShort("CookTime");
         cookingTotalTime = tag.getShort("CookTimeTotal");
         litDuration = getBurnDuration(getFuel());
+        // The saved input already owns this progress; do not treat it as a new recipe on the first tick.
+        lastInput = getInput().copy();
 
         recipesUsed.clear();
         var recipesUsedTag = tag.getCompound("RecipesUsed");
@@ -430,6 +434,19 @@ public final class FurnaceBlockEntityComponent extends BaseContainerBlockEntityC
             changed = true;
             blockState = blockState.setValue(FurnaceBlockComponent.LIT, furnace.isLit());
             level.setBlock(pos, blockState, Block.UPDATE_ALL);
+            // Legacy multiblock ovens updated every cell while retaining one ticking inventory at the root.
+            var litState = blockState;
+            BlockComponentHolder.runAsComponent(litState, MultiBlockComponent.COMPONENT_TYPE, component -> {
+                var type = component.getMultiBlockType();
+                var root = MultiBlockComponent.rootPosition(type, pos, litState);
+                for(var i = 1; i < type.size(); i++)
+                {
+                    var childPos = MultiBlockComponent.worldPosition(type, root, MultiBlockComponent.setIndex(type, litState, i));
+                    var childState = level.getBlockState(childPos);
+                    if(childState.is(litState.getBlock()))
+                        level.setBlock(childPos, childState.setValue(FurnaceBlockComponent.LIT, furnace.isLit()), Block.UPDATE_ALL);
+                }
+            });
         }
 
         if(changed)

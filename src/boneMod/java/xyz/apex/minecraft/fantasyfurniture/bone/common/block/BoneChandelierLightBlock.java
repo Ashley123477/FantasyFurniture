@@ -2,6 +2,7 @@ package xyz.apex.minecraft.fantasyfurniture.bone.common.block;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.BlockGetter;
@@ -9,6 +10,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
+import xyz.apex.minecraft.fantasyfurniture.bone.common.BoneFurnitureSet;
 import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.BaseBlockComponentHolder;
 import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.BlockComponentRegistrar;
 import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.types.BlockComponentTypes;
@@ -45,11 +47,28 @@ public final class BoneChandelierLightBlock extends BaseBlockComponentHolder
     public void animateTick(BlockState blockState, Level level, BlockPos pos, RandomSource random)
     {
         var x = pos.getX() + .5D;
-        var y = pos.getY() + 1.4D;
+        var y = pos.getY() + .8D;
         var z = pos.getZ() + .5D;
 
-        if(random.nextInt(15) == 0)
-            level.addParticle(ParticleTypes.FLAME, x, y, z, 0D, 0D, 0D);
+        ParticleOptions flame = blockState.is(BoneFurnitureSet.WITHER_CHANDELIER.get())
+                ? ParticleTypes.SOUL_FIRE_FLAME
+                : ParticleTypes.FLAME;
+
+        addLightParticle(level, x + .4D, y, z, flame);
+        addLightParticle(level, x - .4D, y, z, flame);
+        addLightParticle(level, x, y, z + .4D, flame);
+        addLightParticle(level, x, y, z - .4D, flame);
+    }
+
+    private static void addLightParticle(
+            Level level,
+            double x,
+            double y,
+            double z,
+            ParticleOptions flame)
+    {
+        level.addParticle(ParticleTypes.SMOKE, x, y, z, 0D, 0D, 0D);
+        level.addParticle(flame, x, y, z, 0D, 0D, 0D);
     }
 
     @Override

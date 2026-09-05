@@ -12,7 +12,12 @@ import xyz.apex.minecraft.fantasyfurniture.internal.lib.helper.VoxelShapeHelper;
 public final class BoneLockboxBlock extends BoneSmallContainerBlock
 {
     public static final VoxelShape SHAPE = VoxelShapeHelper.combine(
-            box(0D, 0D, 0D, 16D, 16D, 16D)
+            box(2D, 0D, 4D, 5D, 2D, 7D),
+            box(2D, 0D, 9D, 5D, 2D, 12D),
+            box(11D, 0D, 9D, 14D, 2D, 12D),
+            box(11D, 0D, 4D, 14D, 2D, 7D),
+            box(1D, 2D, 3D, 15D, 4D, 13D),
+            box(1.5D, 4D, 3.5D, 14.5D, 12.25D, 12.5D)
     );
 
     public BoneLockboxBlock(Properties properties)
