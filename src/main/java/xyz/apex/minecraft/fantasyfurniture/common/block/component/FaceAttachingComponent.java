@@ -90,9 +90,12 @@ public final class FaceAttachingComponent extends BaseBlockComponent
     public boolean canSurvive(BlockState blockState, LevelReader level, BlockPos pos)
     {
         return MultiBlockComponent.asRoot(level, pos, blockState, (rootPos, rootBlockState) -> {
+            // root block isnt placed yet, use our own facing
+            var facingState = rootBlockState.is(blockState.getBlock()) ? rootBlockState : blockState;
+
             for(var placementType : placementTypes)
             {
-                if(!FaceAttachedHorizontalDirectionalBlock.canAttach(level, rootPos, placementType.getConnectedDirection(rootBlockState).getOpposite()))
+                if(!FaceAttachedHorizontalDirectionalBlock.canAttach(level, rootPos, placementType.getConnectedDirection(facingState).getOpposite()))
                     return false;
             }
 

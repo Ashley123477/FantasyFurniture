@@ -19,8 +19,7 @@ import xyz.apex.minecraft.fantasyfurniture.common.block.component.SeatComponent;
 public final class BoneSkullBlock extends BaseBlockComponentHolder implements SeatBlock
 {
     public static final VoxelShape SHAPE = VoxelShapeHelper.combine(
-            box(2D, 0D, 2D, 14D, 2D, 14D),
-            box(3D, 2D, 3D, 13D, 12D, 13D)
+            box(4D, 0D, 4D, 12D, 7D, 12D)
     );
 
     public BoneSkullBlock(Properties properties)

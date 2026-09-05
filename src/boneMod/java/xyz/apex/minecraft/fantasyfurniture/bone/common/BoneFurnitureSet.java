@@ -2,15 +2,19 @@ package xyz.apex.minecraft.fantasyfurniture.bone.common;
 
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.contents.TranslatableContents;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.CarpetBlock;
+import net.minecraft.world.level.block.state.properties.DoorHingeSide;
 import net.minecraft.world.level.block.state.properties.WoodType;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -46,6 +50,7 @@ import xyz.apex.minecraft.fantasyfurniture.bone.common.block.BoneWardrobeBottomB
 import xyz.apex.minecraft.fantasyfurniture.bone.common.block.BoneWardrobeTopBlock;
 import xyz.apex.minecraft.fantasyfurniture.bone.common.block.entity.BoneOvenBlockEntity;
 import xyz.apex.minecraft.fantasyfurniture.internal.Services;
+import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.types.HorizontalFacingBlockComponent;
 import xyz.apex.minecraft.fantasyfurniture.internal.lib.hook.CreativeModeTabHooks;
 import xyz.apex.minecraft.fantasyfurniture.internal.lib.multiblock.MultiBlockType;
 import xyz.apex.minecraft.fantasyfurniture.internal.lib.registry.Registrar;
@@ -56,8 +61,12 @@ import xyz.apex.minecraft.fantasyfurniture.internal.lib.registry.entry.RegistryE
 import xyz.apex.minecraft.fantasyfurniture.internal.lib.resgen.ProviderLookup;
 import xyz.apex.minecraft.fantasyfurniture.internal.lib.resgen.ProviderTypes;
 import xyz.apex.minecraft.fantasyfurniture.internal.lib.resgen.RecipeProvider;
+import xyz.apex.minecraft.fantasyfurniture.internal.lib.resgen.state.MultiVariantBuilder;
+import xyz.apex.minecraft.fantasyfurniture.internal.lib.resgen.state.PropertyDispatch;
+import xyz.apex.minecraft.fantasyfurniture.internal.lib.resgen.state.Variant;
 import xyz.apex.minecraft.fantasyfurniture.common.FantasyFurniture;
 import xyz.apex.minecraft.fantasyfurniture.common.FurnitureSets;
+import xyz.apex.minecraft.fantasyfurniture.common.block.component.DoorComponent;
 import xyz.apex.minecraft.fantasyfurniture.common.block.entity.BookshelfBlockEntity;
 import xyz.apex.minecraft.fantasyfurniture.common.block.entity.LargeContainerBlockEntity;
 import xyz.apex.minecraft.fantasyfurniture.common.block.entity.MediumContainerBlockEntity;
@@ -85,6 +94,8 @@ public interface BoneFurnitureSet
     MultiBlockType MB_2TALL = MultiBlockType.builder().renderAtOriginOnly().modelFrame().withPositions(new BlockPos(0, 0, 0), new BlockPos(0, 1, 0)).build();
     MultiBlockType MB_2WIDE = MultiBlockType.builder().renderAtOriginOnly().modelFrame().withPositions(new BlockPos(0, 0, 0), new BlockPos(-1, 0, 0)).build();
     MultiBlockType MB_2x2 = MultiBlockType.builder().renderAtOriginOnly().modelFrame().withPositions(new BlockPos(0, 0, 0), new BlockPos(-1, 0, 0), new BlockPos(0, 0, 1), new BlockPos(-1, 0, 1)).build();
+    // Two wide by two tall by one deep (wardrobe bottom): root, west, above root, above west.
+    MultiBlockType MB_2x2x1 = MultiBlockType.builder().renderAtOriginOnly().modelFrame().withPositions(new BlockPos(0, 0, 0), new BlockPos(-1, 0, 0), new BlockPos(0, 1, 0), new BlockPos(-1, 1, 0)).build();
     MultiBlockType MB_BED_SINGLE = MultiBlockType.builder().renderAtOriginOnly().modelFrame().withPositions(new BlockPos(0, 0, 0), new BlockPos(0, 0, 1)).build();
     MultiBlockType MB_BED_DOUBLE = MultiBlockType.builder().renderAtOriginOnly().modelFrame().withPositions(new BlockPos(0, 0, 0), new BlockPos(-1, 0, 0), new BlockPos(0, 0, 1), new BlockPos(-1, 0, 1)).build();
 
@@ -96,6 +107,33 @@ public interface BoneFurnitureSet
             Blocks.ACACIA_PLANKS.asItem(), Blocks.DARK_OAK_PLANKS.asItem(), Blocks.MANGROVE_PLANKS.asItem(), Blocks.CHERRY_PLANKS.asItem()
     );
     Ingredient STONE_MATERIAL = Ingredient.of(Blocks.STONE.asItem(), Blocks.COBBLESTONE.asItem());
+
+    // The bone door models are faithful per-hinge legacy copies (base = legacy left
+    // model, flipped = legacy right model). The historical blockstate keeps each hinge
+    // on its own model in every open state (legacy applyDoorProperties), whereas the
+    // shared door helper swaps the model when the door opens. Bone doors therefore use
+    // this per-hinge model selection with the same historical Y rotation.
+    static PropertyDispatch.C3<Direction, DoorHingeSide, Boolean> boneDoorProperties(ProviderLookup lookup, BlockEntry<?> entry)
+    {
+        return PropertyDispatch
+                .property(HorizontalFacingBlockComponent.FACING, DoorComponent.HINGE, DoorComponent.OPEN)
+                .generate((facing, hinge, open) -> boneDoorProperty(facing, hinge, open, lookup.lookup(ProviderTypes.MODELS).getModelPath(entry.value())));
+    }
+
+    static Variant boneDoorProperty(Direction facing, DoorHingeSide hinge, boolean open, ResourceLocation model)
+    {
+        var rotation = (int) facing.getOpposite().toYRot();
+
+        if(open)
+            rotation += 90;
+        if(hinge == DoorHingeSide.RIGHT && open)
+            rotation += 180;
+
+        return Variant
+                .variant()
+                .model(hinge == DoorHingeSide.LEFT ? model : model.withSuffix("_flipped"))
+                .yRot(rotation);
+    }
 
     // region: Skeleton
     BlockEntry<Block> SKELETON_WOOL = FurnitureSets.wool(REGISTRAR, Block::new, "skeleton").lang("en_us", "Bone Wool").recipe(BoneFurnitureSet::boneFurnitureStationRecipe).register();
@@ -119,13 +157,13 @@ public interface BoneFurnitureSet
     BlockEntry<BoneBookshelfBlock> SKELETON_BOOKSHELF = FurnitureSets.bookshelf(REGISTRAR, WOOD_TYPE, BoneBookshelfBlock::new, "skeleton").lang("en_us", "Bone Bookshelf").recipe(BoneFurnitureSet::boneFurnitureStationRecipe).register();
     BlockEntry<BoneChestBlock> SKELETON_CHEST = FurnitureSets.chest(REGISTRAR, WOOD_TYPE, BoneChestBlock::new, "skeleton").lang("en_us", "Bone Chest").recipe(BoneFurnitureSet::boneFurnitureStationRecipe).register();
     BlockEntry<BoneDresserBlock> SKELETON_DRESSER = FurnitureSets.dresser(REGISTRAR, WOOD_TYPE, BoneDresserBlock::new, "skeleton").lang("en_us", "Bone Dresser").recipe(BoneFurnitureSet::boneFurnitureStationRecipe).register();
-    BlockEntry<BoneWardrobeBottomBlock> SKELETON_WARDROBE_BOTTOM = FurnitureSets.wardrobeBottom(REGISTRAR, WOOD_TYPE, BoneWardrobeBottomBlock::new, "skeleton").lang("en_us", "Bone Wardrobe Bottom").recipe(BoneFurnitureSet::boneFurnitureStationRecipe).register();
+    BlockEntry<BoneWardrobeBottomBlock> SKELETON_WARDROBE_BOTTOM = FurnitureSets.wardrobeBottom(REGISTRAR, WOOD_TYPE, BoneWardrobeBottomBlock::new, "skeleton").noOcclusion().lang("en_us", "Bone Wardrobe Bottom").recipe(BoneFurnitureSet::boneFurnitureStationRecipe).register();
     BlockEntry<BoneWardrobeTopBlock> SKELETON_WARDROBE_TOP = FurnitureSets.wardrobeTop(REGISTRAR, WOOD_TYPE, BoneWardrobeTopBlock::new, "skeleton").lang("en_us", "Bone Wardrobe Top").recipe(BoneFurnitureSet::boneFurnitureStationRecipe).register();
     BlockEntry<BoneBedSingleBlock> SKELETON_BED_SINGLE = FurnitureSets.bedSingle(REGISTRAR, WOOD_TYPE, BoneBedSingleBlock::new, "skeleton").lang("en_us", "Bone Bed Single").recipe(BoneFurnitureSet::boneFurnitureStationRecipe).register();
     BlockEntry<BoneBedDoubleBlock> SKELETON_BED_DOUBLE = FurnitureSets.bedDouble(REGISTRAR, WOOD_TYPE, BoneBedDoubleBlock::new, "skeleton").lang("en_us", "Bone Bed Double").recipe(BoneFurnitureSet::boneFurnitureStationRecipe).register();
     BlockEntry<BoneChandelierLightBlock> SKELETON_CHANDELIER = FurnitureSets.chandelier(REGISTRAR, WOOD_TYPE, BoneChandelierLightBlock::new, "skeleton").lang("en_us", "Bone Chandelier").recipe(BoneFurnitureSet::boneFurnitureStationRecipe).renderType(() -> RenderType::cutout).register();
-    BlockEntry<BoneDoorSingleBlock> SKELETON_DOOR_SINGLE = FurnitureSets.doorSingle(REGISTRAR, WOOD_TYPE, BoneDoorSingleBlock::new, "skeleton").lang("en_us", "Bone Door Single").recipe(BoneFurnitureSet::boneFurnitureStationRecipe).register();
-    BlockEntry<BoneDoorDoubleBlock> SKELETON_DOOR_DOUBLE = FurnitureSets.doorDouble(REGISTRAR, WOOD_TYPE, BoneDoorDoubleBlock::new, "skeleton").lang("en_us", "Bone Door Double").recipe(BoneFurnitureSet::boneFurnitureStationRecipe).register();
+    BlockEntry<BoneDoorSingleBlock> SKELETON_DOOR_SINGLE = FurnitureSets.doorSingle(REGISTRAR, WOOD_TYPE, BoneDoorSingleBlock::new, "skeleton").blockState((lookup, entry) -> MultiVariantBuilder.builder(entry.value()).with(boneDoorProperties(lookup, entry))).lang("en_us", "Bone Door Single").recipe(BoneFurnitureSet::boneFurnitureStationRecipe).register();
+    BlockEntry<BoneDoorDoubleBlock> SKELETON_DOOR_DOUBLE = FurnitureSets.doorDouble(REGISTRAR, WOOD_TYPE, BoneDoorDoubleBlock::new, "skeleton").blockState((lookup, entry) -> MultiVariantBuilder.builder(entry.value()).with(boneDoorProperties(lookup, entry))).lang("en_us", "Bone Door Double").recipe(BoneFurnitureSet::boneFurnitureStationRecipe).register();
     BlockEntry<BoneLockboxBlock> SKELETON_LOCKBOX = FurnitureSets.lockbox(REGISTRAR, WOOD_TYPE, BoneLockboxBlock::new, "skeleton").lang("en_us", "Bone Lockbox").recipe(BoneFurnitureSet::boneFurnitureStationRecipe).register();
     BlockEntry<BoneCounterBlock> SKELETON_COUNTER = FurnitureSets.counter(REGISTRAR, WOOD_TYPE, BoneCounterBlock::new, "skeleton").lang("en_us", "Bone Counter").recipe(BoneFurnitureSet::boneFurnitureStationRecipe).register();
     BlockEntry<BoneOvenBlock> SKELETON_OVEN = FurnitureSets.oven(REGISTRAR, WOOD_TYPE, BoneOvenBlock::new, "skeleton").lang("en_us", "Bone Oven").recipe(BoneFurnitureSet::boneFurnitureStationRecipe).register();
@@ -153,13 +191,13 @@ public interface BoneFurnitureSet
     BlockEntry<BoneBookshelfBlock> WITHER_BOOKSHELF = FurnitureSets.bookshelf(REGISTRAR, WOOD_TYPE, BoneBookshelfBlock::new, "wither").lang("en_us", "Wither Bone Bookshelf").recipe(BoneFurnitureSet::boneFurnitureStationRecipe).register();
     BlockEntry<BoneChestBlock> WITHER_CHEST = FurnitureSets.chest(REGISTRAR, WOOD_TYPE, BoneChestBlock::new, "wither").lang("en_us", "Wither Bone Chest").recipe(BoneFurnitureSet::boneFurnitureStationRecipe).register();
     BlockEntry<BoneDresserBlock> WITHER_DRESSER = FurnitureSets.dresser(REGISTRAR, WOOD_TYPE, BoneDresserBlock::new, "wither").lang("en_us", "Wither Bone Dresser").recipe(BoneFurnitureSet::boneFurnitureStationRecipe).register();
-    BlockEntry<BoneWardrobeBottomBlock> WITHER_WARDROBE_BOTTOM = FurnitureSets.wardrobeBottom(REGISTRAR, WOOD_TYPE, BoneWardrobeBottomBlock::new, "wither").lang("en_us", "Wither Bone Wardrobe Bottom").recipe(BoneFurnitureSet::boneFurnitureStationRecipe).register();
+    BlockEntry<BoneWardrobeBottomBlock> WITHER_WARDROBE_BOTTOM = FurnitureSets.wardrobeBottom(REGISTRAR, WOOD_TYPE, BoneWardrobeBottomBlock::new, "wither").noOcclusion().lang("en_us", "Wither Bone Wardrobe Bottom").recipe(BoneFurnitureSet::boneFurnitureStationRecipe).register();
     BlockEntry<BoneWardrobeTopBlock> WITHER_WARDROBE_TOP = FurnitureSets.wardrobeTop(REGISTRAR, WOOD_TYPE, BoneWardrobeTopBlock::new, "wither").lang("en_us", "Wither Bone Wardrobe Top").recipe(BoneFurnitureSet::boneFurnitureStationRecipe).register();
     BlockEntry<BoneBedSingleBlock> WITHER_BED_SINGLE = FurnitureSets.bedSingle(REGISTRAR, WOOD_TYPE, BoneBedSingleBlock::new, "wither").lang("en_us", "Wither Bone Bed Single").recipe(BoneFurnitureSet::boneFurnitureStationRecipe).register();
     BlockEntry<BoneBedDoubleBlock> WITHER_BED_DOUBLE = FurnitureSets.bedDouble(REGISTRAR, WOOD_TYPE, BoneBedDoubleBlock::new, "wither").lang("en_us", "Wither Bone Bed Double").recipe(BoneFurnitureSet::boneFurnitureStationRecipe).register();
     BlockEntry<BoneChandelierLightBlock> WITHER_CHANDELIER = FurnitureSets.chandelier(REGISTRAR, WOOD_TYPE, BoneChandelierLightBlock::new, "wither").lang("en_us", "Wither Bone Chandelier").recipe(BoneFurnitureSet::boneFurnitureStationRecipe).renderType(() -> RenderType::cutout).register();
-    BlockEntry<BoneDoorSingleBlock> WITHER_DOOR_SINGLE = FurnitureSets.doorSingle(REGISTRAR, WOOD_TYPE, BoneDoorSingleBlock::new, "wither").lang("en_us", "Wither Bone Door Single").recipe(BoneFurnitureSet::boneFurnitureStationRecipe).register();
-    BlockEntry<BoneDoorDoubleBlock> WITHER_DOOR_DOUBLE = FurnitureSets.doorDouble(REGISTRAR, WOOD_TYPE, BoneDoorDoubleBlock::new, "wither").lang("en_us", "Wither Bone Door Double").recipe(BoneFurnitureSet::boneFurnitureStationRecipe).register();
+    BlockEntry<BoneDoorSingleBlock> WITHER_DOOR_SINGLE = FurnitureSets.doorSingle(REGISTRAR, WOOD_TYPE, BoneDoorSingleBlock::new, "wither").blockState((lookup, entry) -> MultiVariantBuilder.builder(entry.value()).with(boneDoorProperties(lookup, entry))).lang("en_us", "Wither Bone Door Single").recipe(BoneFurnitureSet::boneFurnitureStationRecipe).register();
+    BlockEntry<BoneDoorDoubleBlock> WITHER_DOOR_DOUBLE = FurnitureSets.doorDouble(REGISTRAR, WOOD_TYPE, BoneDoorDoubleBlock::new, "wither").blockState((lookup, entry) -> MultiVariantBuilder.builder(entry.value()).with(boneDoorProperties(lookup, entry))).lang("en_us", "Wither Bone Door Double").recipe(BoneFurnitureSet::boneFurnitureStationRecipe).register();
     BlockEntry<BoneLockboxBlock> WITHER_LOCKBOX = FurnitureSets.lockbox(REGISTRAR, WOOD_TYPE, BoneLockboxBlock::new, "wither").lang("en_us", "Wither Bone Lockbox").recipe(BoneFurnitureSet::boneFurnitureStationRecipe).register();
     BlockEntry<BoneCounterBlock> WITHER_COUNTER = FurnitureSets.counter(REGISTRAR, WOOD_TYPE, BoneCounterBlock::new, "wither").lang("en_us", "Wither Bone Counter").recipe(BoneFurnitureSet::boneFurnitureStationRecipe).register();
     BlockEntry<BoneOvenBlock> WITHER_OVEN = FurnitureSets.oven(REGISTRAR, WOOD_TYPE, BoneOvenBlock::new, "wither").lang("en_us", "Wither Bone Oven").recipe(BoneFurnitureSet::boneFurnitureStationRecipe).register();
@@ -171,6 +209,10 @@ public interface BoneFurnitureSet
     BlockEntityEntry<LargeContainerBlockEntity> LARGE_CONTAINER_BLOCK_ENTITY = FurnitureSets.largeContainer(REGISTRAR, SKELETON_CHEST, WITHER_CHEST, SKELETON_WARDROBE_BOTTOM, WITHER_WARDROBE_BOTTOM).lang("en_us", "Bone Large Container").register();
     BlockEntityEntry<BookshelfBlockEntity> BOOKSHELF_BLOCK_ENTITY = REGISTRAR.object("bookshelf").blockEntity(BookshelfBlockEntity::new).validBlocks(SKELETON_BOOKSHELF, WITHER_BOOKSHELF).lang("en_us", "Bone Bookshelf").register();
     BlockEntityEntry<BoneOvenBlockEntity> OVEN_BLOCK_ENTITY = REGISTRAR.object("oven").blockEntity(BoneOvenBlockEntity::new).validBlocks(SKELETON_OVEN, WITHER_OVEN).lang("en_us", "Bone Oven").register();
+
+    // Dedicated creative tab, mirroring the Nordic set: populated from all of
+    // this set's bound items (both families) via the registrar enumeration.
+    RegistryEntry<CreativeModeTab> CREATIVE_MODE_TAB = FurnitureSets.creativeModeTab(REGISTRAR, "Bone Furniture-Set", () -> SKELETON_BED_SINGLE::asStack);
 
     default void bootstrap()
     {

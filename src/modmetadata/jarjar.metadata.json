@@ -26,6 +26,66 @@
     },
     {
       "identifier": {
+        "group": "${mod_id_dunmer}",
+        "artifact": "${mod_id_dunmer}"
+      },
+      "version": {
+        "range": "[${mod_version},)",
+        "artifactVersion": "${mod_version}"
+      },
+      "path": "META-INF/jarjar/${mod_id_dunmer}-${minecraft_version}-${mod_version}.jar",
+      "isObfuscated": false
+    },
+    {
+      "identifier": {
+        "group": "${mod_id_royal}",
+        "artifact": "${mod_id_royal}"
+      },
+      "version": {
+        "range": "[${mod_version},)",
+        "artifactVersion": "${mod_version}"
+      },
+      "path": "META-INF/jarjar/${mod_id_royal}-${minecraft_version}-${mod_version}.jar",
+      "isObfuscated": false
+    },
+    {
+      "identifier": {
+        "group": "${mod_id_venthyr}",
+        "artifact": "${mod_id_venthyr}"
+      },
+      "version": {
+        "range": "[${mod_version},)",
+        "artifactVersion": "${mod_version}"
+      },
+      "path": "META-INF/jarjar/${mod_id_venthyr}-${minecraft_version}-${mod_version}.jar",
+      "isObfuscated": false
+    },
+    {
+      "identifier": {
+        "group": "${mod_id_necrolord}",
+        "artifact": "${mod_id_necrolord}"
+      },
+      "version": {
+        "range": "[${mod_version},)",
+        "artifactVersion": "${mod_version}"
+      },
+      "path": "META-INF/jarjar/${mod_id_necrolord}-${minecraft_version}-${mod_version}.jar",
+      "isObfuscated": false
+    },
+    {
+      "identifier": {
+        "group": "${mod_id_decorations}",
+        "artifact": "${mod_id_decorations}"
+      },
+      "version": {
+        "range": "[${mod_version},)",
+        "artifactVersion": "${mod_version}"
+      },
+      "path": "META-INF/jarjar/${mod_id_decorations}-${minecraft_version}-${mod_version}.jar",
+      "isObfuscated": false
+    },
+    {
+      "identifier": {
         "group": "${mod_id_complete}",
         "artifact": "${mod_id_complete}"
       },

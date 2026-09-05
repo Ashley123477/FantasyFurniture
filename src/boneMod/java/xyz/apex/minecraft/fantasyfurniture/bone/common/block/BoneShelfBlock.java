@@ -19,11 +19,11 @@ import xyz.apex.minecraft.fantasyfurniture.common.block.component.ConnectionBloc
 public final class BoneShelfBlock extends BaseBlockComponentHolder
 {
     public static final VoxelShape SHAPE = VoxelShapeHelper.combine(
-            box(0D, 2D, 0D, 16D, 4D, 16D),
-            box(0D, 8D, 0D, 16D, 10D, 16D),
-            box(0D, 14D, 0D, 16D, 16D, 16D),
-            box(0D, 0D, 0D, 2D, 16D, 16D),
-            box(14D, 0D, 0D, 16D, 16D, 16D)
+            box(0D, 6D, 13D, 3D, 8D, 16D),
+            box(13D, 6D, 13D, 16D, 8D, 16D),
+            box(.5D, 8D, 14D, 2.5D, 14D, 16D),
+            box(13.5D, 8D, 14D, 15.5D, 14D, 16D),
+            box(0D, 14D, 0D, 16D, 16D, 16D)
     );
 
     public BoneShelfBlock(Properties properties)
@@ -53,20 +53,16 @@ public final class BoneShelfBlock extends BaseBlockComponentHolder
 
         var shape = switch(blockState.getValue(getRequiredComponent(ConnectionBlockComponent.SHELF_COMPONENT_TYPE).getProperty())) {
             case LEFT -> VoxelShapeHelper.combine(
-                    box(0D, 2D, 0D, 16D, 4D, 16D),
-                    box(0D, 8D, 0D, 16D, 10D, 16D),
-                    box(0D, 14D, 0D, 16D, 16D, 16D),
-                    box(0D, 0D, 0D, 2D, 16D, 16D)
+                    box(13D, 6D, 13D, 16D, 8D, 16D),
+                    box(13.5D, 8D, 14D, 15.5D, 14D, 16D),
+                    box(0D, 14D, 0D, 16D, 16D, 16D)
             );
             case RIGHT -> VoxelShapeHelper.combine(
-                    box(0D, 2D, 0D, 16D, 4D, 16D),
-                    box(0D, 8D, 0D, 16D, 10D, 16D),
-                    box(0D, 14D, 0D, 16D, 16D, 16D),
-                    box(14D, 0D, 0D, 16D, 16D, 16D)
+                    box(0D, 6D, 13D, 3D, 8D, 16D),
+                    box(.5D, 8D, 14D, 2.5D, 14D, 16D),
+                    box(0D, 14D, 0D, 16D, 16D, 16D)
             );
             case CENTER -> VoxelShapeHelper.combine(
-                    box(0D, 2D, 0D, 16D, 4D, 16D),
-                    box(0D, 8D, 0D, 16D, 10D, 16D),
                     box(0D, 14D, 0D, 16D, 16D, 16D)
             );
             default -> SHAPE;

@@ -1,4 +1,5 @@
 {
+  "ambientocclusion": false,
   "textures": {
     "desk": "fantasyfurniture_bone:block/skeleton/desk",
     "particle": "fantasyfurniture_bone:block/skeleton/particle"

@@ -1,4 +1,5 @@
 {
+  "ambientocclusion": false,
   "textures": {
     "bookshelf": "fantasyfurniture_bone:block/wither/bookshelf",
     "particle": "fantasyfurniture_bone:block/wither/particle"

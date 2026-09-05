@@ -1,6 +1,7 @@
 package xyz.apex.minecraft.fantasyfurniture.common;
 
 import com.google.common.collect.Sets;
+import net.minecraft.client.renderer.RenderType;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.models.model.ModelLocationUtils;
@@ -22,6 +23,7 @@ import net.minecraft.world.level.block.state.properties.WoodType;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
 import org.jetbrains.annotations.ApiStatus;
+import org.jetbrains.annotations.Nullable;
 import xyz.apex.minecraft.fantasyfurniture.internal.core.Tags;
 import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.BaseBlockComponentHolder;
 import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.BlockComponentType;
@@ -36,6 +38,7 @@ import xyz.apex.minecraft.fantasyfurniture.internal.lib.registry.entry.RegistryE
 import xyz.apex.minecraft.fantasyfurniture.internal.lib.registry.factory.BlockFactory;
 import xyz.apex.minecraft.fantasyfurniture.internal.lib.registry.generic.WoodTypeBuilder;
 import xyz.apex.minecraft.fantasyfurniture.internal.lib.resgen.ProviderTypes;
+import xyz.apex.minecraft.fantasyfurniture.internal.lib.resgen.model.ModelBuilder;
 import xyz.apex.minecraft.fantasyfurniture.internal.lib.resgen.state.MultiVariantBuilder;
 import xyz.apex.minecraft.fantasyfurniture.internal.lib.resgen.state.PropertyDispatch;
 import xyz.apex.minecraft.fantasyfurniture.internal.lib.resgen.state.Variant;
@@ -104,6 +107,120 @@ public interface FurnitureSets
                 .copyInitialPropertiesFrom(() -> Blocks.WHITE_CARPET)
                 .tag(BlockTags.WOOL_CARPETS)
                 .defaultBlockState((models, lookup, entry) -> models.carpet(entry.value(), models.getTexturePath(wool.value())))
+                .defaultItem()
+        ;
+    }
+
+    static <R extends AbstractRegistrar<R>, B extends Block> BlockBuilder<R, B, R> woolDyeable(R registrar, BlockFactory<B> blockFactory)
+    {
+        return woolDyeable(registrar, blockFactory, "");
+    }
+
+    /**
+     * Dyeable wool: two-layer block model (plain frame texture plus a white tint mask on
+     * tint-index faces), mirroring the legacy dyeable wool presentation.
+     * <p>
+     * The cutout layer of the placed block is set through the block render-type hook
+     * (see {@link #renderType(Supplier)}), deliberately not via a top-level
+     * {@code render_type} in the block model: item models that inherit such a declaration
+     * from their block-model parent render their icon through the block layer and present
+     * as a flat face. The plain item model (parent = this block model, like every other
+     * block item here) then follows the standard block-item presentation: a 3D isometric
+     * cube in the GUI and hand.
+     */
+    static <R extends AbstractRegistrar<R>, B extends Block> BlockBuilder<R, B, R> woolDyeable(R registrar, BlockFactory<B> blockFactory, String family)
+    {
+        return registrar
+                .object(objectName(family, "wool"))
+                .block(blockFactory)
+                .copyInitialPropertiesFrom(() -> Blocks.WHITE_WOOL)
+                .tag(BlockTags.WOOL)
+                .renderType(() -> RenderType::cutout)
+                .defaultBlockState((models, lookup, entry) ->
+                        {
+                            var builder = models
+                                    .getBuilder(entry.value())
+                                    .texture("all", models.getTexturePath(entry.value()))
+                                    .texture("tint_all", models.getTexturePath(entry.value(), "_tint"))
+                                    .texture("particle", "#tint_all")
+                                    .element()
+                                            .from(0F, 0F, 0F)
+                                            .to(16F, 16F, 16F)
+                                            .allFace((face, faceBuilder) -> faceBuilder.uv(0F, 0F, 16F, 16F).texture("#all").cullFace(face))
+                                            .end()
+                                    .element()
+                                            .from(0F, 0F, 0F)
+                                            .to(16F, 16F, 16F)
+                                            .allFace((face, faceBuilder) -> faceBuilder.uv(0F, 0F, 16F, 16F).texture("#tint_all").tintIndex(0).cullFace(face))
+                                            .end();
+                            builder.transform(ItemDisplayContext.THIRD_PERSON_LEFT_HAND).rotation(75F, 45F, 0F).translation(0F, 2.5F, 0F).scale(0.375F).end();
+                            builder.transform(ItemDisplayContext.THIRD_PERSON_RIGHT_HAND).rotation(75F, 45F, 0F).translation(0F, 2.5F, 0F).scale(0.375F).end();
+                            builder.transform(ItemDisplayContext.FIRST_PERSON_LEFT_HAND).rotation(0F, 225F, 0F).scale(0.4F).end();
+                            builder.transform(ItemDisplayContext.FIRST_PERSON_RIGHT_HAND).rotation(0F, 45F, 0F).scale(0.4F).end();
+                            builder.transform(ItemDisplayContext.GROUND).translation(0F, 3F, 0F).scale(0.25F).end();
+                            builder.transform(ItemDisplayContext.GUI).rotation(30F, 225F, 0F).scale(0.625F).end();
+                            builder.transform(ItemDisplayContext.FIXED).rotation(0F, 180F, 0F).scale(0.5F).end();
+                            return builder;
+                        }
+                )
+                .defaultItem()
+        ;
+    }
+
+    static <R extends AbstractRegistrar<R>, B extends CarpetBlock> BlockBuilder<R, B, R> carpetDyeable(R registrar, BlockFactory<B> blockFactory, BlockEntry<? extends Block> wool)
+    {
+        return carpetDyeable(registrar, blockFactory, wool, "");
+    }
+
+    /**
+     * Dyeable carpet: the standard carpet geometry (parenting {@code minecraft:block/carpet})
+     * with an added white tint-mask layer on tint-index faces, cutout rendering, mirroring the
+     * legacy dyeable carpet presentation. The tint layer reuses the set's wool frame/tint
+     * textures, like the plain carpet builder.
+     */
+    static <R extends AbstractRegistrar<R>, B extends CarpetBlock> BlockBuilder<R, B, R> carpetDyeable(R registrar, BlockFactory<B> blockFactory, BlockEntry<? extends Block> wool, String family)
+    {
+        return registrar
+                .object(objectName(family, "carpet"))
+                .block(blockFactory)
+                .copyInitialPropertiesFrom(() -> Blocks.WHITE_CARPET)
+                .tag(BlockTags.WOOL_CARPETS)
+                .renderType(() -> RenderType::cutout)
+                .defaultBlockState((models, lookup, entry) ->
+                        models
+                                .carpet(entry.value(), models.getTexturePath(wool.value()))
+                                .texture("tint_wool", models.getTexturePath(wool.value(), "_tint"))
+                                .renderType(ResourceLocation.parse("cutout"))
+                                // Base layer: the un-tinted frame/trim texture. Child elements
+                                // replace the parent carpet's own elements, so the base must be
+                                // rebuilt here or the outer gold trim would vanish.
+                                .element()
+                                        .from(0F, 0F, 0F)
+                                        .to(16F, 1F, 16F)
+                                        .allFace((face, builder) ->
+                                        {
+                                            if(face == Direction.DOWN)
+                                                builder.uv(0F, 0F, 16F, 16F).texture("#wool").cullFace(face);
+                                            else if(face == Direction.UP)
+                                                builder.uv(0F, 0F, 16F, 16F).texture("#wool");
+                                            else
+                                                builder.uv(0F, 15F, 16F, 16F).texture("#wool").cullFace(face);
+                                        })
+                                .end()
+                                .element()
+                                        .from(0F, 0F, 0F)
+                                        .to(16F, 1F, 16F)
+                                        .allFace((face, builder) ->
+                                        {
+                                            if(face == Direction.DOWN)
+                                                builder.uv(0F, 0F, 16F, 16F).texture("#tint_wool").tintIndex(0).cullFace(face);
+                                            else if(face == Direction.UP)
+                                                builder.uv(0F, 0F, 16F, 16F).texture("#tint_wool").tintIndex(0);
+                                            else
+                                                builder.uv(0F, 15F, 16F, 16F).texture("#tint_wool").tintIndex(0).cullFace(face);
+                                        })
+                                .end()
+                )
                 .defaultItem()
         ;
     }
@@ -326,6 +443,7 @@ public interface FurnitureSets
                 .block(blockFactory)
                 .copyInitialPropertiesFrom(() -> Blocks.OAK_PLANKS)
                 .sound(woodType.soundType())
+                .noOcclusion()
                 .blockState((lookup, entry) -> MultiVariantBuilder
                         .builder(
                                 entry.value(),
@@ -366,6 +484,7 @@ public interface FurnitureSets
                 .block(blockFactory)
                 .copyInitialPropertiesFrom(() -> Blocks.OAK_PLANKS)
                 .sound(woodType.soundType())
+                .noOcclusion()
                 .blockState((lookup, entry) -> MultiVariantBuilder
                         .builder(
                                 entry.value(),
@@ -398,8 +517,7 @@ public interface FurnitureSets
                         .with(facingProperties())
                 )
                 .tag(BlockTags.MINEABLE_WITH_AXE)
-                .defaultItem()
-        ;
+                .defaultItem();
     }
 
     static <R extends AbstractRegistrar<R>, B extends BaseBlockComponentHolder> BlockBuilder<R, B, R> shelf(R registrar, WoodType woodType, BlockFactory<B> blockFactory)
@@ -465,6 +583,7 @@ public interface FurnitureSets
                 .block(blockFactory)
                 .copyInitialPropertiesFrom(() -> Blocks.CHEST)
                 .sound(woodType.soundType())
+                .noOcclusion()
                 .blockState((lookup, entry) -> MultiVariantBuilder
                         .builder(
                                 entry.value(),
@@ -489,6 +608,7 @@ public interface FurnitureSets
                 .block(blockFactory)
                 .copyInitialPropertiesFrom(() -> Blocks.CHEST)
                 .sound(woodType.soundType())
+                .noOcclusion()
                 .blockState((lookup, entry) -> MultiVariantBuilder
                         .builder(
                                 entry.value(),
@@ -609,6 +729,7 @@ public interface FurnitureSets
                 .block(blockFactory)
                 .copyInitialPropertiesFrom(() -> Blocks.CHEST)
                 .sound(woodType.soundType())
+                .noOcclusion()
                 .blockState((lookup, entry) -> MultiVariantBuilder
                         .builder(
                                 entry.value(),
@@ -617,8 +738,7 @@ public interface FurnitureSets
                         .with(facingProperties())
                 )
                 .tag(BlockTags.MINEABLE_WITH_AXE, Tags.Blocks.PLACEMENT_VISUALIZER)
-                .defaultItem()
-        ;
+                .defaultItem();
     }
 
     static <R extends AbstractRegistrar<R>, B extends Block> BlockBuilder<R, B, R> wardrobeBottom(R registrar, WoodType woodType, BlockFactory<B> blockFactory)
@@ -677,7 +797,12 @@ public interface FurnitureSets
 
     static <R extends AbstractRegistrar<R>, B extends Block> BlockBuilder<R, B, R> bedSingle(R registrar, WoodType woodType, BlockFactory<B> blockFactory, String family)
     {
-        return registrar
+        return bedSingle(registrar, woodType, blockFactory, family, null);
+    }
+
+    static <R extends AbstractRegistrar<R>, B extends Block> BlockBuilder<R, B, R> bedSingle(R registrar, WoodType woodType, BlockFactory<B> blockFactory, String family, @Nullable UnaryOperator<ModelBuilder> itemModel)
+    {
+        var builder = registrar
                 .object(objectName(family, "bed_single"))
                 .block(blockFactory)
                 // bed blocks have .mapColor() check the BedBlock.PART property which our blocks do not have
@@ -698,10 +823,20 @@ public interface FurnitureSets
                         )
                         .with(facingProperties())
                 )
-                .tag(BlockTags.MINEABLE_WITH_AXE, Tags.Blocks.PLACEMENT_VISUALIZER, BlockTags.BEDS)
-                .defaultItem()
-                .onRegisterAfter(Registries.POINT_OF_INTEREST_TYPE, block -> registerHomePoiBlock(block, BedComponent::isBedHead))
-        ;
+                .tag(BlockTags.MINEABLE_WITH_AXE, Tags.Blocks.PLACEMENT_VISUALIZER, BlockTags.BEDS);
+
+        if(itemModel == null)
+        {
+            builder.defaultItem();
+        }
+        else
+        {
+            builder.item(BlockItem::new)
+                   .model((provider, lookup, entry) -> itemModel.apply(provider.blockItem(entry.value())))
+                   .build();
+        }
+
+        return builder.onRegisterAfter(Registries.POINT_OF_INTEREST_TYPE, block -> registerHomePoiBlock(block, BedComponent::isBedHead));
     }
 
     static <R extends AbstractRegistrar<R>, B extends Block> BlockBuilder<R, B, R> bedDouble(R registrar, WoodType woodType, BlockFactory<B> blockFactory)
@@ -711,7 +846,12 @@ public interface FurnitureSets
 
     static <R extends AbstractRegistrar<R>, B extends Block> BlockBuilder<R, B, R> bedDouble(R registrar, WoodType woodType, BlockFactory<B> blockFactory, String family)
     {
-        return registrar
+        return bedDouble(registrar, woodType, blockFactory, family, null);
+    }
+
+    static <R extends AbstractRegistrar<R>, B extends Block> BlockBuilder<R, B, R> bedDouble(R registrar, WoodType woodType, BlockFactory<B> blockFactory, String family, @Nullable UnaryOperator<ModelBuilder> itemModel)
+    {
+        var builder = registrar
                 .object(objectName(family, "bed_double"))
                 .block(blockFactory)
                 // bed blocks have .mapColor() check the BedBlock.PART property which our blocks do not have
@@ -732,9 +872,39 @@ public interface FurnitureSets
                         )
                         .with(facingProperties())
                 )
-                .tag(BlockTags.MINEABLE_WITH_AXE, Tags.Blocks.PLACEMENT_VISUALIZER, BlockTags.BEDS)
-                .defaultItem()
-                .onRegisterAfter(Registries.POINT_OF_INTEREST_TYPE, block -> registerHomePoiBlock(block, BedComponent::isBedHead))
+                .tag(BlockTags.MINEABLE_WITH_AXE, Tags.Blocks.PLACEMENT_VISUALIZER, BlockTags.BEDS);
+
+        if(itemModel == null)
+        {
+            builder.defaultItem();
+        }
+        else
+        {
+            builder.item(BlockItem::new)
+                   .model((provider, lookup, entry) -> itemModel.apply(provider.blockItem(entry.value())))
+                   .build();
+        }
+
+        return builder.onRegisterAfter(Registries.POINT_OF_INTEREST_TYPE, block -> registerHomePoiBlock(block, BedComponent::isBedHead));
+    }
+
+    /**
+     * Item-level GUI display transform override for bed item models (Dunmer and Royal). The
+     * block models of those packs were flipped 180 degrees in Z relative to the legacy models
+     * whose display calibrations they still carry (gui y = 45 degrees), which left the
+     * inventory icons rotated 180 degrees, unlike the other packs (e.g. Nordic, whose gui
+     * calibration is the same rotation plus 180 degrees). The item model therefore overrides
+     * the GUI display context only, keeping every other display context inherited from the
+     * block model and leaving world rendering untouched.
+     */
+    static UnaryOperator<ModelBuilder> bedItemDisplay(boolean isDouble)
+    {
+        return builder -> builder
+                .transform(ItemDisplayContext.GUI)
+                .rotation(30, 225, 0)
+                .translation(isDouble ? 0F : 2.5F, isDouble ? -0.75F : 0.25F, 0F)
+                .scale(isDouble ? 0.3F : 0.45F)
+                .end()
         ;
     }
 
@@ -810,7 +980,9 @@ public interface FurnitureSets
                 .block(blockFactory)
                 .copyInitialPropertiesFrom(() -> Blocks.OAK_PLANKS)
                 .sound(woodType.soundType())
-                .lightLevel(14)
+                // Historical light emission: 14, only while not waterlogged.
+                .lightLevel(blockState -> !blockState.getOptionalValue(BlockStateProperties.WATERLOGGED).orElse(false) ? 14 : 0)
+                .noOcclusion()
                 .blockState((lookup, entry) -> MultiVariantBuilder.builder(entry.value(), Variant.variant().model(ModelLocationUtils.getModelLocation(entry.value()))))
                 .defaultItem()
         ;
@@ -828,6 +1000,7 @@ public interface FurnitureSets
                 .block(blockFactory)
                 .copyInitialPropertiesFrom(() -> Blocks.CHEST)
                 .sound(woodType.soundType())
+                .noOcclusion()
                 .blockState((lookup, entry) -> MultiVariantBuilder
                         .builder(
                                 entry.value(),
@@ -852,6 +1025,7 @@ public interface FurnitureSets
                 .block(blockFactory)
                 .copyInitialPropertiesFrom(() -> Blocks.OAK_PLANKS)
                 .sound(woodType.soundType())
+                .noOcclusion()
                 .blockState((lookup, entry) -> MultiVariantBuilder.builder(entry.value())
                         .with(connectionProperties(entry, ConnectionBlockComponent.COUNTER_COMPONENT_TYPE, connectionType -> switch(connectionType) {
                             case INNER_LEFT, INNER_RIGHT, OUTER_LEFT, OUTER_RIGHT -> ModelLocationUtils.getModelLocation(entry.value(), "_corner");
@@ -1035,7 +1209,7 @@ public interface FurnitureSets
         return connectionProperties(entry, componentType, connectionType -> ModelLocationUtils.getModelLocation(entry.value(), "_%s".formatted(connectionType.getSerializedName())));
     }
 
-    static PropertyDispatch<PropertyDispatch.C1<Direction>> facingProperties()
+    public static PropertyDispatch<PropertyDispatch.C1<Direction>> facingProperties()
     {
         return PropertyDispatch
                 .property(BlockStateProperties.HORIZONTAL_FACING)

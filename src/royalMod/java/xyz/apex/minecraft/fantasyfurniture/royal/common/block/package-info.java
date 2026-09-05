@@ -1,0 +1,1 @@
+package xyz.apex.minecraft.fantasyfurniture.royal.common.block;

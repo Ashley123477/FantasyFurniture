@@ -91,7 +91,16 @@ public final class WoodTypeBuilder
 
     public WoodType register(ResourceLocation registryName)
     {
-        return WoodType.register(build(registryName));
+        // Vanilla WoodType/BlockSetType registration targets plain, non-thread-safe
+        // fastutil maps. NeoForge constructs mods on parallel modloading-worker
+        // threads, so concurrent registrations from several furniture sets could
+        // interleave their puts and corrupt those maps (null entries appearing in
+        // WoodType.values(), crashing Sheets during client initialization).
+        // Serialize the writes to both shared maps.
+        synchronized (WoodType.class)
+        {
+            return WoodType.register(build(registryName));
+        }
     }
 
     public WoodType build(ResourceLocation registryName)

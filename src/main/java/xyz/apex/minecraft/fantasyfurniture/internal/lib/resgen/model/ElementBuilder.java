@@ -148,10 +148,9 @@ public final class ElementBuilder
     {
         var json = new JsonObject();
 
-        if(!from.equals(0F, 0F, 0F))
-            JsonHelper.addJsonIfNotEmpty(json, "from", JsonHelper.toJson(from));
-        if(!to.equals(16F, 16F, 16F))
-            JsonHelper.addJsonIfNotEmpty(json, "to", JsonHelper.toJson(to));
+        // vanilla crashes if from is missing
+        JsonHelper.addJsonIfNotEmpty(json, "from", JsonHelper.toJson(from));
+        JsonHelper.addJsonIfNotEmpty(json, "to", JsonHelper.toJson(to));
         if(rotation != null)
             JsonHelper.addJsonIfNotEmpty(json, "rotation", rotation.toJson());
         if(!shade)
