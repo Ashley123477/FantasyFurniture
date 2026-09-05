@@ -37,6 +37,7 @@ import net.minecraft.world.phys.BlockHitResult;
 import org.jetbrains.annotations.Nullable;
 import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.entity.BlockEntityComponentHolder;
 import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.types.BlockComponentTypes;
+import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.types.DyeColorBlockComponent;
 import xyz.apex.minecraft.fantasyfurniture.internal.lib.helper.BlockHelper;
 import xyz.apex.minecraft.fantasyfurniture.internal.lib.helper.InteractionResultHelper;
 import xyz.apex.minecraft.fantasyfurniture.internal.lib.multiblock.MultiBlockComponent;
@@ -303,6 +304,15 @@ public non-sealed class BaseBlockComponentHolder extends BaseEntityBlock impleme
 
     private InteractionResult useCommon(BlockState blockState, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit)
     {
+        // Dyeable furniture tries recoloring before menus or other normal interactions.
+        var dyeComponent = getComponent(DyeColorBlockComponent.COMPONENT_TYPE);
+        if(dyeComponent != null)
+        {
+            var result = dyeComponent.use(blockState, level, pos, player, hand, hit);
+            if(result.consumesAction())
+                return result;
+        }
+
         if(getBlockEntity(level, pos, blockState) instanceof BlockEntityComponentHolder blockEntityComponentHolder)
         {
             var result = blockEntityComponentHolder.use(level, player, hand, hit);
@@ -313,6 +323,9 @@ public non-sealed class BaseBlockComponentHolder extends BaseEntityBlock impleme
 
         for(var component : getComponents())
         {
+            if(component == dyeComponent)
+                continue;
+
             var result = component.use(blockState, level, pos, player, hand, hit);
 
             if(result.consumesAction())

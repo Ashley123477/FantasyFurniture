@@ -1,4 +1,5 @@
 {
+  "ambientocclusion": false,
   "textures": {
     "door_double": "fantasyfurniture_bone:block/wither/door_double_wither",
     "particle": "fantasyfurniture_bone:block/wither/particle"
