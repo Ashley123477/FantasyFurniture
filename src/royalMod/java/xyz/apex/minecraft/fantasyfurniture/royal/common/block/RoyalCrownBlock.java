@@ -11,9 +11,6 @@ import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.BlockCom
 import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.types.BlockComponentTypes;
 import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.types.DyeColorBlockComponent;
 
-/**
- * Royal crown: a placeable, dyeable block; its item is also wearable (head slot).
- */
 public final class RoyalCrownBlock extends BaseBlockComponentHolder
 {
     public RoyalCrownBlock(Properties properties)

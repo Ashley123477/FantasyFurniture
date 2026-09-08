@@ -7,10 +7,12 @@ import net.minecraft.data.models.model.ModelLocationUtils;
 import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.contents.TranslatableContents;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.SoundType;
@@ -61,22 +63,15 @@ public interface RoyalFurnitureSet
 
     WoodType WOOD_TYPE = FurnitureSets.woodType(REGISTRAR, builder -> builder.copyFrom(WoodType.OAK));
 
-    // Opt-in model frame multiblock conventions (see MultiBlockType#isModelFrame): the
-    // canonical pattern frame is the model geometry as drawn, i.e. the geometry and
-    // blockstate rotation used for FACING = NORTH (no rotation). Positions are expressed
-    // in that model frame, with the pattern root at the origin (negative offsets allowed).
-    // Two tall, root at the top: doors, floor light, large wall mirror.
+    // offsets are for a north facing block
     MultiBlockType MB_2TALL = MultiBlockType.builder().renderAtOriginOnly().modelFrame().withPositions(new BlockPos(0, 0, 0), new BlockPos(0, 1, 0)).build();
     MultiBlockType MB_2WIDE = MultiBlockType.builder().renderAtOriginOnly().modelFrame().withPositions(new BlockPos(0, 0, 0), new BlockPos(-1, 0, 0)).build();
     MultiBlockType MB_2x2 = MultiBlockType.builder().renderAtOriginOnly().modelFrame().withPositions(new BlockPos(0, 0, 0), new BlockPos(-1, 0, 0), new BlockPos(0, 0, 1), new BlockPos(-1, 0, 1)).build();
-    // Two wide by two tall by one deep (wardrobe bottom).
     MultiBlockType MB_2x2x1 = MultiBlockType.builder().renderAtOriginOnly().modelFrame().withPositions(new BlockPos(0, 0, 0), new BlockPos(-1, 0, 0), new BlockPos(0, 1, 0), new BlockPos(-1, 1, 0)).build();
     // head is index 0, or 0 and 1 for doubles
     MultiBlockType MB_BED_SINGLE = MultiBlockType.builder().renderAtOriginOnly().modelFrame().withPositions(new BlockPos(0, 0, 0), new BlockPos(0, 0, 1)).build();
     MultiBlockType MB_BED_DOUBLE = MultiBlockType.builder().renderAtOriginOnly().modelFrame().withPositions(new BlockPos(0, 0, 0), new BlockPos(-1, 0, 0), new BlockPos(0, 0, 1), new BlockPos(-1, 0, 1)).build();
 
-    // Historical station crafting materials: the legacy furniture station accepted any
-    // planks plus any stone crafting material for all furniture sets.
     Ingredient PLANKS_MATERIAL = Ingredient.of(
             Blocks.OAK_PLANKS.asItem(), Blocks.SPRUCE_PLANKS.asItem(), Blocks.BIRCH_PLANKS.asItem(), Blocks.JUNGLE_PLANKS.asItem(),
             Blocks.ACACIA_PLANKS.asItem(), Blocks.DARK_OAK_PLANKS.asItem(), Blocks.MANGROVE_PLANKS.asItem(), Blocks.CHERRY_PLANKS.asItem()
@@ -100,9 +95,6 @@ public interface RoyalFurnitureSet
     BlockEntry<RoyalPaintingSmallBlock> PAINTING_SMALL = FurnitureSets.paintingSmall(REGISTRAR, WOOD_TYPE, RoyalPaintingSmallBlock::new).lang("en_us", "Royal Painting Small").recipe(RoyalFurnitureSet::royalFurnitureStationRecipe).register();
     BlockEntry<RoyalPaintingWideBlock> PAINTING_WIDE = FurnitureSets.paintingWide(REGISTRAR, WOOD_TYPE, RoyalPaintingWideBlock::new).lang("en_us", "Royal Painting Wide").recipe(RoyalFurnitureSet::royalFurnitureStationRecipe).register();
 
-    // Drawer and dresser item models reuse the placed block model, so the item
-    // icon shows the complete visible top of the block, including the tinted
-    // top panel that the block model carries.
     BlockEntry<RoyalDrawerBlock> DRAWER = FurnitureSets.drawer(REGISTRAR, WOOD_TYPE, RoyalDrawerBlock::new, "").lang("en_us", "Royal Drawer").recipe(RoyalFurnitureSet::royalFurnitureStationRecipe).register();
     BlockEntry<RoyalShelfBlock> SHELF = FurnitureSets.shelf(REGISTRAR, WOOD_TYPE, RoyalShelfBlock::new).lang("en_us", "Royal Shelf").recipe(RoyalFurnitureSet::royalFurnitureStationRecipe).register();
     BlockEntry<RoyalSofaBlock> SOFA = FurnitureSets.sofa(REGISTRAR, WOOD_TYPE, RoyalSofaBlock::new).lang("en_us", "Royal Sofa").recipe(RoyalFurnitureSet::royalFurnitureStationRecipe).register();
@@ -136,10 +128,9 @@ public interface RoyalFurnitureSet
 
     BlockEntry<RoyalLockboxBlock> LOCKBOX = FurnitureSets.lockbox(REGISTRAR, WOOD_TYPE, RoyalLockboxBlock::new).lang("en_us", "Royal Lockbox").recipe(RoyalFurnitureSet::royalFurnitureStationRecipe).register();
     BlockEntry<RoyalCounterBlock> COUNTER = FurnitureSets.counter(REGISTRAR, WOOD_TYPE, RoyalCounterBlock::new).lang("en_us", "Royal Counter").recipe(RoyalFurnitureSet::royalFurnitureStationRecipe).register();
-    BlockEntry<RoyalOvenBlock> OVEN = FurnitureSets.oven(REGISTRAR, WOOD_TYPE, RoyalOvenBlock::new).lang("en_us", "Royal Oven").recipe(RoyalFurnitureSet::royalFurnitureStationRecipe).register();
+    BlockEntry<RoyalOvenBlock> OVEN = FurnitureSets.oven(REGISTRAR, WOOD_TYPE, RoyalOvenBlock::new).lang("en_us", "Royal Oven").recipe(RoyalFurnitureSet::royalFurnitureStationRecipe).renderType(() -> RenderType::cutout).register();
 
     // region: Royal decorations
-    // The crown is wearable (head slot) as well as placeable.
     BlockEntry<RoyalCrownBlock> CROWN = REGISTRAR
             .object("crown")
             .block(RoyalCrownBlock::new)
@@ -154,6 +145,7 @@ public interface RoyalFurnitureSet
                     .translation(0F, 16.25F, -0.25F)
                     .scale(1.7F)
                     .end())
+            .recipe(RoyalFurnitureSet::royalItemFurnitureStationRecipe)
             .build()
             .lang("en_us", "Royal Crown")
             .register();
@@ -165,6 +157,7 @@ public interface RoyalFurnitureSet
             .sound(SoundType.WOOL)
             .blockState((lookup, entry) -> RoyalFurnitureSet.facingBlockState(entry.value(), Variant.variant().model(ModelLocationUtils.getModelLocation(entry.value()))))
             .defaultItem(RoyalDyedBlockItem::new)
+            .recipe(RoyalFurnitureSet::royalFurnitureStationRecipe)
             .register();
 
     BlockEntry<RoyalCandelabraBlock> CANDELABRA = REGISTRAR
@@ -175,6 +168,7 @@ public interface RoyalFurnitureSet
             .lightLevel(14)
             .blockState((lookup, entry) -> RoyalFurnitureSet.facingBlockState(entry.value(), Variant.variant().model(ModelLocationUtils.getModelLocation(entry.value()))))
             .defaultItem()
+            .recipe(RoyalFurnitureSet::royalFurnitureStationRecipe)
             .register();
 
     BlockEntry<RoyalChalicesBlock> CHALICES = REGISTRAR
@@ -184,6 +178,7 @@ public interface RoyalFurnitureSet
             .sound(WOOD_TYPE.soundType())
             .blockState((lookup, entry) -> RoyalFurnitureSet.stackedBlockState(entry.value(), RoyalChalicesBlock.CHALICES, count -> Variant.variant().model(ModelLocationUtils.getModelLocation(entry.value()).withSuffix("_" + count))))
             .defaultItem(RoyalDyedBlockItem::new)
+            .recipe(RoyalFurnitureSet::royalFurnitureStationRecipe)
             .register();
 
     BlockEntry<RoyalFoodBlock> FOOD_0 = REGISTRAR
@@ -195,6 +190,7 @@ public interface RoyalFurnitureSet
             .pushReaction(PushReaction.NORMAL)
             .blockState((lookup, entry) -> RoyalFurnitureSet.facingBlockState(entry.value(), Variant.variant().model(ModelLocationUtils.getModelLocation(entry.value()))))
             .defaultItem()
+            .recipe(RoyalFurnitureSet::royalFurnitureStationRecipe)
             .register();
     BlockEntry<RoyalFoodBlock> FOOD_1 = REGISTRAR
             .object("food_1")
@@ -205,6 +201,7 @@ public interface RoyalFurnitureSet
             .pushReaction(PushReaction.NORMAL)
             .blockState((lookup, entry) -> RoyalFurnitureSet.facingBlockState(entry.value(), Variant.variant().model(ModelLocationUtils.getModelLocation(entry.value()))))
             .defaultItem()
+            .recipe(RoyalFurnitureSet::royalFurnitureStationRecipe)
             .register();
 
     BlockEntry<RoyalPlatterBlock> PLATTER = REGISTRAR
@@ -216,6 +213,7 @@ public interface RoyalFurnitureSet
             .requiresCorrectToolForDrops()
             .blockState((lookup, entry) -> RoyalFurnitureSet.stackedBlockState(entry.value(), RoyalPlatterBlock.PLATTER, count -> Variant.variant().model(ModelLocationUtils.getModelLocation(entry.value()).withSuffix("_" + count))))
             .defaultItem()
+            .recipe(RoyalFurnitureSet::royalFurnitureStationRecipe)
             .register();
 
     BlockEntry<RoyalFloorCushionBlock> FLOOR_CUSHION = REGISTRAR
@@ -226,6 +224,7 @@ public interface RoyalFurnitureSet
             .sound(SoundType.WOOD)
             .blockState((lookup, entry) -> RoyalFurnitureSet.facingBlockState(entry.value(), Variant.variant().model(ModelLocationUtils.getModelLocation(entry.value()))))
             .defaultItem(RoyalDyedBlockItem::new)
+            .recipe(RoyalFurnitureSet::royalFurnitureStationRecipe)
             .register();
 
     BlockEntry<RoyalWallMirrorSmallBlock> WALL_MIRROR_SMALL = REGISTRAR
@@ -237,6 +236,7 @@ public interface RoyalFurnitureSet
             .blockState((lookup, entry) -> RoyalFurnitureSet.facingBlockState(entry.value(), Variant.variant().model(ModelLocationUtils.getModelLocation(entry.value()))))
             .defaultItem(RoyalDyedBlockItem::new)
             .lang("en_us", "Small Wall Mirror")
+            .recipe(RoyalFurnitureSet::royalFurnitureStationRecipe)
             .register();
     BlockEntry<RoyalWallMirrorLargeBlock> WALL_MIRROR_LARGE = REGISTRAR
             .object("wall_mirror_large")
@@ -247,6 +247,7 @@ public interface RoyalFurnitureSet
             .blockState((lookup, entry) -> RoyalFurnitureSet.facingBlockState(entry.value(), Variant.variant().model(ModelLocationUtils.getModelLocation(entry.value()))))
             .defaultItem(RoyalDyedBlockItem::new)
             .lang("en_us", "Large Wall Mirror")
+            .recipe(RoyalFurnitureSet::royalFurnitureStationRecipe)
             .register();
     // endregion
 
@@ -258,8 +259,6 @@ public interface RoyalFurnitureSet
     BlockEntityEntry<BookshelfBlockEntity> BOOKSHELF_BLOCK_ENTITY = REGISTRAR.object("bookshelf").blockEntity(BookshelfBlockEntity::new).validBlocks(BOOKSHELF).lang("en_us", "Royal Bookshelf").register();
     BlockEntityEntry<RoyalOvenBlockEntity> OVEN_BLOCK_ENTITY = REGISTRAR.object("oven").blockEntity(RoyalOvenBlockEntity::new).validBlocks(OVEN).lang("en_us", "Royal Oven").register();
 
-    // Dedicated creative tab, mirroring the other furniture sets: populated from all of
-    // this set's bound items via the registrar enumeration.
     RegistryEntry<CreativeModeTab> CREATIVE_MODE_TAB = FurnitureSets.creativeModeTab(REGISTRAR, "Royal Furniture-Set", () -> BED_SINGLE::asStack);
 
     default void bootstrap()
@@ -288,8 +287,6 @@ public interface RoyalFurnitureSet
                         .add(((TranslatableContents) JEI_NAME.getContents()).getKey(), "Royal Furniture Set")
                         .add("item.%s.crown".formatted(ID), "Royal Crown");
 
-            // Historical dye tooltip for every dyeable block of this set:
-            // text.dyeable.<block description id> = "Dyeable".
             REGISTRAR.getAll(Registries.BLOCK)
                     .stream()
                     .map(RegistryEntry::value)
@@ -302,10 +299,6 @@ public interface RoyalFurnitureSet
         ProviderTypes.registerDefaultMcMetaGenerator(ID, Component.translatable(descriptionKey));
     }
 
-    /**
-     * Blockstate dispatch for facing-rotated blocks: a single model variant rotated
-     * around the Y axis for each horizontal facing (FACING = NORTH is the drawn model).
-     */
     static MultiVariantBuilder facingBlockState(Block block, Variant base)
     {
         return MultiVariantBuilder
@@ -313,10 +306,6 @@ public interface RoyalFurnitureSet
                 .with(FurnitureSets.facingProperties());
     }
 
-    /**
-     * Blockstate dispatch for stacked blocks (chalices, platters): one variant per
-     * stack size, each pointing at the per-size model.
-     */
     static MultiVariantBuilder stackedBlockState(
             Block block,
             IntegerProperty property,
@@ -330,10 +319,20 @@ public interface RoyalFurnitureSet
 
     static void royalFurnitureStationRecipe(RecipeProvider provider, ProviderLookup lookup, BlockEntry<?> entry)
     {
-        FurnitureStationRecipe.builder(RecipeCategory.MISC, PLANKS_MATERIAL, STONE_MATERIAL, entry)
+        saveRoyalFurnitureStationRecipe(provider, entry, entry.getRegistryName());
+    }
+
+    static void royalItemFurnitureStationRecipe(RecipeProvider provider, ProviderLookup lookup, ItemEntry<?> entry)
+    {
+        saveRoyalFurnitureStationRecipe(provider, entry, entry.getRegistryName());
+    }
+
+    private static void saveRoyalFurnitureStationRecipe(RecipeProvider provider, ItemLike result, ResourceLocation registryName)
+    {
+        FurnitureStationRecipe.builder(RecipeCategory.MISC, PLANKS_MATERIAL, STONE_MATERIAL, result)
                 .unlockedBy("has_planks", provider.has(Items.OAK_PLANKS))
                 .unlockedBy("has_stone", provider.has(Items.STONE))
                 .group("furniture_set/royal")
-                .save(provider, entry.getRegistryName());
+                .save(provider, registryName);
     }
 }

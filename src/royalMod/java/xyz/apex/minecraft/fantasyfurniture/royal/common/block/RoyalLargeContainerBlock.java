@@ -6,9 +6,6 @@ import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.BaseBloc
 import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.BlockComponentRegistrar;
 import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.types.BlockComponentTypes;
 
-/**
- * Base of the large royal containers (chest, wardrobes): a twenty seven slot menu.
- */
 public class RoyalLargeContainerBlock extends BaseBlockComponentHolder
 {
     public RoyalLargeContainerBlock(Properties properties)

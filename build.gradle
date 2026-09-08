@@ -15,8 +15,9 @@ base {
 sourceSets.main.resources {
 	// The core mod's own resource pack: hand-authored resources (src/main/resources)
 	// plus the generated core pack root (NeoForge datagen writes each mod's output
-	// into <output>/<modid>/). The nordic/complete set resources are packaged into
-	// their own embedded mod jars (see nordicJar / completeJar below).
+	// into <output>/<modid>/). The set resources are packaged into the sets' own
+	// standalone mod jars (see configureSetJar below); the complete jar aggregates
+	// them via jar-in-jar.
 	srcDir('src/generated/resources/fantasyfurniture')
 
 	// Set resources ship in the embedded set jars, not the core pack. The sets'
@@ -27,6 +28,11 @@ sourceSets.main.resources {
 	exclude('assets/fantasyfurniture_nordic/**')
 	exclude('assets/fantasyfurniture_bone/**')
 	exclude('assets/fantasyfurniture_complete/**')
+	exclude('assets/fantasyfurniture_dunmer/**')
+	exclude('assets/fantasyfurniture_royal/**')
+	exclude('assets/fantasyfurniture_venthyr/**')
+	exclude('assets/fantasyfurniture_necrolord/**')
+	exclude('assets/fantasyfurniture_decorations/**')
 
 	// Exclude development-only resources from finalized outputs.
 	exclude('**/.cache/**') // datagen cache files
@@ -49,8 +55,9 @@ repositories {
 
 // Expands declared properties into the per-mod neoforge.mods.toml files.
 // NeoForge 21.x instantiates only the first [[mods]] entry of a mod file, so each
-// mod ships its own mod file: the core toml in the main jar, the set tomls in the
-// embedded set jars (META-INF/jarjar/). A missing property is an error.
+// mod ships its own mod file: the core toml in the core jar, the set tomls in the
+// sets' own jars (standalone set jars, or nested under META-INF/jarjar/ when the
+// complete jar aggregates them). A missing property is an error.
 var replaceProperties = [
 		minecraft_version      : minecraft_version,
 		minecraft_version_range: minecraft_version_range,
@@ -62,6 +69,11 @@ var replaceProperties = [
 		mod_id_nordic          : mod_id_nordic,
 		mod_id_bone            : mod_id_bone,
 		mod_id_complete        : mod_id_complete,
+		mod_id_dunmer          : mod_id_dunmer,
+		mod_id_royal           : mod_id_royal,
+		mod_id_venthyr         : mod_id_venthyr,
+		mod_id_necrolord       : mod_id_necrolord,
+		mod_id_decorations     : mod_id_decorations,
 		mod_name               : mod_name,
 		mod_license            : mod_license,
 		mod_description        : mod_description,
@@ -78,18 +90,19 @@ var generateCoreMetadata = tasks.register("generateCoreMetadata", ProcessResourc
 	into "build/generated/modMetadata/core"
 }
 
-// The jar-in-jar manifest is a production-only artifact: it belongs in the core jar
-// next to the embedded set jars (see the jar task below). It must NOT enter the
-// development main output, because NeoForge's JarInJarDependencyLocator would read it
-// from the exploded development mod folder and fail to locate the nested jars there.
-var generateJarJarMetadata = tasks.register("generateJarJarMetadata", ProcessResources) {
+// The jar-in-jar manifest is a production-only artifact of the COMPLETE
+// distribution: it belongs in the complete jar next to the nested core/set jars
+// (see the completeJar configuration below). It must NOT enter the development
+// main output, because NeoForge's JarInJarDependencyLocator would read it from
+// the exploded development mod folder and fail to locate the nested jars there.
+var generateCompleteJarJarMetadata = tasks.register("generateCompleteJarJarMetadata", ProcessResources) {
 	inputs.properties replaceProperties
 	expand replaceProperties
 	from("src/modmetadata/jarjar.metadata.json") {
 		into "META-INF/jarjar"
 		rename 'jarjar.metadata.json', 'metadata.json'
 	}
-	into "build/generated/modMetadata/jarjar"
+	into "build/generated/modMetadata/completeJarJar"
 }
 
 var generateNordicMetadata = tasks.register("generateNordicMetadata", ProcessResources) {
@@ -120,6 +133,52 @@ var generateCompleteMetadata = tasks.register("generateCompleteMetadata", Proces
 		rename 'neoforge.mods.complete.toml', 'neoforge.mods.toml'
 	}
 	into "build/generated/modMetadata/complete"
+}
+
+var generateDunmerMetadata = tasks.register("generateDunmerMetadata", ProcessResources) {
+	inputs.properties replaceProperties
+	expand replaceProperties
+	from("src/modmetadata/neoforge.mods.dunmer.toml") {
+		into "META-INF"
+		rename 'neoforge.mods.dunmer.toml', 'neoforge.mods.toml'
+	}
+	into "build/generated/modMetadata/dunmer"
+}
+var generateRoyalMetadata = tasks.register("generateRoyalMetadata", ProcessResources) {
+	inputs.properties replaceProperties
+	expand replaceProperties
+	from("src/modmetadata/neoforge.mods.royal.toml") {
+		into "META-INF"
+		rename 'neoforge.mods.royal.toml', 'neoforge.mods.toml'
+	}
+	into "build/generated/modMetadata/royal"
+}
+var generateVenthyrMetadata = tasks.register("generateVenthyrMetadata", ProcessResources) {
+	inputs.properties replaceProperties
+	expand replaceProperties
+	from("src/modmetadata/neoforge.mods.venthyr.toml") {
+		into "META-INF"
+		rename 'neoforge.mods.venthyr.toml', 'neoforge.mods.toml'
+	}
+	into "build/generated/modMetadata/venthyr"
+}
+var generateNecrolordMetadata = tasks.register("generateNecrolordMetadata", ProcessResources) {
+	inputs.properties replaceProperties
+	expand replaceProperties
+	from("src/modmetadata/neoforge.mods.necrolord.toml") {
+		into "META-INF"
+		rename 'neoforge.mods.necrolord.toml', 'neoforge.mods.toml'
+	}
+	into "build/generated/modMetadata/necrolord"
+}
+var generateDecorationsMetadata = tasks.register("generateDecorationsMetadata", ProcessResources) {
+	inputs.properties replaceProperties
+	expand replaceProperties
+	from("src/modmetadata/neoforge.mods.decorations.toml") {
+		into "META-INF"
+		rename 'neoforge.mods.decorations.toml', 'neoforge.mods.toml'
+	}
+	into "build/generated/modMetadata/decorations"
 }
 
 sourceSets.main.resources.srcDir(generateCoreMetadata)
@@ -153,8 +212,8 @@ def configureSetDevSourceSet = { String modId, TaskProvider metadataTask ->
 		}
 	}
 	// The hand-authored set assets live under the core resource pack root; the
-	// process task copies them into the set's own pack namespace. Logo/banner come
-	// from the core resource root, mirroring the production set jars.
+	// process task copies them into the set's own pack namespace. Logo/banner are
+	// copied from the core resource root.
 	tasks.named("process${setSuffix.capitalize()}ModResources", ProcessResources) {
 		from("src/main/resources/assets/${modId}") {
 			into "assets/${modId}"
@@ -166,6 +225,11 @@ def configureSetDevSourceSet = { String modId, TaskProvider metadataTask ->
 configureSetDevSourceSet(mod_id_nordic, generateNordicMetadata)
 configureSetDevSourceSet(mod_id_bone, generateBoneMetadata)
 configureSetDevSourceSet(mod_id_complete, generateCompleteMetadata)
+configureSetDevSourceSet(mod_id_dunmer, generateDunmerMetadata)
+configureSetDevSourceSet(mod_id_royal, generateRoyalMetadata)
+configureSetDevSourceSet(mod_id_venthyr, generateVenthyrMetadata)
+configureSetDevSourceSet(mod_id_necrolord, generateNecrolordMetadata)
+configureSetDevSourceSet(mod_id_decorations, generateDecorationsMetadata)
 
 // The set development source sets compile the full set packages against the core
 // classes (and the modding platform). The sets' code also uses the project's own
@@ -181,13 +245,28 @@ sourceSets.completeMod.compileClasspath += sourceSets.main.compileClasspath
 sourceSets.main.runtimeClasspath += sourceSets.nordicMod.output
 sourceSets.main.runtimeClasspath += sourceSets.boneMod.output
 sourceSets.main.runtimeClasspath += sourceSets.completeMod.output
+sourceSets.dunmerMod.compileClasspath += sourceSets.main.output
+sourceSets.dunmerMod.compileClasspath += sourceSets.main.compileClasspath
+sourceSets.main.runtimeClasspath += sourceSets.dunmerMod.output
+sourceSets.royalMod.compileClasspath += sourceSets.main.output
+sourceSets.royalMod.compileClasspath += sourceSets.main.compileClasspath
+sourceSets.main.runtimeClasspath += sourceSets.royalMod.output
+sourceSets.venthyrMod.compileClasspath += sourceSets.main.output
+sourceSets.venthyrMod.compileClasspath += sourceSets.main.compileClasspath
+sourceSets.main.runtimeClasspath += sourceSets.venthyrMod.output
+sourceSets.necrolordMod.compileClasspath += sourceSets.main.output
+sourceSets.necrolordMod.compileClasspath += sourceSets.main.compileClasspath
+sourceSets.main.runtimeClasspath += sourceSets.necrolordMod.output
+sourceSets.decorationsMod.compileClasspath += sourceSets.main.output
+sourceSets.decorationsMod.compileClasspath += sourceSets.main.compileClasspath
+sourceSets.main.runtimeClasspath += sourceSets.decorationsMod.output
 
 neoForge {
 	// The set development source sets compile the sets' @Mod entry point classes
 	// against the core classes, so they need the Minecraft/NeoForge compile
 	// classpath as well.
 	enable {
-		enabledSourceSets = [sourceSets.main, sourceSets.nordicMod, sourceSets.boneMod, sourceSets.completeMod]
+		enabledSourceSets = [sourceSets.main, sourceSets.nordicMod, sourceSets.boneMod, sourceSets.completeMod, sourceSets.dunmerMod, sourceSets.royalMod, sourceSets.venthyrMod, sourceSets.necrolordMod, sourceSets.decorationsMod]
 		version = project.neo_version
 	}
 
@@ -208,7 +287,7 @@ neoForge {
 
 		data {
 			data()
-			programArguments.addAll '--mod', mod_id_core, '--mod', mod_id_nordic, '--mod', mod_id_bone, '--mod', mod_id_complete, '--all', '--output', file('src/generated/resources/').absolutePath, '--existing', file('src/main/resources/').absolutePath
+			programArguments.addAll '--mod', mod_id_core, '--mod', mod_id_nordic, '--mod', mod_id_bone, '--mod', mod_id_complete, '--mod', mod_id_dunmer, '--mod', mod_id_royal, '--mod', mod_id_venthyr, '--mod', mod_id_necrolord, '--mod', mod_id_decorations, '--all', '--output', file('src/generated/resources/').absolutePath, '--existing', file('src/main/resources/').absolutePath
 		}
 
 		configureEach {
@@ -219,12 +298,9 @@ neoForge {
 		}
 	}
 
-	// All three mods share the main source set for their Java code (one dev
-	// classpath, registry namespaces stay fantasyfurniture / fantasyfurniture_nordic /
-	// fantasyfurniture_complete). Each mod gets its own mod folder in development
-	// runs: the core mod uses the main source set output, the sets use their
-	// resource-only development source sets (see configureSetDevSourceSet). In
-	// production the sets are instead embedded jar-in-jar (see the jar task).
+	// Core and each set have separate development source sets and mod folders.
+	// Release builds ship the sets as standalone jars beside the core jar; the
+	// complete jar aggregates the core and all other set jars via jar-in-jar.
 	mods {
 		"${mod_id_core}" {
 			sourceSet(sourceSets.main)
@@ -241,6 +317,22 @@ neoForge {
 		"${mod_id_complete}" {
 			sourceSet(sourceSets.completeMod)
 		}
+
+		"${mod_id_dunmer}" {
+			sourceSet(sourceSets.dunmerMod)
+		}
+		"${mod_id_royal}" {
+			sourceSet(sourceSets.royalMod)
+		}
+		"${mod_id_venthyr}" {
+			sourceSet(sourceSets.venthyrMod)
+		}
+		"${mod_id_necrolord}" {
+			sourceSet(sourceSets.necrolordMod)
+		}
+		"${mod_id_decorations}" {
+			sourceSet(sourceSets.decorationsMod)
+		}
 	}
 }
 
@@ -256,7 +348,7 @@ dependencies {
 // packs (the highest-precedence pack wins), so every shared tag is rewritten in all
 // pack roots with the union of the values. Idempotent.
 var mergeSharedTags = tasks.register("mergeSharedTags") {
-	var roots = [mod_id_core, mod_id_nordic, mod_id_bone, mod_id_complete]
+	var roots = [mod_id_core, mod_id_nordic, mod_id_bone, mod_id_complete, mod_id_dunmer, mod_id_royal, mod_id_venthyr, mod_id_necrolord, mod_id_decorations]
 	var genDir = file('src/generated/resources')
 	outputs.upToDateWhen { false }
 	doLast {
@@ -335,26 +427,29 @@ configureSetJar(mod_id_complete, generateCompleteMetadata)
 var nordicJar = tasks.named("${mod_id_nordic}Jar", Jar)
 var boneJar = tasks.named("${mod_id_bone}Jar", Jar)
 var completeJar = tasks.named("${mod_id_complete}Jar", Jar)
+configureSetJar(mod_id_dunmer, generateDunmerMetadata)
+configureSetJar(mod_id_royal, generateRoyalMetadata)
+configureSetJar(mod_id_venthyr, generateVenthyrMetadata)
+configureSetJar(mod_id_necrolord, generateNecrolordMetadata)
+configureSetJar(mod_id_decorations, generateDecorationsMetadata)
+var dunmerJar = tasks.named("${mod_id_dunmer}Jar", Jar)
+var royalJar = tasks.named("${mod_id_royal}Jar", Jar)
+var venthyrJar = tasks.named("${mod_id_venthyr}Jar", Jar)
+var necrolordJar = tasks.named("${mod_id_necrolord}Jar", Jar)
+var decorationsJar = tasks.named("${mod_id_decorations}Jar", Jar)
+var coreJar = tasks.named('jar', Jar)
 
-// The shipped core jar: core mod file + core resources + the jar-in-jar manifest +
-// the embedded set jars. The set packages are excluded from the core jar: they are
-// provided by the embedded set modules, and the ModLauncher module layer rejects
-// packages present in two jars.
-tasks.named('jar', Jar) {
-	dependsOn nordicJar, boneJar, completeJar, mergeSharedTags, generateJarJarMetadata
-	duplicatesStrategy = DuplicatesStrategy.EXCLUDE
-	exclude('**/.cache/**')
-	exclude('xyz/apex/minecraft/fantasyfurniture/nordic/**')
-	exclude('xyz/apex/minecraft/fantasyfurniture/bone/**')
-	exclude('xyz/apex/minecraft/fantasyfurniture/complete/**')
-	// Defensive: the sets' ServiceLoader registration files live in the sets' dev
-	// source sets (see configureSetDevSourceSet), so they are not in the main output
-	// anymore; each set jar carries its own copy (see configureSetJar). If they ever
-	// end up in the core jar again, the ModLauncher module layer would reject the
-	// core module for providing the set impl packages.
-	[mod_id_nordic, mod_id_bone, mod_id_complete].each { setModId ->
-		def setSuffix = setModId.startsWith('fantasyfurniture_') ? setModId.substring('fantasyfurniture_'.length()) : setModId
-		exclude "META-INF/services/${mod_group_id}.${setSuffix}.*"
+// The complete jar is the aggregate (all-in-one) distribution. On top of the
+// complete module's own content (see configureSetJar above: complete classes,
+// complete mod file, complete assets, its ServiceLoader files), it nests the
+// core jar and the other seven set jars under META-INF/jarjar/ with the
+// jar-in-jar manifest, so installing only the complete jar gives the full mod
+// suite. The core jar never nests the complete jar, and the complete jar never
+// nests itself, so there is no circular embedding.
+completeJar.configure {
+	dependsOn coreJar, nordicJar, boneJar, dunmerJar, royalJar, venthyrJar, necrolordJar, decorationsJar, generateCompleteJarJarMetadata
+	from(coreJar) {
+		into 'META-INF/jarjar'
 	}
 	from(nordicJar) {
 		into 'META-INF/jarjar'
@@ -362,10 +457,49 @@ tasks.named('jar', Jar) {
 	from(boneJar) {
 		into 'META-INF/jarjar'
 	}
-	from(completeJar) {
+	from(dunmerJar) {
 		into 'META-INF/jarjar'
 	}
-	from(generateJarJarMetadata)
+	from(royalJar) {
+		into 'META-INF/jarjar'
+	}
+	from(venthyrJar) {
+		into 'META-INF/jarjar'
+	}
+	from(necrolordJar) {
+		into 'META-INF/jarjar'
+	}
+	from(decorationsJar) {
+		into 'META-INF/jarjar'
+	}
+	from(generateCompleteJarJarMetadata)
+}
+
+// The shipped core jar: core mod file + core resources + core classes ONLY.
+// It embeds no set jars: the sets ship as standalone jars installed beside it
+// (each declaring the core as a required mod dependency). The complete jar is
+// the aggregate distribution and nests the core jar (never the reverse).
+tasks.named('jar', Jar) {
+	dependsOn mergeSharedTags
+	duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+	exclude('**/.cache/**')
+	exclude('xyz/apex/minecraft/fantasyfurniture/nordic/**')
+	exclude('xyz/apex/minecraft/fantasyfurniture/bone/**')
+	exclude('xyz/apex/minecraft/fantasyfurniture/complete/**')
+	exclude('xyz/apex/minecraft/fantasyfurniture/dunmer/**')
+	exclude('xyz/apex/minecraft/fantasyfurniture/royal/**')
+	exclude('xyz/apex/minecraft/fantasyfurniture/venthyr/**')
+	exclude('xyz/apex/minecraft/fantasyfurniture/necrolord/**')
+	exclude('xyz/apex/minecraft/fantasyfurniture/decorations/**')
+	// Defensive: the sets' ServiceLoader registration files live in the sets' dev
+	// source sets (see configureSetDevSourceSet), so they are not in the main output
+	// anymore; each set jar carries its own copy (see configureSetJar). If they ever
+	// end up in the core jar again, the ModLauncher module layer would reject the
+	// core module for providing the set impl packages.
+	[mod_id_nordic, mod_id_bone, mod_id_complete, mod_id_dunmer, mod_id_royal, mod_id_venthyr, mod_id_necrolord, mod_id_decorations].each { setModId ->
+		def setSuffix = setModId.startsWith('fantasyfurniture_') ? setModId.substring('fantasyfurniture_'.length()) : setModId
+		exclude "META-INF/services/${mod_group_id}.${setSuffix}.*"
+	}
 }
 
 tasks.withType(JavaCompile).configureEach {

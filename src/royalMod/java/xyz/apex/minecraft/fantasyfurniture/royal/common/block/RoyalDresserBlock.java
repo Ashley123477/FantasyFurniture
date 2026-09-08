@@ -11,9 +11,6 @@ import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.BlockCom
 import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.types.BlockComponentTypes;
 import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.types.DyeColorBlockComponent;
 
-/**
- * Royal dresser: two blocks wide (model frame); a six slot container. Dyeable.
- */
 public final class RoyalDresserBlock extends RoyalMediumContainerBlock
 {
     public RoyalDresserBlock(Properties properties)

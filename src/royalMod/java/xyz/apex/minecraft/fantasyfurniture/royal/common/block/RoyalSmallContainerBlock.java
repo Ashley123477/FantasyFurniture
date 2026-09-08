@@ -6,9 +6,6 @@ import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.BaseBloc
 import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.BlockComponentRegistrar;
 import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.types.BlockComponentTypes;
 
-/**
- * Base of the small royal containers (drawer, lockbox, desks): a five slot menu.
- */
 public class RoyalSmallContainerBlock extends BaseBlockComponentHolder
 {
     public RoyalSmallContainerBlock(Properties properties)

@@ -31,16 +31,6 @@ import java.util.List;
 import java.util.Optional;
 import java.util.Set;
 
-/**
- * Stores a dye color on the block state, like the historical "dyeable"
- * furniture. The color is persisted in the state, inherited from the placing
- * item (or the block being targeted), and applied to dye interactions on the
- * whole multiblock and to both halves of a door.
- * <p>
- * The dye color of cloned (popped) items is persisted through the vanilla
- * {@link DataComponents#DYED_COLOR} data component, which stores the
- * {@link DyeColor} id in its rgb value.
- */
 public final class DyeColorBlockComponent extends BaseBlockComponent
 {
     public static final BlockComponentType<DyeColorBlockComponent> COMPONENT_TYPE = BlockComponentType.register(InternalCore.ID, "dye_color", DyeColorBlockComponent::new);
@@ -194,11 +184,7 @@ public final class DyeColorBlockComponent extends BaseBlockComponent
         return dyeFromItem(stack).orElse(defaultValue);
     }
 
-    /**
-     * Stores the dye color of the given block state on the given item stack,
-     * like the historical item NBT persistence, using the vanilla dyed color
-     * data component. Returns the updated stack.
-     */
+    /** Stores the state's dye color on the stack. */
     public static ItemStack applyToItem(BlockState blockState, ItemStack stack)
     {
         if(!hasDyeColor(blockState))
@@ -208,21 +194,13 @@ public final class DyeColorBlockComponent extends BaseBlockComponent
         return stack;
     }
 
-    /**
-     * Returns the tint color of the given dye color: black dyes tint with
-     * 0x212121 (matching the historical behavior, since black's texture
-     * diffuse color is pure black), every other dye uses its texture
-     * diffuse color.
-     */
+    /** Tint color of a dye; black uses 0x212121 since its diffuse color is pure black. */
     public static int tintFromDyeColor(DyeColor dyeColor)
     {
         return dyeColor == DyeColor.BLACK ? 0x212121 : dyeColor.getTextureDiffuseColor();
     }
 
-    /**
-     * Returns a tooltip line for dyeable blocks, like the historical
-     * "Right click with a dye to change color" hint.
-     */
+    /** Tooltip line for dyeable blocks. */
     public static MutableComponent getDyeableComponent(Block block)
     {
         return Component.translatable(TRANSLATION_KEY_PREFIX + block.getDescriptionId()).withStyle(ChatFormatting.GRAY, ChatFormatting.ITALIC);

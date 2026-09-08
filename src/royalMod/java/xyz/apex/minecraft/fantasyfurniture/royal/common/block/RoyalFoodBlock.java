@@ -11,9 +11,6 @@ import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.BlockCom
 import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.types.BlockComponentTypes;
 import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.types.DyeColorBlockComponent;
 
-/**
- * Royal food: a small serving block with a horizontal facing.
- */
 public final class RoyalFoodBlock extends BaseBlockComponentHolder
 {
     public RoyalFoodBlock(Properties properties)

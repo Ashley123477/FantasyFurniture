@@ -19,7 +19,7 @@ public final class ModelProvider implements DataProvider, Models
 
     private final ProviderType.ProviderContext context;
     private final Map<ResourceLocation, ModelBuilder> models = Maps.newHashMap();
-    private boolean serializePlatformOnly = true; // TODO: expose this some how
+    private boolean serializePlatformOnly = true; // TODO: expose this somehow
 
     private ModelProvider(ProviderType.ProviderContext context)
     {

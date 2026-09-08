@@ -12,9 +12,6 @@ import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.types.Bl
 import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.types.DyeColorBlockComponent;
 import xyz.apex.minecraft.fantasyfurniture.common.block.component.SeatComponent;
 import xyz.apex.minecraft.fantasyfurniture.common.block.SeatBlock;
-/**
- * Royal cushion. Dyeable.
- */
 public final class RoyalCushionBlock extends BaseBlockComponentHolder implements SeatBlock
 {
     public RoyalCushionBlock(Properties properties)

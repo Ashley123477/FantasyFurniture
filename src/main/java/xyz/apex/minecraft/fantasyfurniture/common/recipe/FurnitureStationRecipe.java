@@ -59,8 +59,6 @@ public final class FurnitureStationRecipe implements Recipe<FurnitureStationReci
 
     private boolean matches(FurnitureStationRecipeInput input)
     {
-        // The input is the station's fixed three-position view (see FurnitureStationRecipeInput),
-        // so these semantic slot indices are stable even when slots are empty.
         var inputA = input.getItem(FurnitureStationRecipeInput.SLOT_INGREDIENT_A);
         var inputB = input.getItem(FurnitureStationRecipeInput.SLOT_INGREDIENT_B);
         var bindingAgent = input.getItem(FurnitureStationRecipeInput.SLOT_BINDING_AGENT);

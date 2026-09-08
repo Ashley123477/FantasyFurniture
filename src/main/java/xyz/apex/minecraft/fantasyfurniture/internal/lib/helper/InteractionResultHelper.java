@@ -19,42 +19,25 @@ import net.minecraft.world.level.gameevent.GameEvent;
 import org.jetbrains.annotations.ApiStatus;
 
 /**
- * Over-engineered helper class designed to make concise and correct return calls for the various {@link InteractionResult InteractionResult}
- * usages.<br>
- * This primarily exists because Mojang made this as confusing as possible.
+ * Helpers for correct {@link InteractionResult} return calls from the various interaction callbacks.
  * <p>
- * Copied from Advent-of-Ascension, Find original <a href="https://github.com/Tslat/Advent-Of-Ascension/blob/3ba544e96053cfd798b79367fc6e6f9aca0af792/source/util/InteractionResults.java">source here</a>
+ * Copied from Advent-of-Ascension, original <a href="https://github.com/Tslat/Advent-Of-Ascension/blob/3ba544e96053cfd798b79367fc6e6f9aca0af792/source/util/InteractionResults.java">source here</a>.
  */
 @ApiStatus.NonExtendable
 public interface InteractionResultHelper
 {
     /**
-     * Specifically for {@link Item#use(Level, Player, InteractionHand) Item.use}<br>
+     * Specifically for {@link Item#use(Level, Player, InteractionHand) Item.use}.
      * The stack returned here will be the item left in the player's hand after completion.
      */
     @ApiStatus.NonExtendable
     interface ItemUse
     {
         /**
-         * Use if you want to count the call as a success (Your intended functionality occurred successfully),
-         * and want the player's arm to swing.<br>
-         * Only use if returning a different value on the opposing logical side to prevent wasteful double-swinging.<br>
-         * <br>
-         * <b>Properties</b>:
-         * <p>
-         *     On server:
-         *     <ul>
-         *         <li>{@link Player#swing(InteractionHand) Swings} the player's arm</li>
-         *         <li>Swaps the player's held {@link ItemStack} out with the returned stack, if different to the original</li>
-         *     </ul>
-         *
-         *     On client:
-         *     <ul>
-         *         <li>Swings the player's arm</li>
-         *         <li>Prevents the next hand from being checked for action</li>
-         *     </ul>
-         * </p>
-         *
+         * Counts the call as a success and swings the player's arm on both sides.
+         * Server: additionally swaps the player's held {@link ItemStack} with the returned stack, if different to the original.
+         * Client: additionally prevents the next hand from being checked for action.
+         * Only use if returning a different value on the opposing logical side, to prevent double-swinging.
          */
         static InteractionResultHolder<ItemStack> succeedAndSwingArmOneSide(ItemStack stack)
         {
@@ -62,8 +45,8 @@ public interface InteractionResultHelper
         }
 
         /**
-         * Equivalent to {@link ItemUse#succeedAndSwingArmOneSide(ItemStack) ItemUse.succeedAndSwingArmOneSide} in functionality,
-         * but specifically when using this single return call for both server and client logical sides
+         * Equivalent to {@link ItemUse#succeedAndSwingArmOneSide(ItemStack) ItemUse.succeedAndSwingArmOneSide},
+         * but for returning a single value on both logical sides.
          */
         static InteractionResultHolder<ItemStack> succeedAndSwingArmBothSides(ItemStack stack, boolean clientSide)
         {
@@ -71,22 +54,9 @@ public interface InteractionResultHelper
         }
 
         /**
-         * Use if you want to count the call as a success (Your intended functionality occurred successfully),
-         * but <u>don't</u> want the player's arm to swing.<br>
-         * <br>
-         * <b>Properties</b>:
-         * <p>
-         *     On server:
-         *     <ul>
-         *         <li>Swaps the player's held {@link ItemStack} out with the returned stack, if different to the original</li>
-         *     </ul>
-         *
-         *     On client:
-         *     <ul>
-         *         <li>Prevents the next hand from being checked for action</li>
-         *     </ul>
-         * </p>
-         *
+         * Counts the call as a success without swinging the player's arm.
+         * Server: swaps the player's held {@link ItemStack} with the returned stack, if different to the original.
+         * Client: prevents the next hand from being checked for action.
          */
         static InteractionResultHolder<ItemStack> succeedNoArmSwing(ItemStack stack)
         {
@@ -94,20 +64,9 @@ public interface InteractionResultHelper
         }
 
         /**
-         * Use if you want to count the call as a miss and that you took no action and don't care about the result of this call<br>
-         * <br>
-         * <b>Properties:</b>
-         * <p>
-         *     On server:
-         *     <ul>
-         *         <li>Swaps the player's held {@link ItemStack} out with the returned stack, if different to the original</li>
-         *     </ul>
-         *
-         *     On client:
-         *     <ul>
-         *         <li>Lets the client check the next hand for action</li>
-         *     </ul>
-         * </p>
+         * Counts the call as a miss, with no action taken and the result ignored.
+         * Server: swaps the player's held {@link ItemStack} with the returned stack, if different to the original.
+         * Client: lets the client check the next hand for action.
          */
         static InteractionResultHolder<ItemStack> noActionTaken(ItemStack stack)
         {
@@ -115,20 +74,9 @@ public interface InteractionResultHelper
         }
 
         /**
-         * Use if you want to count the call as a failure<br>
-         * <br>
-         * <b>Properties:</b>
-         * <p>
-         *     On server:
-         *     <ul>
-         *         <li>Discards the returned {@link ItemStack} if the item has a {@link Item#getUseDuration(ItemStack) held-usage functionality}</li>
-         *     </ul>
-         *
-         *     On client:
-         *     <ul>
-         *         <li>Lets the client check the next hand for action</li>
-         *     </ul>
-         * </p>
+         * Counts the call as a failure.
+         * Server: discards the returned {@link ItemStack} if the item has a {@link Item#getUseDuration(ItemStack) held-usage functionality}.
+         * Client: lets the client check the next hand for action.
          */
         static InteractionResultHolder<ItemStack> denyUsage(ItemStack stack)
         {
@@ -143,20 +91,9 @@ public interface InteractionResultHelper
     interface ItemUseFirst
     {
         /**
-         * Use this if your item completed some functionality as a result of this call.<br>
-         * <br>
-         * <b>Properties:</b>
-         * <p>
-         *     On server:
-         *     <ul>
-         *         <li>Adds a point to the {@link Stats#ITEM_USED Stats.ITEM_USED} statistic for this item</li>
-         *         <li>Prevents any further block interaction functionality (such as {@link BlockState#use})</li>
-         *     </ul>
-         *     On client:
-         *     <ul>
-         *         <li>Prevents any further block interaction functionality (such as {@link BlockState#use})</li>
-         *     </ul>
-         * </p>
+         * Use this if the item completed some functionality as a result of this call.
+         * Server: adds a point to the {@link Stats#ITEM_USED Stats.ITEM_USED} statistic for this item.
+         * Both sides: prevents any further block interaction functionality (such as {@link BlockState#use}).
          */
         static InteractionResult itemCompletedFunctionality()
         {
@@ -164,15 +101,9 @@ public interface InteractionResultHelper
         }
 
         /**
-         * Use this if you want to prevent the {@link BlockState#use block interaction} from going ahead, but don't want to count it as an item usage for the purpose of {@link Stats#ITEM_USED statistics}<br>
-         * <br>
-         * <b>Properties:</b>
-         * <p>
-         *     On both client and server:
-         *     <ul>
-         *         <li>Prevents any further block interaction functionality (such as {@link BlockState#use})</li>
-         *     </ul>
-         * </p>
+         * Use this to prevent the {@link BlockState#use block interaction} from going ahead, without counting it as an item
+         * usage for the purpose of {@link Stats#ITEM_USED statistics}.
+         * Both sides: prevents any further block interaction functionality (such as {@link BlockState#use}).
          */
         static InteractionResult cancelBlockUsage()
         {
@@ -180,15 +111,8 @@ public interface InteractionResultHelper
         }
 
         /**
-         * Use this if your item didn't get used, and you don't want to prevent any further action from taking place (I.E. pretend your call never happened)<br>
-         * <br>
-         * <b>Properties:</b>
-         * <p>
-         *     On both client and server:
-         *     <ul>
-         *         <li>The game continues on to {@link BlockState#use interact with} the clicked block</li>
-         *     </ul>
-         * </p>
+         * Use this if the item didn't get used, and no further action should be prevented.
+         * Both sides: the game continues on to {@link BlockState#use interact with} the clicked block.
          */
         static InteractionResult noActionTaken()
         {
@@ -203,25 +127,10 @@ public interface InteractionResultHelper
     interface ItemUseOn
     {
         /**
-         * Use if you want to count the call as a success (Your intended functionality occurred successfully),
-         * and want the player's arm to swing.<br>
-         * Only use if returning a different value on the opposing logical side to prevent wasteful double-swinging.<br>
-         * <br>
-         * <b>Properties</b>:
-         * <p>
-         *     On server:
-         *     <ul>
-         *         <li>{@link Player#swing(InteractionHand) Swings} the player's arm</li>
-         *         <li>Triggers {@link CriteriaTriggers#ITEM_USED_ON_BLOCK ITEM_USED_ON_BLOCK} advancement trigger</li>
-         *     </ul>
-         *
-         *     On client:
-         *     <ul>
-         *         <li>Swings the player's arm</li>
-         *         <li>Prevents the next hand from being checked for action</li>
-         *     </ul>
-         * </p>
-         *
+         * Counts the call as a success and swings the player's arm on both sides.
+         * Server: additionally triggers the {@link CriteriaTriggers#ITEM_USED_ON_BLOCK ITEM_USED_ON_BLOCK} advancement trigger.
+         * Client: additionally prevents the next hand from being checked for action.
+         * Only use if returning a different value on the opposing logical side, to prevent double-swinging.
          */
         static InteractionResult succeedAndSwingArmOneSide()
         {
@@ -229,8 +138,8 @@ public interface InteractionResultHelper
         }
 
         /**
-         * Equivalent to {@link ItemUseOn#succeedAndSwingArmOneSide ItemUseOn.succeedAndSwingArmOneSide} in functionality,
-         * but specifically when using this single return call for both server and client logical sides
+         * Equivalent to {@link ItemUseOn#succeedAndSwingArmOneSide ItemUseOn.succeedAndSwingArmOneSide},
+         * but for returning a single value on both logical sides.
          */
         static InteractionResult succeedAndSwingArmBothSides(boolean clientSide)
         {
@@ -238,9 +147,8 @@ public interface InteractionResultHelper
         }
 
         /**
-         * Use this if you want to count the call as a success (Your intended functionality occured successfully),
-         * but don't want the player's arm to swing or an {@link Stats#ITEM_USED ITEM_USED} stat point to be added.<br>
-         * Normally this is used for items with secondary functions (such as a {@link BlockItem BlockItem} that can also be eaten in-hand
+         * Use this to count the call as a success, without the player's arm swinging or an {@link Stats#ITEM_USED ITEM_USED}
+         * stat point being added. Normally used for items with secondary functions (such as an edible {@link BlockItem BlockItem}).
          */
         static InteractionResult succeedNoSwingOrStats()
         {
@@ -248,22 +156,9 @@ public interface InteractionResultHelper
         }
 
         /**
-         * Use if you want to count the call as a success (Your intended functionality occurred successfully),
-         * but <u>don't</u> want the player's arm to swing.<br>
-         * <br>
-         * <b>Properties</b>:
-         * <p>
-         *     On server:
-         *     <ul>
-         *         <li>Triggers {@link CriteriaTriggers#ITEM_USED_ON_BLOCK ITEM_USED_ON_BLOCK} advancement trigger</li>
-         *     </ul>
-         *
-         *     On client:
-         *     <ul>
-         *         <li>Prevents the next hand from being checked for action</li>
-         *     </ul>
-         * </p>
-         *
+         * Counts the call as a success without swinging the player's arm.
+         * Server: triggers the {@link CriteriaTriggers#ITEM_USED_ON_BLOCK ITEM_USED_ON_BLOCK} advancement trigger.
+         * Client: prevents the next hand from being checked for action.
          */
         static InteractionResult succeedNoArmSwing()
         {
@@ -271,15 +166,8 @@ public interface InteractionResultHelper
         }
 
         /**
-         * Use if you want to count the call as a miss and that you took no action and don't care about the result of this call<br>
-         * <br>
-         * <b>Properties:</b>
-         * <p>
-         *     On client:
-         *     <ul>
-         *         <li>Lets the client check the next hand for action</li>
-         *     </ul>
-         * </p>
+         * Counts the call as a miss, with no action taken and the result ignored.
+         * Client: lets the client check the next hand for action.
          */
         static InteractionResult noActionTaken()
         {
@@ -287,16 +175,8 @@ public interface InteractionResultHelper
         }
 
         /**
-         * Use if you want to count the call as a failure (E.G. some conditions weren't met)<br>
-         * <br>
-         * <b>Properties:</b>
-         * <p>
-         *     On client:
-         *     <ul>
-         *         <li>Prevents the next hand from being checked for action</li>
-         *     </ul>
-         * </p>
-         *
+         * Counts the call as a failure (e.g. some conditions weren't met).
+         * Client: prevents the next hand from being checked for action.
          */
         static InteractionResult denyUsage()
         {
@@ -305,34 +185,19 @@ public interface InteractionResultHelper
     }
 
     /**
-     * Specifically for {@link Block#use Block.use}.<br>
-     * Note that there is no way to prevent the second hand from being checked here without returning a successful result
+     * Specifically for {@link Block#use Block.use}.
+     * Note that there is no way to prevent the second hand from being checked here without returning a successful result.
      */
     @ApiStatus.NonExtendable
     interface BlockUse
     {
         /**
-         * Use if you want to count the call as a success (Your intended functionality occurred successfully),
-         * and want the player's arm to swing.<br>
-         * Only use if returning a different value on the opposing logical side to prevent wasteful double-swinging.<br>
-         * <br>
-         * <b>Properties</b>:
-         * <p>
-         *     On server:
-         *     <ul>
-         *         <li>{@link Player#swing(InteractionHand) Swings} the player's arm</li>
-         *         <li>Triggers {@link CriteriaTriggers#ITEM_USED_ON_BLOCK ITEM_USED_ON_BLOCK} advancement trigger</li>
-         *         <li>Prevents the game from proceeding onto trigger {@link ItemStack#useOn} for the current hand</li>
-         *     </ul>
-         *
-         *     On client:
-         *     <ul>
-         *         <li>Swings the player's arm</li>
-         *         <li>Prevents the next hand from being checked for action</li>
-         *         <li>Prevents the game from proceeding onto trigger {@link ItemStack#useOn} for the current hand</li>
-         *     </ul>
-         * </p>
-         *
+         * Counts the call as a success and swings the player's arm on both sides.
+         * Server: additionally triggers the {@link CriteriaTriggers#ITEM_USED_ON_BLOCK ITEM_USED_ON_BLOCK} advancement trigger,
+         * and prevents the game from proceeding onto trigger {@link ItemStack#useOn} for the current hand.
+         * Client: additionally prevents the next hand from being checked for action,
+         * and prevents the game from proceeding onto trigger {@link ItemStack#useOn} for the current hand.
+         * Only use if returning a different value on the opposing logical side, to prevent double-swinging.
          */
         static InteractionResult succeedAndSwingArmOneSide()
         {
@@ -340,8 +205,8 @@ public interface InteractionResultHelper
         }
 
         /**
-         * Equivalent to {@link BlockUse#succeedAndSwingArmOneSide BlockUse.succeedAndSwingArmOneSide} in functionality,
-         * but specifically when using this single return call for both server and client logical sides
+         * Equivalent to {@link BlockUse#succeedAndSwingArmOneSide BlockUse.succeedAndSwingArmOneSide},
+         * but for returning a single value on both logical sides.
          */
         static InteractionResult succeedAndSwingArmBothSides(boolean clientSide)
         {
@@ -349,24 +214,11 @@ public interface InteractionResultHelper
         }
 
         /**
-         * Use if you want to count the call as a success (Your intended functionality occurred successfully),
-         * but <u>don't</u> want the player's arm to swing.<br>
-         * <br>
-         * <b>Properties</b>:
-         * <p>
-         *     On server:
-         *     <ul>
-         *         <li>Triggers {@link CriteriaTriggers#ITEM_USED_ON_BLOCK ITEM_USED_ON_BLOCK} advancement trigger</li>
-         *         <li>Prevents the game from proceeding onto trigger {@link ItemStack#useOn} for the current hand</li>
-         *     </ul>
-         *
-         *     On client:
-         *     <ul>
-         *         <li>Prevents the next hand from being checked for action</li>
-         *         <li>Prevents the game from proceeding onto trigger {@link ItemStack#useOn} for the current hand</li>
-         *     </ul>
-         * </p>
-         *
+         * Counts the call as a success without swinging the player's arm.
+         * Server: triggers the {@link CriteriaTriggers#ITEM_USED_ON_BLOCK ITEM_USED_ON_BLOCK} advancement trigger,
+         * and prevents the game from proceeding onto trigger {@link ItemStack#useOn} for the current hand.
+         * Client: prevents the next hand from being checked for action,
+         * and prevents the game from proceeding onto trigger {@link ItemStack#useOn} for the current hand.
          */
         static InteractionResult succeedNoArmSwing()
         {
@@ -374,15 +226,8 @@ public interface InteractionResultHelper
         }
 
         /**
-         * Use if you want to count the call as a miss and that you took no action and don't care about the result of this call<br>
-         * <br>
-         * <b>Properties:</b>
-         * <p>
-         *     On client:
-         *     <ul>
-         *         <li>Lets the client check the next hand for action</li>
-         *     </ul>
-         * </p>
+         * Counts the call as a miss, with no action taken and the result ignored.
+         * Client: lets the client check the next hand for action.
          */
         static InteractionResult noActionTaken()
         {
@@ -397,28 +242,12 @@ public interface InteractionResultHelper
     interface ItemInteractLivingEntity
     {
         /**
-         * Use if you want to count the call as a success (Your intended functionality occurred successfully),
-         * and want the player's arm to swing.<br>
-         * Only use if returning a different value on the opposing logical side to prevent wasteful double-swinging.<br>
-         * <br>
-         * <b>Properties</b>:
-         * <p>
-         *     On server:
-         *     <ul>
-         *         <li>{@link Player#swing(InteractionHand) Swings} the player's arm</li>
-         *         <li>Fires the {@link net.minecraftforge.event.entity.player.PlayerDestroyItemEvent} if the held stack is consumed in the call</li>
-         *         <li>Triggers the {@link CriteriaTriggers#PLAYER_INTERACTED_WITH_ENTITY CriteriaTriggers.PLAYER_INTERACTED_WITH_ENTITY} advancement trigger</li>
-         *         <li>Sends the {@link GameEvent#ENTITY_INTERACT} game event</li>
-         *     </ul>
-         *
-         *     On client:
-         *     <ul>
-         *         <li>Swings the player's arm</li>
-         *         <li>Prevents the next hand from being checked for action</li>
-         *         <li>Prevents {@link Item#use} from being called</li>
-         *     </ul>
-         * </p>
-         *
+         * Counts the call as a success and swings the player's arm on both sides.
+         * Server: additionally fires the {@link net.minecraftforge.event.entity.player.PlayerDestroyItemEvent} if the held stack is consumed in
+         * the call, triggers the {@link CriteriaTriggers#PLAYER_INTERACTED_WITH_ENTITY CriteriaTriggers.PLAYER_INTERACTED_WITH_ENTITY} advancement
+         * trigger, and sends the {@link GameEvent#ENTITY_INTERACT} game event.
+         * Client: additionally prevents the next hand from being checked for action, and prevents {@link Item#use} from being called.
+         * Only use if returning a different value on the opposing logical side, to prevent double-swinging.
          */
         static InteractionResult succeedAndSwingArmOneSide()
         {
@@ -426,8 +255,8 @@ public interface InteractionResultHelper
         }
 
         /**
-         * Equivalent to {@link ItemInteractLivingEntity#succeedAndSwingArmOneSide} in functionality,
-         * but specifically when using this single return call for both server and client logical sides
+         * Equivalent to {@link ItemInteractLivingEntity#succeedAndSwingArmOneSide},
+         * but for returning a single value on both logical sides.
          */
         static InteractionResult succeedAndSwingArmBothSides(boolean clientSide)
         {
@@ -458,27 +287,11 @@ public interface InteractionResultHelper
     interface EntityInteract
     {
         /**
-         * Use if you want to count the call as a success (Your intended functionality occurred successfully),
-         * and want the player's arm to swing.<br>
-         * Only use if returning a different value on the opposing logical side to prevent wasteful double-swinging.<br>
-         * <br>
-         * <b>Properties</b>:
-         * <p>
-         *     On server:
-         *     <ul>
-         *         <li>{@link Player#swing(InteractionHand) Swings} the player's arm</li>
-         *         <li>Fires the {@link net.minecraftforge.event.entity.player.PlayerDestroyItemEvent} if the held stack is consumed in the call</li>
-         *         <li>Triggers the {@link CriteriaTriggers#PLAYER_INTERACTED_WITH_ENTITY CriteriaTriggers.PLAYER_INTERACTED_WITH_ENTITY} advancement trigger</li>
-         *     </ul>
-         *
-         *     On client:
-         *     <ul>
-         *         <li>Swings the player's arm</li>
-         *         <li>Prevents the next hand from being checked for action</li>
-         *         <li>Prevents {@link Item#use} from being called</li>
-         *     </ul>
-         * </p>
-         *
+         * Counts the call as a success and swings the player's arm on both sides.
+         * Server: additionally fires the {@link net.minecraftforge.event.entity.player.PlayerDestroyItemEvent} if the held stack is consumed in
+         * the call, and triggers the {@link CriteriaTriggers#PLAYER_INTERACTED_WITH_ENTITY CriteriaTriggers.PLAYER_INTERACTED_WITH_ENTITY} advancement trigger.
+         * Client: additionally prevents the next hand from being checked for action, and prevents {@link Item#use} from being called.
+         * Only use if returning a different value on the opposing logical side, to prevent double-swinging.
          */
         static InteractionResult succeedAndSwingArmOneSide()
         {
@@ -486,8 +299,8 @@ public interface InteractionResultHelper
         }
 
         /**
-         * Equivalent to {@link EntityInteract#succeedAndSwingArmOneSide} in functionality,
-         * but specifically when using this single return call for both server and client logical sides
+         * Equivalent to {@link EntityInteract#succeedAndSwingArmOneSide},
+         * but for returning a single value on both logical sides.
          */
         static InteractionResult succeedAndSwingArmBothSides(boolean clientSide)
         {
@@ -503,12 +316,8 @@ public interface InteractionResultHelper
         }
 
         /**
-         * Use this if your function didn't take effect (either through not meeting the required conditions, or through failure).<br>
-         * <br>
-         * <b>Properties:</b>
-         * <ul>
-         *     <li>Proceeds onto {@link Item#interactLivingEntity}</li>
-         * </ul>
+         * Use this if your function didn't take effect (either through not meeting the required conditions, or through failure);
+         * proceeds onto {@link Item#interactLivingEntity}.
          */
         static InteractionResult noActionTaken()
         {
@@ -517,20 +326,18 @@ public interface InteractionResultHelper
     }
 
     /**
-     * Specifically for {@link Entity#interactAt Entity.interactAt}.<br>
-     * This is almost completely identical to {@link EntityInteract}, with the single difference being that
-     * an unsuccessful response just forwards the call on to {@link Entity#interact Entity.interact}.<br>
-     * Refer to {@link EntityInteract} for responses not listed below
+     * Specifically for {@link Entity#interactAt Entity.interactAt}.
+     * Almost completely identical to {@link EntityInteract}, with the single difference being that
+     * an unsuccessful response forwards the call on to {@link Entity#interact Entity.interact}.
+     * Refer to {@link EntityInteract} for responses not listed below.
      */
     @ApiStatus.NonExtendable
     interface EntityInteractAt
     {
         /**
-         * Use this if you don't have any specific action to take.<br>
-         * This just pushes the game onto Entity.interact, so any further responses can be referred to from {@link EntityInteract}.<br>
-         * <br>
-         * <b>NOTE:</b> This only passes onto Entity.interact if used on the client-side.
-         * However, you should still return this on the server side for consistency if returning it on the client side
+         * Use this if there is no specific action to take; this pushes the game onto Entity.interact, so any further responses can be
+         * referred to from {@link EntityInteract}. Note: this only forwards to Entity.interact on the client side, but still return
+         * it on the server side for consistency.
          */
         static InteractionResult noActionTaken()
         {
@@ -539,36 +346,20 @@ public interface InteractionResultHelper
     }
 
     /**
-     * Specifically for {@link Mob#interact(Player, InteractionHand)  Mob.mobInteract}.<br>
-     * This is technically a subsidiary of {@link Entity#interact(Player, InteractionHand)  Entity.interact},
+     * Specifically for {@link Mob#interact(Player, InteractionHand) Mob.mobInteract}.
+     * Technically a subsidiary of {@link Entity#interact(Player, InteractionHand) Entity.interact},
      * but contains an additional property if returning a successful response.
      */
     @ApiStatus.NonExtendable
     interface MobInteract
     {
         /**
-         * Use if you want to count the call as a success (Your intended functionality occurred successfully),
-         * and want the player's arm to swing.<br>
-         * Only use if returning a different value on the opposing logical side to prevent wasteful double-swinging.<br>
-         * <br>
-         * <b>Properties</b>:
-         * <p>
-         *     On server:
-         *     <ul>
-         *         <li>{@link Player#swing(InteractionHand) Swings} the player's arm</li>
-         *         <li>Fires the {@link net.minecraftforge.event.entity.player.PlayerDestroyItemEvent} if the held stack is consumed in the call</li>
-         *         <li>Triggers the {@link CriteriaTriggers#PLAYER_INTERACTED_WITH_ENTITY CriteriaTriggers.PLAYER_INTERACTED_WITH_ENTITY} advancement trigger</li>
-         *         <li>Fires the {@link GameEvent#ENTITY_INTERACT} GameEvent</li>
-         *     </ul>
-         *
-         *     On client:
-         *     <ul>
-         *         <li>Swings the player's arm</li>
-         *         <li>Prevents the next hand from being checked for action</li>
-         *         <li>Prevents {@link Item#use} from being called</li>
-         *     </ul>
-         * </p>
-         *
+         * Counts the call as a success and swings the player's arm on both sides.
+         * Server: additionally fires the {@link net.minecraftforge.event.entity.player.PlayerDestroyItemEvent} if the held stack is consumed in
+         * the call, triggers the {@link CriteriaTriggers#PLAYER_INTERACTED_WITH_ENTITY CriteriaTriggers.PLAYER_INTERACTED_WITH_ENTITY} advancement
+         * trigger, and fires the {@link GameEvent#ENTITY_INTERACT} game event.
+         * Client: additionally prevents the next hand from being checked for action, and prevents {@link Item#use} from being called.
+         * Only use if returning a different value on the opposing logical side, to prevent double-swinging.
          */
         static InteractionResult succeedAndSwingArmOneSide()
         {
@@ -576,8 +367,8 @@ public interface InteractionResultHelper
         }
 
         /**
-         * Equivalent to {@link MobInteract#succeedAndSwingArmOneSide} in functionality,
-         * but specifically when using this single return call for both server and client logical sides
+         * Equivalent to {@link MobInteract#succeedAndSwingArmOneSide},
+         * but for returning a single value on both logical sides.
          */
         static InteractionResult succeedAndSwingArmBothSides(boolean clientSide)
         {
@@ -593,12 +384,8 @@ public interface InteractionResultHelper
         }
 
         /**
-         * Use this if your function didn't take effect (either through not meeting the required conditions, or through failure).<br>
-         * <br>
-         * <b>Properties:</b>
-         * <ul>
-         *     <li>Proceeds onto {@link Item#interactLivingEntity}</li>
-         * </ul>
+         * Use this if your function didn't take effect (either through not meeting the required conditions, or through failure);
+         * proceeds onto {@link Item#interactLivingEntity}.
          */
         static InteractionResult noActionTaken()
         {
@@ -607,18 +394,17 @@ public interface InteractionResultHelper
     }
 
     /**
-     * Specifically for {@link BlockItem#place BlockItem.place}.<br>
-     * This is a subsidiary of {@link Item#useOn Item.useOn}.<br>
-     * Refer to {@link ItemUseOn} for responses, with the single exception of {@link BlockItemPlace#failAndCheckFood}
+     * Specifically for {@link BlockItem#place BlockItem.place}.
+     * A subsidiary of {@link Item#useOn Item.useOn}.
+     * Refer to {@link ItemUseOn} for responses, with the single exception of {@link BlockItemPlace#failAndCheckFood}.
      */
     @ApiStatus.NonExtendable
     interface BlockItemPlace
     {
         /**
-         * Use this if your BlockItem failed to place, but it is also {@link Item#isEdible() edible}.<br>
-         * The game will then proceed to check for eating actions.<br>
-         * <br>
-         * For everything else, use {@link ItemUseOn}'s return options
+         * Use this if the BlockItem failed to place, but it is also {@link Item#isEdible() edible};
+         * the game will then proceed to check for eating actions.
+         * For everything else, use {@link ItemUseOn}'s return options.
          */
         static InteractionResult failAndCheckFood()
         {

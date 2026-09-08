@@ -12,10 +12,6 @@ import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.types.Bl
 import xyz.apex.minecraft.fantasyfurniture.internal.lib.helper.VoxelShapeHelper;
 import xyz.apex.minecraft.fantasyfurniture.common.block.component.BedComponent;
 
-/**
- * Single bed: the pattern root is the foot block (renders the full model); the
- * head block is the model-frame +z member (model frame convention).
- */
 public final class BoneBedSingleBlock extends BaseBlockComponentHolder
 {
     public static final VoxelShape SHAPE = VoxelShapeHelper.combine(

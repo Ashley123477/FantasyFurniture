@@ -13,9 +13,6 @@ import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.types.Dy
 import xyz.apex.minecraft.fantasyfurniture.common.block.component.FaceAttachingComponent;
 import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.types.HorizontalFacingBlockComponent;
 import xyz.apex.minecraft.fantasyfurniture.internal.lib.multiblock.MultiBlockComponent;
-/**
- * Royal floor light: two blocks tall (root at the top block, model frame) with a horizontal facing. Like the legacy royal floor light, the top part block spawns smoke and flame particles above the lamp.
- */
 public final class RoyalFloorLightBlock extends BaseBlockComponentHolder
 {
     public RoyalFloorLightBlock(Properties properties)
@@ -53,12 +50,6 @@ public final class RoyalFloorLightBlock extends BaseBlockComponentHolder
         if(MultiBlockComponent.getIndex(RoyalFurnitureSet.MB_2TALL, blockState) != 0)
             return;
 
-        // Legacy royal floor light (with facing): from the top part, smoke and flame at
-        // (x + .5, y + 1.025, z + .5) plus the two side particles at
-        // (x +- .25 clockwise of the facing, y + .975, z +- .25 clockwise of the facing).
-        // The pattern root is the BOTTOM cell (index 0), while the model's flame sits near
-        // the top of the TOP cell (model y ~30/16 from the root), so the legacy offsets are
-        // applied one block above the root block.
         var x = pos.getX() + .5D;
         var y = pos.getY() + 2.025D;
         var z = pos.getZ() + .5D;

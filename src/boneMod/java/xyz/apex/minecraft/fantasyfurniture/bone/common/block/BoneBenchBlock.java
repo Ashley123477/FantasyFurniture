@@ -13,10 +13,6 @@ import xyz.apex.minecraft.fantasyfurniture.internal.lib.helper.VoxelShapeHelper;
 import xyz.apex.minecraft.fantasyfurniture.common.block.SeatBlock;
 import xyz.apex.minecraft.fantasyfurniture.common.block.component.SeatComponent;
 
-/**
- * Two-block-wide bench (model frame: the second block extends to -x of the
- * drawn model).
- */
 public final class BoneBenchBlock extends BaseBlockComponentHolder implements SeatBlock
 {
     public static final VoxelShape SHAPE = VoxelShapeHelper.combine(

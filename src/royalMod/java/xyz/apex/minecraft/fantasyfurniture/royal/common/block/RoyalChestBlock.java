@@ -11,9 +11,6 @@ import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.BlockCom
 import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.types.BlockComponentTypes;
 import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.types.DyeColorBlockComponent;
 
-/**
- * Royal chest: two blocks wide (model frame); a twenty seven slot container. Dyeable.
- */
 public final class RoyalChestBlock extends RoyalLargeContainerBlock
 {
     public RoyalChestBlock(Properties properties)

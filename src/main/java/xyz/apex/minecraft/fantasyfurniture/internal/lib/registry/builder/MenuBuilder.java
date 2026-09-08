@@ -21,11 +21,6 @@ import java.util.function.Supplier;
  * MenuType Builder implementation.
  * <p>
  * Used to build and register MenuType entries.
- *
- * @param <O> Type of Registrar.
- * @param <M> Type of Menu [Entry].
- * @param <S> Type of Screen.
- * @param <P> Type of Parent.
  */
 public final class MenuBuilder<O extends AbstractRegistrar<O>, M extends AbstractContainerMenu, S extends Screen & MenuAccess<M>, P> extends AbstractBuilder<O, P, MenuType<?>, MenuType<M>, MenuBuilder<O, M, S, P>, MenuEntry<M>>
 {

@@ -19,11 +19,6 @@ import java.util.function.UnaryOperator;
 
 /**
  * CreativeModeTab Builder implementation.
- * <p>
- * Used to build and register CreativeModeTab entries.
- *
- * @param <O> Type of Registrar.
- * @param <P> Type of Parent.
  */
 public final class CreativeModeTabBuilder<O extends AbstractRegistrar<O>, P> extends AbstractBuilder<O, P, CreativeModeTab, CreativeModeTab, CreativeModeTabBuilder<O, P>, RegistryEntry<CreativeModeTab>>
 {
@@ -43,9 +38,6 @@ public final class CreativeModeTabBuilder<O extends AbstractRegistrar<O>, P> ext
 
     /**
      * Sets the title for this CreativeModeTab.
-     *
-     * @param title Title to be set.
-     * @return This Builder.
      */
     public CreativeModeTabBuilder<O, P> title(Component title)
     {
@@ -54,9 +46,6 @@ public final class CreativeModeTabBuilder<O extends AbstractRegistrar<O>, P> ext
 
     /**
      * Sets supplier used to look up the display item stack for this CreativeModeTab.
-     *
-     * @param icon Item icon stack look up supplier.
-     * @return This Builder.
      */
     public CreativeModeTabBuilder<O, P> icon(Supplier<ItemStack> icon)
     {
@@ -65,9 +54,6 @@ public final class CreativeModeTabBuilder<O extends AbstractRegistrar<O>, P> ext
 
     /**
      * Sets the item display generator used when building list of item stacks to be displayed on this CreativeModeTab.
-     *
-     * @param displayItemsGenerator Item display generator to be used.
-     * @return This Builder.
      */
     public CreativeModeTabBuilder<O, P> displayItems(CreativeModeTab.DisplayItemsGenerator displayItemsGenerator)
     {
@@ -76,8 +62,6 @@ public final class CreativeModeTabBuilder<O extends AbstractRegistrar<O>, P> ext
 
     /**
      * Marks this CreativeModeTab as being aligned to the right.
-     *
-     * @return This Builder.
      */
     public CreativeModeTabBuilder<O, P> alignedRight()
     {
@@ -86,8 +70,6 @@ public final class CreativeModeTabBuilder<O extends AbstractRegistrar<O>, P> ext
 
     /**
      * Marks this CreativeModeTab as not rendering the title element.
-     *
-     * @return This Builder.
      */
     public CreativeModeTabBuilder<O, P> hideTitle()
     {
@@ -96,8 +78,6 @@ public final class CreativeModeTabBuilder<O extends AbstractRegistrar<O>, P> ext
 
     /**
      * Marks this CreativeModeTab as having no scroll bar.
-     *
-     * @return This Builder.
      */
     public CreativeModeTabBuilder<O, P> noScrollBar()
     {
@@ -106,9 +86,6 @@ public final class CreativeModeTabBuilder<O extends AbstractRegistrar<O>, P> ext
 
     /**
      * Sets the background texture for this CreativeModeTab.
-     *
-     * @param backgroundTexture Background texture location.
-     * @return This Builder.
      */
     public CreativeModeTabBuilder<O, P> backgroundTexture(ResourceLocation backgroundTexture)
     {
@@ -118,9 +95,6 @@ public final class CreativeModeTabBuilder<O extends AbstractRegistrar<O>, P> ext
     /**
      * Sets the background texture for this CreativeModeTab from a suffix,
      * resolved against {@code textures/gui/creativetab/} in the mod namespace.
-     *
-     * @param backgroundSuffix Background texture suffix.
-     * @return This Builder.
      */
     public CreativeModeTabBuilder<O, P> backgroundSuffix(String backgroundSuffix)
     {

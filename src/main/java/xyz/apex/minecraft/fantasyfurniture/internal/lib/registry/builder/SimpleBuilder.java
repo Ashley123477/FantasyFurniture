@@ -11,13 +11,6 @@ import java.util.function.Supplier;
 
 /**
  * Simple Builder implementation.
- * <p>
- * Used to build and register simple entries.
- *
- * @param <O> Type of Registrar.
- * @param <T> Type of Registry.
- * @param <R> Type of Entry.
- * @param <P> Type of Parent.
  */
 public final class SimpleBuilder<O extends AbstractRegistrar<O>, T, R extends T, P> extends AbstractBuilder<O, P, T, R, SimpleBuilder<O, T, R, P>, RegistryEntry<R>>
 {

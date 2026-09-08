@@ -14,16 +14,7 @@ import org.jetbrains.annotations.ApiStatus;
 
 import static net.minecraft.world.level.block.Block.box;
 
-/**
- * Collision shapes of the Royal blocks, ported from the legacy hit box
- * definitions (extraction preserved in {@code .port/shapes.json}) and the
- * hard-coded legacy block classes (crown, candelabra, chalices, platters,
- * food, wall mirrors).
- *
- * <p>The shapes are the model geometry as drawn (model frame): the unrotated
- * geometry used for {@code FACING = NORTH}, anchored at the multiblock
- * pattern root (or the block itself for single-block pieces).
- */
+// all shapes are north facing
 @ApiStatus.Internal
 public interface RoyalShapes
 {
@@ -143,7 +134,6 @@ public interface RoyalShapes
             box(1.5D, 4D, 1.5D, 14.5D, 6D, 14.5D),
             box(2D, 6D, 2D, 14D, 9D, 14D));
 
-    // Legacy ROYAL_FLOOR_CUSHION_SHAPE: a low flat cushion (3px), not the tall pillow above.
     public static final VoxelShape FLOOR_CUSHION_SHAPE = box(2D, 0D, 2D, 14D, 3D, 14D);
 
     public static final VoxelShape DESK_LEFT_SHAPE = VoxelShapeHelper.combine(
@@ -503,14 +493,6 @@ public interface RoyalShapes
             box(12D, 2D, 15D, 15D, 5D, 16D),
             box(2D, 3D, 15D, 14D, 29D, 16D));
 
-    /**
-     * Returns the collision shape for the given block state at the given position.
-     *
-     * @param holder      Block (must carry the block state's components)
-     * @param blockState  Block state
-     * @param pos         Position of the block
-     * @param fullShape   Full multiblock shape as drawn (model frame, root anchored)
-     */
     static VoxelShape shape(BlockComponentHolder holder, BlockState blockState, BlockPos pos, VoxelShape fullShape)
     {
         var facing = HorizontalFacingBlockComponent.getFacing(blockState);
@@ -529,16 +511,6 @@ public interface RoyalShapes
         }).orElse(shape);
     }
 
-    /**
-     * Moves an already-facing-oriented multiblock shape from the root cell to the given cell of the
-     * multiblock. Use for shapes whose facing orientation was applied by the caller (e.g. shapes that
-     * must follow a model presentation rotation that differs from the raw facing).
-     *
-     * @param holder      Block (must carry the block state's components)
-     * @param blockState  Block state
-     * @param pos         Position of the block
-     * @param shapedShape Shape already oriented for the state's facing (model frame, root anchored)
-     */
     static VoxelShape orientedShape(BlockComponentHolder holder, BlockState blockState, BlockPos pos, VoxelShape shapedShape)
     {
         return BlockComponentHolder.mapAsComponent(blockState, BlockComponentTypes.MULTI_BLOCK, component -> {

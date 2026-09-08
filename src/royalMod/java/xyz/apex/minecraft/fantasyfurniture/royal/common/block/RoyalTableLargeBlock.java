@@ -11,9 +11,6 @@ import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.BlockCom
 import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.types.BlockComponentTypes;
 import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.types.DyeColorBlockComponent;
 
-/**
- * Large royal table: two by two multiblock (model frame). Dyeable.
- */
 public final class RoyalTableLargeBlock extends BaseBlockComponentHolder
 {
     public RoyalTableLargeBlock(Properties properties)

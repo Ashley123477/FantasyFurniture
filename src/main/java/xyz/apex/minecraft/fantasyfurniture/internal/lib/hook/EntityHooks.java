@@ -20,26 +20,14 @@ public interface EntityHooks
 {
     /**
      * Registers default attributes for given entity type.
-     *
-     * @param entityType        Entity type to register default attributes for.
-     * @param defaultAttributes Default attributes to be registered.
      */
     void registerDefaultAttributes(Supplier<EntityType<? extends LivingEntity>> entityType, Supplier<AttributeSupplier.Builder> defaultAttributes);
 
     /**
      * Registers spawn placement details for the given entity type.
-     *
-     * @param entityType         Entity type to register spawn placement for.
-     * @param spawnPlacementType Type of spawn placement.
-     * @param heightmapType      Where on the height map this entity can spawn.
-     * @param spawnPredicate     Predicate stating if the entity is allowed to spawn or not.
-     * @param <T>                Type of entity.
      */
     <T extends Mob> void registerSpawnPlacement(Supplier<EntityType<T>> entityType, SpawnPlacementType spawnPlacementType, Heightmap.Types heightmapType, SpawnPlacements.SpawnPredicate<T> spawnPredicate);
 
-    /**
-     * @return Global instance.
-     */
     static EntityHooks get()
     {
         return InternalCore.ENTITY_HOOKS;

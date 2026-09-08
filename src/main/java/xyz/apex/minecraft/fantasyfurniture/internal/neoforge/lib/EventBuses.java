@@ -11,25 +11,13 @@ import xyz.apex.minecraft.fantasyfurniture.internal.lib.resgen.DataProvider;
 import java.util.Map;
 import java.util.function.Consumer;
 
-/**
- * Simple handler to maintain and keep track of mod event buses.
- * <p>
- * Call {@link #register(String, IEventBus)} from your mods entry point.
- * <p>
- * NeoForge mods can make use of the shortcut method {@link #registerForJavaFML()}.
- */
+/** Tracks mod event buses by owner id. */
 public final class EventBuses
 {
     private static final Map<String, IEventBus> MOD_EVENT_BUS_MAP = Maps.newConcurrentMap();
     private static final Multimap<String, Consumer<IEventBus>> MOD_REGISTRATION_LISTENERS = MultimapBuilder.hashKeys().linkedListValues().build();
 
-    /**
-     * Registers and returns the given mod bus.
-     *
-     * @param ownerId Owner id to bind event bus to.
-     * @param modBus  Event bus to bind to owner id.
-     * @return Mod event bus.
-     */
+    /** Registers and returns the given mod bus. */
     public static IEventBus register(String ownerId, IEventBus modBus)
     {
         if(MOD_EVENT_BUS_MAP.put(ownerId, modBus) != null)
@@ -40,25 +28,13 @@ public final class EventBuses
         return modBus;
     }
 
-    /**
-     * Registers and returns mod event bus for currently active NeoForge mod.
-     *
-     * @return NeoForge event bus.
-     * @see #register(String, IEventBus)
-     */
+    /** Registers and returns the mod bus of the active NeoForge mod. */
     public static IEventBus registerForJavaFML()
     {
         return register(ModLoadingContext.get().getActiveNamespace(), ModLoadingContext.get().getActiveContainer().getEventBus());
     }
 
-    /**
-     * Registers listener to be invoked when event bus for the given owner id is registered.
-     * <p>
-     * Listener will immeditaly be invoked if event bus has already been registered.
-     *
-     * @param ownerId  Owner id of mod event bus.
-     * @param listener Listener to be invoked.
-     */
+    /** Runs the listener once the bus for this owner id is registered, or right away if it already is. */
     public static void addListener(String ownerId, Consumer<IEventBus> listener)
     {
         var modBus = MOD_EVENT_BUS_MAP.get(ownerId);

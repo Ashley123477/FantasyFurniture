@@ -17,10 +17,7 @@ public interface Services
     /**
      * Loads a singleton service, throws exception if multiple implementations exist.
      *
-     * @param serviceType Type of service to be loaded.
      * @param defaultImpl Default implementation if none could be found.
-     * @return Loaded service instance.
-     * @param <T> Type of service to be loaded
      */
     static <T> T singleton(Class<T> serviceType, @Nullable Supplier<@NotNull T> defaultImpl)
     {
@@ -40,10 +37,6 @@ public interface Services
 
     /**
      * Loads a singleton service, throws exception if multiple implementations exist.
-     *
-     * @param serviceType Type of service to be loaded.
-     * @return Loaded service instance.
-     * @param <T> Type of service to be loaded
      */
     static <T> T singleton(Class<T> serviceType)
     {
@@ -52,10 +45,6 @@ public interface Services
 
     /**
      * Loads all services matching the provided service type.
-     *
-     * @param serviceType Type of service to be loaded.
-     * @return Stream of all services matching the provided service type.
-     * @param <T> Type of service to be loaded.
      */
     static <T> Stream<T> stream(Class<T> serviceType)
     {
@@ -64,10 +53,6 @@ public interface Services
 
     /**
      * Loads all services matching the provided service type.
-     *
-     * @param serviceType Type of service to be loaded.
-     * @return List of all services matching the provided service type.
-     * @param <T> Type of service to be loaded.
      */
     static <T> List<T> list(Class<T> serviceType)
     {

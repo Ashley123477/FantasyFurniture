@@ -27,49 +27,29 @@ public interface RendererHooks
 {
     /**
      * Set a blocks render type.
-     *
-     * @param block      Block to set render type for.
-     * @param renderType Render type to be set.
      */
     void setBlockRenderType(Supplier<? extends Block> block, Supplier<Supplier<RenderType>> renderType);
 
     /**
      * Set a fluids render type.
-     *
-     * @param fluid      Fluid to set render type for.
-     * @param renderType Render type to be set.
      */
     void setFluidRenderType(Supplier<? extends Fluid> fluid, Supplier<Supplier<RenderType>> renderType);
 
     /**
      * Registers renderer for given block entity type.
-     *
-     * @param blockEntityType             Block entity type to register renderer for.
-     * @param blockEntityRendererProvider Block entity renderer to register.
-     * @param <T>                         Block entity type.
      */
     <T extends BlockEntity> void registerBlockEntityRenderer(Supplier<? extends BlockEntityType<T>> blockEntityType, Supplier<Supplier<BlockEntityRendererProvider<T>>> blockEntityRendererProvider);
 
     /**
      * Registers renderer for given entity type.
-     *
-     * @param entityType             Entity type to register renderer for.
-     * @param entityRendererProvider Entity renderer to register.
-     * @param <T>                    Entity type.
      */
     <T extends Entity> void registerEntityRenderer(Supplier<? extends EntityType<T>> entityType, Supplier<Supplier<EntityRendererProvider<T>>> entityRendererProvider);
 
     /**
      * Registers a layer definition.
-     *
-     * @param layerLocation Layer definition location.
-     * @param layerDefinition Layer definition to register.
      */
     void registerModelLayerDefinition(ModelLayerLocation layerLocation, Supplier<LayerDefinition> layerDefinition);
 
-    /**
-     * @return Global instance.
-     */
     static RendererHooks get()
     {
         return InternalCore.RENDERER_HOOKS;

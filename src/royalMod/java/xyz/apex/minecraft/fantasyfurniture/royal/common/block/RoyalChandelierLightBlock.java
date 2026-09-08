@@ -11,9 +11,6 @@ import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.BlockCom
 import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.types.BlockComponentTypes;
 import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.types.DyeColorBlockComponent;
 
-/**
- * Royal chandelier: a single block ceiling fixture emitting light level 14. Like the legacy royal chandelier, it spawns smoke and flame particles at its four corners.
- */
 public final class RoyalChandelierLightBlock extends BaseBlockComponentHolder
 {
     public RoyalChandelierLightBlock(Properties properties)

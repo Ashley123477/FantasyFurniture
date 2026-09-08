@@ -7,8 +7,6 @@ import org.jetbrains.annotations.ApiStatus;
 
 /**
  * Base interface for all feature element Registry Entries.
- *
- * @param <T> Type of Entry.
  */
 public interface FeaturedEntry<T extends FeatureElement> extends RegistryEntry<T>
 {

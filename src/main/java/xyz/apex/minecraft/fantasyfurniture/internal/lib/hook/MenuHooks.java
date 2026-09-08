@@ -21,30 +21,16 @@ public interface MenuHooks
 {
     /**
      * Tells client to open screen bound to the given menu constructor.
-     *
-     * @param player Player to open menu for.
-     * @param title Title component for opened menu.
-     * @param menuConstructor Menu constructor.
-     * @param extraData Extra data to be written and sent to client.
      */
     InteractionResult openMenu(Player player, Component title, MenuConstructor menuConstructor, Consumer<RegistryFriendlyByteBuf> extraData);
 
     /**
      * Creates menu provider for given properties.
      * <p>
-     * The {@code extraData} param is only used when running on Fabric. Forge has this
-     * passed directly into their {@link net.minecraftforge.network.NetworkHooks#openScreen(ServerPlayer, MenuProvider, Consumer)} method.
-     *
-     * @param title Title component for opened menu.
-     * @param menuConstructor Menu constructor.
-     * @param extraData Extra data to be written.
-     * @return Menu provider for given properties.
+     * The {@code extraData} parameter is only used when running on Fabric.
      */
     MenuProvider createMenuProvider(Component title, MenuConstructor menuConstructor, @PlatformOnly(PlatformOnly.FABRIC) Consumer<RegistryFriendlyByteBuf> extraData);
 
-    /**
-     * @return Global instance.
-     */
     static MenuHooks get()
     {
         return InternalCore.MENU_HOOKS;

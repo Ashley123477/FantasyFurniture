@@ -4,6 +4,7 @@
         128
     ],
     "textures": {
+        "particle": "fantasyfurniture_necrolord:block/oven",
         "oven": "fantasyfurniture_necrolord:block/oven"
     },
     "elements": [

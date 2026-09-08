@@ -11,9 +11,6 @@ import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.BlockCom
 import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.types.BlockComponentTypes;
 import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.types.DyeColorBlockComponent;
 
-/**
- * Royal desk (right): a two-wide (model frame) five slot container. Dyeable.
- */
 public final class RoyalDeskRightBlock extends RoyalSmallContainerBlock
 {
     public RoyalDeskRightBlock(Properties properties)

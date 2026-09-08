@@ -45,8 +45,7 @@ public final class DunmerDoorDoubleBlock extends BaseBlockComponentHolder
         var open = blockState.getValue(DoorComponent.OPEN);
         var hinge = blockState.getValue(DoorComponent.HINGE);
 
-        // Historical (legacy) door collision, with the legacy Dunmer extra .065 shift
-        // beyond the standard .81 open-panel shift (i.e. .875 in total).
+        // .81 + .065
         var shapeFacing = open
                 ? facing.getCounterClockWise()
                 : (hinge == DoorHingeSide.LEFT ? facing : facing.getOpposite());

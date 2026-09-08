@@ -23,12 +23,6 @@ import java.util.stream.Collectors;
 
 /**
  * BlockEntityType Builder implementation.
- * <p>
- * Used to build and register BlockEntityType entries.
- *
- * @param <O> Type of Registrar.
- * @param <T> Type of BlockEntity [Entry].
- * @param <P> Type of Parent.
  */
 public final class BlockEntityBuilder<O extends AbstractRegistrar<O>, T extends BlockEntity, P> extends AbstractBuilder<O, P, BlockEntityType<?>, BlockEntityType<T>, BlockEntityBuilder<O, T, P>, BlockEntityEntry<T>>
 {
@@ -55,9 +49,6 @@ public final class BlockEntityBuilder<O extends AbstractRegistrar<O>, T extends 
 
     /**
      * Registers renderer for this BlockEntity.
-     *
-     * @param renderer Renderer to be registered.
-     * @return This Builder.
      */
     public BlockEntityBuilder<O, T, P> renderer(Supplier<Supplier<BlockEntityRendererProvider<T>>> renderer)
     {
@@ -67,9 +58,6 @@ public final class BlockEntityBuilder<O extends AbstractRegistrar<O>, T extends 
 
     /**
      * Mark given Block as being valid for this BlockEntity.
-     *
-     * @param validBlock Block to mark as being valid for this BlockEntity.
-     * @return This Builder.
      */
     public BlockEntityBuilder<O, T, P> validBlock(Supplier<? extends Block> validBlock)
     {
@@ -79,9 +67,6 @@ public final class BlockEntityBuilder<O extends AbstractRegistrar<O>, T extends 
 
     /**
      * Mark given Blocks as being valid for this BlockEntity.
-     *
-     * @param validBlocks Blocks to mark as being valid for this BlockEntity.
-     * @return This Builder.
      */
     @SafeVarargs
     public final BlockEntityBuilder<O, T, P> validBlocks(Supplier<? extends Block>... validBlocks)

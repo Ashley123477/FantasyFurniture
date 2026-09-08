@@ -1,0 +1,1 @@
+package xyz.apex.minecraft.fantasyfurniture.decorations.neoforge.integrations.rei;

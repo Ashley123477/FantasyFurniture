@@ -34,10 +34,7 @@ public final class FantasyFurnitureImpl implements FantasyFurniture
         EventBuses.registerForJavaFML();
         PhysicalSide.CLIENT.runWhenOn(() -> FantasyFurnitureClient.INSTANCE::bootstrap);
 
-        // Beds are wired into the HOME poi type through NeoForge's dedicated event,
-        // which fires once after the registry phase (blocks are registered by then).
-        // The listener drains the pending bed blocks exactly once; later dispatches
-        // of the event (other mod containers in this jar) find an empty list.
+        // only fires once
         EventBuses.addListener(InternalCore.ID, modBus -> modBus.addListener(ExtendPoiTypesEvent.class, event -> {
             var states = FurnitureSets.takeHomePoiBlockStates();
             if(!states.isEmpty())

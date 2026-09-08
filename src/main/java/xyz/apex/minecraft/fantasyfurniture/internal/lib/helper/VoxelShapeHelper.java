@@ -20,10 +20,6 @@ public interface VoxelShapeHelper
 {
     /**
      * Rotates the given AABB about the given side.
-     *
-     * @param box  Box to rotate.
-     * @param side Side to rotate about.
-     * @return Rotated AABB.
      */
     static AABB rotate(AABB box, Direction side)
     {
@@ -40,10 +36,6 @@ public interface VoxelShapeHelper
 
     /**
      * Rotates the given AABB for the given rotation.
-     *
-     * @param box      Box to rotate.
-     * @param rotation Rotation type.
-     * @return Rotated AABB.
      */
     static AABB rotate(AABB box, Rotation rotation)
     {
@@ -58,10 +50,6 @@ public interface VoxelShapeHelper
 
     /**
      * Horizontally rotates the given AABB about the given side.
-     *
-     * @param box  Box to rotate.
-     * @param side Side to rotate about.
-     * @return Rotated AABB.
      */
     static AABB rotateHorizontal(AABB box, Direction side)
     {
@@ -77,10 +65,6 @@ public interface VoxelShapeHelper
 
     /**
      * Rotates the given shape about the given side.
-     *
-     * @param shape Shape to rotate.
-     * @param side  Side to rotate about.
-     * @return Rotated shape.
      */
     static VoxelShape rotate(VoxelShape shape, Direction side)
     {
@@ -89,10 +73,6 @@ public interface VoxelShapeHelper
 
     /**
      * Rotates the given shape for the given rotation.
-     *
-     * @param shape    Shape to rotate.
-     * @param rotation Type of rotation.
-     * @return Rotated shape.
      */
     static VoxelShape rotate(VoxelShape shape, Rotation rotation)
     {
@@ -101,10 +81,6 @@ public interface VoxelShapeHelper
 
     /**
      * Horizontally rotates the given shape about the given side.
-     *
-     * @param shape Shape to rotate.
-     * @param side  Side to rotate about.
-     * @return Rotated shape.
      */
     static VoxelShape rotateHorizontal(VoxelShape shape, Direction side)
     {
@@ -113,10 +89,6 @@ public interface VoxelShapeHelper
 
     /**
      * Rotates the given shape using the given function to rotate each sub AABB.
-     *
-     * @param shape          Shape to rotate.
-     * @param rotateFunction Rotation function to rotate sub AABBs
-     * @return Rotated shape.
      */
     static VoxelShape rotate(VoxelShape shape, UnaryOperator<AABB> rotateFunction)
     {
@@ -134,9 +106,6 @@ public interface VoxelShapeHelper
 
     /**
      * Combines all shapes using {@link BooleanOp#OR}.
-     *
-     * @param shapes Shapes to combine.
-     * @return Combined shape.
      */
     static VoxelShape combine(VoxelShape... shapes)
     {
@@ -145,9 +114,6 @@ public interface VoxelShapeHelper
 
     /**
      * Combines all shapes using {@link BooleanOp#OR}.
-     *
-     * @param shapes Shapes to combine.
-     * @return Combined shape.
      */
     static VoxelShape combine(Collection<VoxelShape> shapes)
     {
@@ -156,9 +122,6 @@ public interface VoxelShapeHelper
 
     /**
      * Combines all shapes using {@link BooleanOp#ONLY_FIRST}.
-     *
-     * @param shapes Shapes to combine.
-     * @return Combined shape.
      */
     static VoxelShape exclude(VoxelShape... shapes)
     {
@@ -167,9 +130,6 @@ public interface VoxelShapeHelper
 
     /**
      * Combines all shapes using {@link BooleanOp#ONLY_FIRST}.
-     *
-     * @param shapes Shapes to combine.
-     * @return Combined shape.
      */
     static VoxelShape exclude(Collection<VoxelShape> shapes)
     {
@@ -179,11 +139,7 @@ public interface VoxelShapeHelper
     /**
      * Merges all given shapes into given initial shape using the given boolean operator.
      *
-     * @param initial  Initial shape to merge into.
-     * @param function Shape merging function.
      * @param simplify True to return optimized shape.
-     * @param shapes   Shapes to merge.
-     * @return Merged shapes.
      */
     static VoxelShape batchCombine(VoxelShape initial, BooleanOp function, boolean simplify, VoxelShape... shapes)
     {
@@ -194,11 +150,7 @@ public interface VoxelShapeHelper
     /**
      * Merges all given shapes into given initial shape using the given boolean operator.
      *
-     * @param initial  Initial shape to merge into.
-     * @param function Shape merging function.
      * @param simplify True to return optimized shape.
-     * @param shapes   Shapes to merge.
-     * @return Merged shapes.
      */
     static VoxelShape batchCombine(VoxelShape initial, BooleanOp function, boolean simplify, Collection<VoxelShape> shapes)
     {

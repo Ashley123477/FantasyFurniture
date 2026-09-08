@@ -10,10 +10,6 @@ import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.BaseBloc
 import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.BlockComponentRegistrar;
 import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.types.BlockComponentTypes;
 
-/**
- * Top half of the Dunmer wardrobe: two wide, one tall (the pattern root is the +x
- * corner of the drawn model).
- */
 public final class DunmerWardrobeTopBlock extends BaseBlockComponentHolder
 {
     public DunmerWardrobeTopBlock(Properties properties)

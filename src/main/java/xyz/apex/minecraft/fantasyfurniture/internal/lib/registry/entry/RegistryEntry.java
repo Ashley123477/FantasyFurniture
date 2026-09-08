@@ -23,9 +23,7 @@ import java.util.stream.Stream;
  * <p>
  * Not to be manually implemented, extend {@link BaseRegistryEntry}.
  * <p>
- * Basically a copy of NeoForge's DeferredHolder type, which is a deferred implementation of Mojang's {@link Holder}.
- *
- * @param <T> Type of Entry.
+ * Based on NeoForge's DeferredHolder, a deferred implementation of Mojang's {@link Holder}.
  */
 public interface RegistryEntry<T> extends Holder<T>, Supplier<T>
 {
@@ -153,10 +151,7 @@ public interface RegistryEntry<T> extends Holder<T>, Supplier<T>
     /**
      * Looks up and returns matching sibling entry.
      *
-     * @param registryType Type of sibling Registry.
      * @return Matching sibling entry or null.
-     * @param <T1> Type of sibling Registry.
-     * @param <R1> Type of sibling Entry.
      */
     @ApiStatus.NonExtendable
     <T1, R1 extends T1> RegistryEntry<R1> getSibling(ResourceKey<? extends Registry<T1>> registryType);

@@ -11,9 +11,6 @@ import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.BlockCom
 import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.types.BlockComponentTypes;
 import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.types.DyeColorBlockComponent;
 
-/**
- * Royal painting (small).
- */
 public final class RoyalPaintingSmallBlock extends BaseBlockComponentHolder
 {
     public RoyalPaintingSmallBlock(Properties properties)

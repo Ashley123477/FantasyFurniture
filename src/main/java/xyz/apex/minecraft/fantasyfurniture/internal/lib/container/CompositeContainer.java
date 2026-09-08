@@ -214,14 +214,7 @@ public final class CompositeContainer implements WorldlyContainer, ContainerData
 
             try
             {
-                // takes target container as a none null argument
-                // not the best solution, but we do need to know if
-                // container allows items to be extracted from
-                //
-                // hoppers are only thing which call this method in vanilla
-                // and jukeboxes / chiseled bookshelves are only things which implement it
-                // our methods should never need the target argument, so we should be good to
-                // pass null so long as we take care as to what containers the CompositeContainer is wrapping
+                // canTakeItem wants a non-null container; null is safe since hoppers are the only caller
                 return container.canTakeItem(null, slotIndex, stack);
             }
             catch(NullPointerException ignored)

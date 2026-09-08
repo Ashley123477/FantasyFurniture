@@ -159,13 +159,7 @@ public sealed interface BlockComponent permits BaseBlockComponent
     MenuProvider getMenuProvider(BlockState blockState, Level level, BlockPos pos);
     // endregion
 
-    /**
-     * Returns the path type mob pathfinding should assign to this block state, or {@code null} to fall back to vanilla behaviour.
-     *
-     * @param blockState Block state to provide a path type for.
-     * @param mob        Mob computing the path.
-     * @return Path type to be assigned, or null.
-     */
+    /** Path type for mob pathfinding, or {@code null} for vanilla behaviour. */
     default @Nullable PathType getPathType(BlockState blockState, Mob mob)
     {
         return null;

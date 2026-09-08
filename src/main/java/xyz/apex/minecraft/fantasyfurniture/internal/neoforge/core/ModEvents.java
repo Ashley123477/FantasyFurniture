@@ -16,9 +16,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.function.Consumer;
 
-/**
- * Super simple event management system, to allow listening to IModBus events for any mod.
- */
+/** Manages IModBus event listeners per mod id. */
 @ApiStatus.Internal
 public final class ModEvents
 {
@@ -44,7 +42,6 @@ public final class ModEvents
         });
     }
 
-    // We can ignore generic event listeners as currently there are no IModBus events that are also IGenericEvent types.
 
     @SuppressWarnings("unchecked")
     private <E extends Event & IModBusEvent> void onEvent(E event)
@@ -57,7 +54,6 @@ public final class ModEvents
         return MOD_EVENTS_MAP.computeIfAbsent(ownerId, ModEvents::new);
     }
 
-    // should be preferred to use String variant
     public static ModEvents active()
     {
         return get(ModLoadingContext.get().getActiveNamespace());

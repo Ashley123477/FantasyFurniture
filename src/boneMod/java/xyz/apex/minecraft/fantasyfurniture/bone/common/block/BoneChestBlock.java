@@ -10,10 +10,6 @@ import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.BlockCom
 import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.types.BlockComponentTypes;
 import xyz.apex.minecraft.fantasyfurniture.internal.lib.helper.VoxelShapeHelper;
 
-/**
- * Two-block-wide chest (model frame: the second block extends to -x of the
- * drawn model).
- */
 public final class BoneChestBlock extends BoneLargeContainerBlock
 {
     public static final VoxelShape SHAPE = VoxelShapeHelper.combine(

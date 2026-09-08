@@ -9,9 +9,6 @@ import xyz.apex.minecraft.fantasyfurniture.internal.lib.SideOnly;
 
 /**
  * Factory interface for constructing new Screen entries.
- *
- * @param <M> Type of Menu.
- * @param <S> Type of Screen.
  */
 @SideOnly(PhysicalSide.CLIENT)
 @FunctionalInterface

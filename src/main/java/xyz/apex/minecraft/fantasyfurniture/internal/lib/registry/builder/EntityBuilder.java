@@ -37,12 +37,6 @@ import java.util.stream.Stream;
 
 /**
  * EntityType Builder implementation.
- * <p>
- * Used to build and register EntityType entries.
- *
- * @param <O> Type of Registrar.
- * @param <T> Type of Entity [Entry].
- * @param <P> Type of Parent.
  */
 public final class EntityBuilder<O extends AbstractRegistrar<O>, T extends Entity, P> extends AbstractBuilder<O, P, EntityType<?>, EntityType<T>, EntityBuilder<O, T, P>, EntityEntry<T>> implements FeaturedBuilder<O, P, EntityType<?>, EntityType<T>, EntityBuilder<O, T, P>, EntityEntry<T>>
 {
@@ -80,12 +74,7 @@ public final class EntityBuilder<O extends AbstractRegistrar<O>, T extends Entit
     }
 
     /**
-     * Register spawn placement data and predicate for this Entity.
-     *
-     * @param spawnPlacementType Spawn placement restriction type.
-     * @param heightMapType Height map type.
-     * @param spawnPredicate Spawn placement predicate.
-     * @return This Builder.
+     * Registers spawn placement data and predicate for this Entity.
      */
     public EntityBuilder<O, T, P> spawnPlacement(SpawnPlacementType spawnPlacementType, Heightmap.Types heightMapType, SpawnPredicate<T> spawnPredicate)
     {
@@ -94,12 +83,9 @@ public final class EntityBuilder<O extends AbstractRegistrar<O>, T extends Entit
     }
 
     /**
-     * Set the Attribute builder for this Entity.
+     * Sets the Attribute builder for this Entity.
      * <p>
      * <b>NOTE</b>: This assumes your Entity is a LivingEntity subtype.
-     *
-     * @param attributes Attributes to be registered.
-     * @return This Builder.
      */
     public EntityBuilder<O, T, P> attributes(Supplier<AttributeSupplier.Builder> attributes)
     {
@@ -111,10 +97,6 @@ public final class EntityBuilder<O extends AbstractRegistrar<O>, T extends Entit
      * Returns new Item Builder constructing SpawnEgg Item bound to this Entity.
      * <p>
      * <b>NOTE</b>: This assumes your Entity is a Mob subtype.
-     *
-     * @param backgroundColor Background color of SpawnEgg Item model.
-     * @param highlightColor Highlight color of SpawnEgg Item model.
-     * @return New Builder constructing SpawnEgg Item bound to this Entity.
      */
     @SuppressWarnings("unchecked")
     public ItemBuilder<O, SpawnEggItem, EntityBuilder<O, T, P>> spawnEgg(int backgroundColor, int highlightColor)
@@ -127,10 +109,6 @@ public final class EntityBuilder<O extends AbstractRegistrar<O>, T extends Entit
      * Builds and registers default spawn egg item bound to this entity.
      * <p>
      * <b>NOTE</b>: This assumes your Entity is a Mob subtype.
-     *
-     * @param backgroundColor Background color of spawn egg item model.
-     * @param highlightColor Highlight color of spawn egg item model.
-     * @return This Builder
      */
     public EntityBuilder<O, T, P> defaultSpawnEgg(int backgroundColor, int highlightColor)
     {
@@ -139,9 +117,6 @@ public final class EntityBuilder<O extends AbstractRegistrar<O>, T extends Entit
 
     /**
      * Registers a renderer for this entity.
-     *
-     * @param renderer Renderer to be registered.
-     * @return This Builder
      */
     public EntityBuilder<O, T, P> renderer(Supplier<Supplier<EntityRendererProvider<T>>> renderer)
     {
@@ -151,9 +126,6 @@ public final class EntityBuilder<O extends AbstractRegistrar<O>, T extends Entit
 
     /**
      * Adds a new property modifier, used to modify the Entity builder.
-     *
-     * @param propertiesModifier Modifier used to modify the Entity properties.
-     * @return This Builder.
      */
     public EntityBuilder<O, T, P> properties(UnaryOperator<EntityType.Builder<T>> propertiesModifier)
     {
@@ -162,9 +134,7 @@ public final class EntityBuilder<O extends AbstractRegistrar<O>, T extends Entit
     }
 
     /**
-     * Set the bounding box size for this Entity.
-     *
-     * @return This Builder.
+     * Sets the bounding box size for this Entity.
      */
     public EntityBuilder<O, T, P> sized(float width, float height)
     {
@@ -172,9 +142,7 @@ public final class EntityBuilder<O extends AbstractRegistrar<O>, T extends Entit
     }
 
     /**
-     * Mark this Entity as not being summonable via Commands.
-     *
-     * @return This Builder.
+     * Marks this Entity as not being summonable via Commands.
      */
     public EntityBuilder<O, T, P> noSummon()
     {
@@ -182,9 +150,7 @@ public final class EntityBuilder<O extends AbstractRegistrar<O>, T extends Entit
     }
 
     /**
-     * Mark this Entity as not saving to disk.
-     *
-     * @return This Builder.
+     * Marks this Entity as not saving to disk.
      */
     public EntityBuilder<O, T, P> noSave()
     {
@@ -192,9 +158,7 @@ public final class EntityBuilder<O extends AbstractRegistrar<O>, T extends Entit
     }
 
     /**
-     * Mark this EntityType as being fire-immune.
-     *
-     * @return This Builder.
+     * Marks this EntityType as being fire-immune.
      */
     public EntityBuilder<O, T, P> fireImmune()
     {
@@ -202,9 +166,7 @@ public final class EntityBuilder<O extends AbstractRegistrar<O>, T extends Entit
     }
 
     /**
-     * Mark this Entity as being immune to the given Blocks.
-     *
-     * @return This Builder.
+     * Marks this Entity as being immune to the given Blocks.
      */
     @SafeVarargs
     public final EntityBuilder<O, T, P> immuneTo(Supplier<Block>... blocks)
@@ -216,9 +178,7 @@ public final class EntityBuilder<O extends AbstractRegistrar<O>, T extends Entit
     }
 
     /**
-     * Mark this Entity as being able to spawn far from Players.
-     *
-     * @return This Builder.
+     * Marks this Entity as being able to spawn far from Players.
      */
     public EntityBuilder<O, T, P> canSpawnFarFromPlayer()
     {
@@ -226,9 +186,7 @@ public final class EntityBuilder<O extends AbstractRegistrar<O>, T extends Entit
     }
 
     /**
-     * Set the client tracking range for this Entity.
-     *
-     * @return This Builder.
+     * Sets the client tracking range for this Entity.
      */
     public EntityBuilder<O, T, P> clientTrackingRange(int clientTrackingRange)
     {
@@ -236,9 +194,7 @@ public final class EntityBuilder<O extends AbstractRegistrar<O>, T extends Entit
     }
 
     /**
-     * Set the update interval for this Entity.
-     *
-     * @return This Builder.
+     * Sets the update interval for this Entity.
      */
     public EntityBuilder<O, T, P> updateInterval(int updateInterval)
     {
@@ -252,10 +208,7 @@ public final class EntityBuilder<O extends AbstractRegistrar<O>, T extends Entit
     }
 
     /**
-     * Resister a set of Tags for this Entity.
-     *
-     * @param tags Tags to be set.
-     * @return This Builder.
+     * Registers a set of Tags for this Entity.
      */
     @SafeVarargs
     public final EntityBuilder<O, T, P> tag(TagKey<EntityType<?>>... tags)
@@ -264,10 +217,7 @@ public final class EntityBuilder<O extends AbstractRegistrar<O>, T extends Entit
     }
 
     /**
-     * Set the Tag generator for this Entity.
-     *
-     * @param listener Generator listener.
-     * @return This Builder.
+     * Sets the Tag generator for this Entity.
      */
     public EntityBuilder<O, T, P> tag(RegistryProviderListener<TagsProvider<EntityType<?>>, EntityType<T>, EntityEntry<T>> listener)
     {
@@ -276,8 +226,6 @@ public final class EntityBuilder<O extends AbstractRegistrar<O>, T extends Entit
 
     /**
      * Clears the currently registered Tag generator.
-     *
-     * @return This Builder.
      */
     public EntityBuilder<O, T, P> noTags()
     {
@@ -285,10 +233,7 @@ public final class EntityBuilder<O extends AbstractRegistrar<O>, T extends Entit
     }
 
     /**
-     * Set the LootTable generator for this Entity.
-     *
-     * @param listener Generator listener.
-     * @return This Builder.
+     * Sets the LootTable generator for this Entity.
      */
     public EntityBuilder<O, T, P> lootTable(BiConsumer<EntityLootProvider, EntityEntry<T>> listener)
     {
@@ -296,9 +241,7 @@ public final class EntityBuilder<O extends AbstractRegistrar<O>, T extends Entit
     }
 
     /**
-     * Set the Default LootTable generator for this Entity.
-     *
-     * @return This Builder.
+     * Sets the Default LootTable generator for this Entity.
      */
     public EntityBuilder<O, T, P> defaultLootTable()
     {
@@ -307,8 +250,6 @@ public final class EntityBuilder<O extends AbstractRegistrar<O>, T extends Entit
 
     /**
      * Clears the currently registered LootTable generator.
-     *
-     * @return This Builder.
      */
     public EntityBuilder<O, T, P> clearLootTable()
     {

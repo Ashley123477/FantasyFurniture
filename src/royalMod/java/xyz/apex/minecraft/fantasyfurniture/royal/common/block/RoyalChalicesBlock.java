@@ -25,11 +25,6 @@ import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.types.Bl
 import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.types.DyeColorBlockComponent;
 import org.jetbrains.annotations.Nullable;
 
-/**
- * Royal chalices: a stackable goblet block. Right clicking with the item grows the
- * stack (up to three goblets) and right clicking without it shrinks it, popping a
- * chalice like the legacy stacked block. Dyeable.
- */
 public final class RoyalChalicesBlock extends BaseBlockComponentHolder
 {
     public static final IntegerProperty CHALICES = IntegerProperty.create("chalices", 0, 2);
@@ -70,7 +65,7 @@ public final class RoyalChalicesBlock extends BaseBlockComponentHolder
             default -> RoyalShapes.CHALICES_SHAPE_0;
         };
 
-        // The current count-specific models have no facing rotation.
+        // Count-specific models have no facing rotation.
         return shape;
     }
 
@@ -118,8 +113,6 @@ public final class RoyalChalicesBlock extends BaseBlockComponentHolder
     @Override
     protected InteractionResult useWithoutItem(BlockState blockState, Level level, BlockPos pos, Player player, BlockHitResult hit)
     {
-        // The legacy behavior only shrinks when the player is not holding the block item
-        // (holding it grows the stack through the placement path above).
         if(player.getItemInHand(InteractionHand.MAIN_HAND).is(asItem())
                 || player.getItemInHand(InteractionHand.OFF_HAND).is(asItem()))
             return InteractionResult.PASS;

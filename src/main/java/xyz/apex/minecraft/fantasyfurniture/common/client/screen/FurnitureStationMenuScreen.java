@@ -60,9 +60,7 @@ public final class FurnitureStationMenuScreen extends SimpleContainerMenuScreen<
     {
         super.init();
 
-        // draw the restored 1.20.2 station frame 1:1 (the 176x222 frame; the
-        // recipe UI and scroller are separate sprites, slot frames are drawn
-        // dynamically by the base class)
+        // slots are drawn by the super class
         setFrameSize(176, 222);
 
         updatePositions();

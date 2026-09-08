@@ -11,12 +11,6 @@ import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.BlockCom
 import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.types.BlockComponentTypes;
 import xyz.apex.minecraft.fantasyfurniture.common.block.FurnaceBlock;
 
-/**
- * Dunmer cooking spit: the set's two-wide (model frame, root at the +x/-z corner
- * of the drawn model) oven. It smokes like the legacy {@code OvenMultiBlock}
- * ({@code OvenBlockEntity}, standard burn times) and awards recipes and
- * experience on removal (handled by the furnace block entity).
- */
 public final class DunmerCookingSpitBlock extends FurnaceBlock
 {
     public DunmerCookingSpitBlock(Properties properties)
