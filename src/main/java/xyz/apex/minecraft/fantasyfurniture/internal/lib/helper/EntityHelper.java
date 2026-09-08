@@ -10,9 +10,6 @@ public interface EntityHelper
 {
     /**
      * Returns true if given entity is a fake player.
-     *
-     * @param entity Entity to validate.
-     * @return True if given entity is a fake player.
      */
     static boolean isFakePlayer(@Nullable Entity entity)
     {

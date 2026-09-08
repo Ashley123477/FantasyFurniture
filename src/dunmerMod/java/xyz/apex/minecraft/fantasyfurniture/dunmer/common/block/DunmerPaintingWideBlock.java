@@ -10,9 +10,7 @@ import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.BaseBloc
 import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.BlockComponentRegistrar;
 import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.types.BlockComponentTypes;
 
-/**
- * Two-by-one wide painting (the pattern root is the +x corner of the drawn model).
- */
+// Two-by-one wide painting (model frame, root at the +x corner).
 public final class DunmerPaintingWideBlock extends BaseBlockComponentHolder
 {
     public DunmerPaintingWideBlock(Properties properties)

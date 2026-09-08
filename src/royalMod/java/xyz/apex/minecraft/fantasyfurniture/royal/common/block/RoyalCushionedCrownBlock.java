@@ -11,9 +11,6 @@ import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.BlockCom
 import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.types.BlockComponentTypes;
 import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.types.DyeColorBlockComponent;
 
-/**
- * Royal cushioned crown: a placeable, dyeable crown on a cushion base.
- */
 public final class RoyalCushionedCrownBlock extends BaseBlockComponentHolder
 {
     public RoyalCushionedCrownBlock(Properties properties)

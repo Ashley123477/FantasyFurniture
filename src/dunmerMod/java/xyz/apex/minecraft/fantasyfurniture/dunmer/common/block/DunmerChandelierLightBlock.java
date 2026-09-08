@@ -14,11 +14,6 @@ import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.BaseBloc
 import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.BlockComponentRegistrar;
 import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.types.BlockComponentTypes;
 
-/**
- * Dunmer chandelier. The legacy set spawned four smoke + flame particles at the
- * (±.275, .875, ±.275) corners around the block centre, at y + .875, whenever the
- * chandelier was not waterlogged.
- */
 public final class DunmerChandelierLightBlock extends BaseBlockComponentHolder
 {
     public DunmerChandelierLightBlock(Properties properties)

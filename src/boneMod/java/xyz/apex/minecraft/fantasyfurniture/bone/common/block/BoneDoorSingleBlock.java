@@ -56,11 +56,8 @@ public final class BoneDoorSingleBlock extends BaseBlockComponentHolder
         var open = blockState.getValue(DoorComponent.OPEN);
         var hinge = blockState.getValue(DoorComponent.HINGE);
 
-        // Historical (legacy) door collision: the single canonical shape rotated to
-        // the state-dependent orientation — a left-hinge door faces away from the
-        // stored facing while closed, open doors face the counter-clockwise side, and
-        // a right-hinge door faces the stored facing while closed — with the open
-        // panel shifted towards its hinge end.
+        // The panel is drawn north-facing: a left-hinge door rotates to the stored facing, a right-hinge door
+        // to its opposite, and an open door to the counter-clockwise side.
         var shapeFacing = open
                 ? facing.getCounterClockWise()
                 : (hinge == DoorHingeSide.LEFT ? facing : facing.getOpposite());

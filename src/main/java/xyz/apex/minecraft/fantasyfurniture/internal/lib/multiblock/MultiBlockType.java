@@ -60,10 +60,9 @@ public final class MultiBlockType
     }
 
     /**
-     * {@code true} when the pattern's canonical frame is the model frame, i.e. the geometry
-     * and blockstate rotation used for {@code facing = NORTH} (no rotation). The default is
-     * {@code false}, preserving the historical local-position rotation table. See
-     * {@link MultiBlockComponent#rotateLocalPosition(MultiBlockType, BlockPos, Direction)}.
+     * {@code true} when the pattern is defined in the model frame, so geometry and blockstate
+     * rotate around the {@code NORTH} (no-rotation) frame; the default uses the local-position
+     * rotation table. See {@link MultiBlockComponent#rotateLocalPosition(MultiBlockType, BlockPos, Direction)}.
      */
     public boolean isModelFrame()
     {
@@ -82,10 +81,8 @@ public final class MultiBlockType
 
     public IntegerProperty getProperty()
     {
-        // The property's max value is the last valid local-position index (size - 1).
-        // Passing the size itself would create a phantom block state whose index is
-        // out of range for {@link #getLocalPositions()}, which crashes any consumer
-        // that maps a state to a position (e.g. shape computation during registry bake).
+        // Max value is the last valid local-position index (size - 1); using size would create an
+        // out-of-range state index for {@link #getLocalPositions()}.
         return property(localPositions.size() - 1);
     }
 
@@ -117,10 +114,9 @@ public final class MultiBlockType
         }
 
         /**
-         * Defines the pattern's local positions explicitly, in index order. Unlike the row
-         * based {@link #with(String...)} form this supports arbitrary offsets (including
-         * negative coordinates), which is required by models whose geometry extends behind
-         * the pattern root in the canonical (north-facing) model frame.
+         * Sets the pattern's local positions explicitly, in index order. Unlike the row-based
+         * {@link #with(String...)} form this allows arbitrary (including negative) offsets, needed
+         * when geometry extends behind the pattern root in the model frame.
          */
         public Builder withPositions(BlockPos firstPosition, BlockPos... positions)
         {

@@ -11,9 +11,6 @@ import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.BlockCom
 import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.types.BlockComponentTypes;
 import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.types.DyeColorBlockComponent;
 
-/**
- * Royal wardrobe top: two blocks wide (model frame). Dyeable.
- */
 public final class RoyalWardrobeTopBlock extends BaseBlockComponentHolder
 {
     public RoyalWardrobeTopBlock(Properties properties)

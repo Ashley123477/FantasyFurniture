@@ -16,13 +16,8 @@ import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.types.Bl
 import xyz.apex.minecraft.fantasyfurniture.internal.lib.multiblock.MultiBlockComponent;
 import xyz.apex.minecraft.fantasyfurniture.common.block.component.FaceAttachingComponent;
 
-/**
- * Dunmer floor light: two blocks tall (root at the bottom), matching the legacy
- * floor light footprint. The legacy set spawned its smoke/flame particle from the
- * top part block at (x + .5, y + 1.0, z + .5) of that part — i.e. 2.0 above the
- * root block; the ported particle keeps that exact world-space position, spawned
- * from the root part.
- */
+// Two-tall floor light, rooted at the bottom. Particles spawn from the root at (x + .5, y + 2.0,
+// z + .5), above the top cell.
 public final class DunmerFloorLightBlock extends BaseBlockComponentHolder
 {
     public DunmerFloorLightBlock(Properties properties)
@@ -56,8 +51,6 @@ public final class DunmerFloorLightBlock extends BaseBlockComponentHolder
         if(MultiBlockComponent.getIndex(multiBlockType, blockState) != 0)
             return;
 
-        // Legacy: single smoke + flame particle at the top part's (x + .5, y + 1.0, z + .5),
-        // which is 2.0 above the root block.
         var x = pos.getX() + .5D;
         var y = pos.getY() + 2.0D;
         var z = pos.getZ() + .5D;

@@ -12,13 +12,6 @@ import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.entity.B
 import xyz.apex.minecraft.fantasyfurniture.common.block.entity.FurnaceBlockEntity;
 import xyz.apex.minecraft.fantasyfurniture.common.block.entity.component.FurnaceBlockEntityComponent;
 
-/**
- * Dunmer cooking spit block entity: a smoking furnace, ported from the legacy
- * {@code OvenBlockEntity}. The legacy spit used the smoking recipe type and the
- * smoker GUI; unlike the Bone oven it used standard fuel burn times, so no
- * burn-duration modifier is applied. Recipes and experience are awarded on
- * removal by the shared furnace block entity component.
- */
 public class DunmerCookingSpitBlockEntity extends FurnaceBlockEntity
 {
     public DunmerCookingSpitBlockEntity(BlockEntityType<? extends BaseBlockEntityComponentHolder> blockEntityType, BlockPos pos, BlockState blockState)

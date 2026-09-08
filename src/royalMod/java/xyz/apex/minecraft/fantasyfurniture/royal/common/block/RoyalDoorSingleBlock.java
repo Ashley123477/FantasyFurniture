@@ -14,9 +14,7 @@ import xyz.apex.minecraft.fantasyfurniture.common.block.component.DoorComponent;
 import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.types.HorizontalFacingBlockComponent;
 import net.minecraft.world.level.block.state.properties.DoorHingeSide;
 import xyz.apex.minecraft.fantasyfurniture.internal.lib.multiblock.MultiBlockComponent;import xyz.apex.minecraft.fantasyfurniture.internal.lib.helper.VoxelShapeHelper;
-/**
- * Royal door single: two blocks tall (model frame, root at the top). Dyeable; both halves share the dye color.
- */
+// Two blocks tall (model frame, root at the top). Dyeable; both halves share the dye color.
 public final class RoyalDoorSingleBlock extends BaseBlockComponentHolder
 {
     public RoyalDoorSingleBlock(Properties properties)

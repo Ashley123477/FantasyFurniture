@@ -17,11 +17,7 @@ import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.types.Bl
 import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.types.HorizontalFacingBlockComponent;
 import xyz.apex.minecraft.fantasyfurniture.internal.lib.helper.VoxelShapeHelper;
 
-/**
- * Two-block-tall floor light (bottom block is the pattern root and renders the
- * full model; the top block is invisible). Uses the opt-in model frame
- * multiblock convention, shared with the other Bone multiblocks.
- */
+// Two-tall floor light: root renders the full model, top block is invisible.
 public final class BoneFloorLightBlock extends BaseBlockComponentHolder
 {
     public static final VoxelShape SHAPE = VoxelShapeHelper.combine(
@@ -51,15 +47,10 @@ public final class BoneFloorLightBlock extends BaseBlockComponentHolder
     @Override
     public void animateTick(BlockState blockState, Level level, BlockPos pos, RandomSource random)
     {
-        // Legacy behaviour: no flame/smoke while waterlogged.
         if(blockState.getValue(BlockStateProperties.WATERLOGGED))
             return;
 
-        // MB_2TALL:
-        // index 0 = bottom/root
-        // index 1 = top
-        //
-        // Historical FloorLightBlock only spawned particles from the top part.
+        // MB_2TALL: index 0 = bottom/root, index 1 = top. Particles spawn only from the top.
         if(blockState.getValue(BoneFurnitureSet.MB_2TALL.getProperty()) != 1)
             return;
 

@@ -6,9 +6,6 @@ import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.BaseBloc
 import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.BlockComponentRegistrar;
 import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.types.BlockComponentTypes;
 
-/**
- * Base of the medium royal containers (dresser, counter): a six slot menu.
- */
 public class RoyalMediumContainerBlock extends BaseBlockComponentHolder
 {
     public RoyalMediumContainerBlock(Properties properties)

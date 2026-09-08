@@ -14,11 +14,6 @@ import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.types.Bl
 import xyz.apex.minecraft.fantasyfurniture.common.block.SeatBlock;
 import xyz.apex.minecraft.fantasyfurniture.common.block.component.SeatComponent;
 
-/**
- * Dunmer chair. The legacy set used the {@code OriginOnly} chair variant: the seat
- * sits at the block's own origin, which for this single-block chair is simply the
- * block position (the default seat position).
- */
 public final class DunmerChairBlock extends BaseBlockComponentHolder implements SeatBlock
 {
     public DunmerChairBlock(Properties properties)

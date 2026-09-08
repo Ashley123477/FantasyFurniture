@@ -7,19 +7,12 @@ import net.minecraft.world.level.block.state.BlockState;
 
 /**
  * Factory interface for constructing new BlockEntity entries.
- *
- * @param <T> Type of BlockEntity to be constructed.
  */
 @FunctionalInterface
 public interface BlockEntityFactory<T extends BlockEntity>
 {
     /**
      * Returns new BlockEntity instance with given properties.
-     *
-     * @param blockEntityType BlockEntityType for newly constructed BlockEntity.
-     * @param pos Position for BlockEntity.
-     * @param blockState BlockState for BlockEntity.
-     * @return Newly constructed BlockEntity with given properties.
      */
     T create(BlockEntityType<T> blockEntityType, BlockPos pos, BlockState blockState);
 }

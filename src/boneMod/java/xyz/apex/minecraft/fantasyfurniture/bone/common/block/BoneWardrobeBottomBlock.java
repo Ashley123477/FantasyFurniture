@@ -10,12 +10,7 @@ import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.BlockCom
 import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.types.BlockComponentTypes;
 import xyz.apex.minecraft.fantasyfurniture.internal.lib.helper.VoxelShapeHelper;
 
-/**
- * Wardrobe bottom: two wide by two tall by one deep (model frame: the pattern
- * root is the +x/-z corner of the drawn model, the lower half; the pattern also
- * occupies the block above and the two west members). Collision is the exact
- * historical Bone geometry, spanning both blocks of the two-tall footprint.
- */
+// Wardrobe bottom: lower half of the 2x2x1 pattern (model frame, root at the +x/-z corner).
 public final class BoneWardrobeBottomBlock extends BoneLargeContainerBlock
 {
     public static final VoxelShape SHAPE = VoxelShapeHelper.combine(

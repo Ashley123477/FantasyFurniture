@@ -11,9 +11,6 @@ import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.BlockCom
 import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.types.BlockComponentTypes;
 import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.types.DyeColorBlockComponent;
 
-/**
- * Royal floor cushion: a dyeable cushion for the floor.
- */
 public final class RoyalFloorCushionBlock extends BaseBlockComponentHolder
 {
     public RoyalFloorCushionBlock(Properties properties)

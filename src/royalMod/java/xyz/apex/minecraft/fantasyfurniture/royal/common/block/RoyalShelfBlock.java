@@ -11,9 +11,6 @@ import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.BlockCom
 import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.types.BlockComponentTypes;
 import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.types.DyeColorBlockComponent;
 import xyz.apex.minecraft.fantasyfurniture.common.block.component.ConnectionBlockComponent;
-/**
- * Royal shelf: connects into shelf runs. Dyeable.
- */
 public final class RoyalShelfBlock extends BaseBlockComponentHolder
 {
     public RoyalShelfBlock(Properties properties)

@@ -5,13 +5,12 @@ import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
+import xyz.apex.minecraft.fantasyfurniture.common.block.SeatBlock;
+import xyz.apex.minecraft.fantasyfurniture.common.block.component.SeatComponent;
 import xyz.apex.minecraft.fantasyfurniture.dunmer.common.DunmerFurnitureSet;
 import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.BaseBlockComponentHolder;
 import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.BlockComponentRegistrar;
 import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.types.BlockComponentTypes;
-import xyz.apex.minecraft.fantasyfurniture.internal.lib.multiblock.MultiBlockComponent;
-import xyz.apex.minecraft.fantasyfurniture.common.block.SeatBlock;
-import xyz.apex.minecraft.fantasyfurniture.common.block.component.SeatComponent;
 
 public final class DunmerBenchBlock extends BaseBlockComponentHolder implements SeatBlock
 {
@@ -26,14 +25,7 @@ public final class DunmerBenchBlock extends BaseBlockComponentHolder implements 
         return new DunmerBenchBlock(properties);
     }
 
-
-    @Override
-    public BlockPos getSittingPos(BlockGetter level, BlockState blockState, BlockPos pos)
-    {
-        var multiBlockType = getRequiredComponent(BlockComponentTypes.MULTI_BLOCK).getMultiBlockType();
-        return MultiBlockComponent.rootPosition(multiBlockType, pos, blockState);
-    }
-
+    // Wide benches seat players at the clicked cell.
     @Override
     protected void registerComponents(BlockComponentRegistrar registrar)
     {

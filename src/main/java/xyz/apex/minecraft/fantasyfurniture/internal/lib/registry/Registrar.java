@@ -19,7 +19,6 @@ public final class Registrar extends AbstractRegistrar<Registrar>
      *
      * @param ownerId Owning mod id.
      * @param modifier Callback to modify registrar post creation.
-     * @return New Registrar instance.
      */
     public static Registrar create(String ownerId, UnaryOperator<Registrar> modifier)
     {
@@ -30,7 +29,6 @@ public final class Registrar extends AbstractRegistrar<Registrar>
      * Constructs new Registrar.
      *
      * @param ownerId Owning mod id.
-     * @return New Registrar instance.
      */
     public static Registrar create(String ownerId)
     {

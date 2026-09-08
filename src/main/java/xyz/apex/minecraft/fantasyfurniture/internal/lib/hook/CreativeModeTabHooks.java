@@ -12,32 +12,22 @@ import xyz.apex.minecraft.fantasyfurniture.internal.core.InternalCore;
 import java.util.function.Consumer;
 
 /**
- * Various for registering new and modifying existing creative mode tabs.
+ * Hooks for registering new creative mode tabs and modifying existing ones.
  */
 @ApiStatus.NonExtendable
 public interface CreativeModeTabHooks
 {
     /**
-     * Returns new raw CreativeModeTab builder instance.
-     * <p>
-     * For internal usages only, recommended to use {@link CreativeModeTabBuilder} instead.
-     *
-     * @return New raw CreativeModeTab builder instance.
+     * Returns a raw CreativeModeTab builder; internal use only, prefer {@link CreativeModeTabBuilder}.
      */
     @ApiStatus.Internal
     CreativeModeTab.Builder createNewBuilder();
 
     /**
      * Registers listener to modify given creative mode tab.
-     *
-     * @param creativeModeTab Tab to be modified.
-     * @param modifier        Listener to be invoked.
      */
     void modify(ResourceKey<CreativeModeTab> creativeModeTab, Consumer<CreativeModeTab.Output> modifier);
 
-    /**
-     * @return Global instance.
-     */
     static CreativeModeTabHooks get()
     {
         return InternalCore.CREATIVE_MODE_TAB_HOOKS;
@@ -45,10 +35,6 @@ public interface CreativeModeTabHooks
 
     /**
      * Returns translatable component for creative mode tab translation key.
-     *
-     * @param ownerId          ID of owner tab was registered for.
-     * @param registrationName Registration name for the tab.
-     * @return Translatable component for creative mode tab translation key.
      */
     static Component getDisplayName(String ownerId, String registrationName)
     {

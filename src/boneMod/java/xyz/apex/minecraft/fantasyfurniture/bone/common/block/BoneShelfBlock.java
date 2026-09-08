@@ -12,10 +12,7 @@ import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.types.Ho
 import xyz.apex.minecraft.fantasyfurniture.internal.lib.helper.VoxelShapeHelper;
 import xyz.apex.minecraft.fantasyfurniture.common.block.component.ConnectionBlockComponent;
 
-/**
- * Standalone storage shelf (no inventory), connecting left/right like the other
- * furniture sets' shelves.
- */
+// Standalone storage shelf (no inventory), connects into shelf runs.
 public final class BoneShelfBlock extends BaseBlockComponentHolder
 {
     public static final VoxelShape SHAPE = VoxelShapeHelper.combine(

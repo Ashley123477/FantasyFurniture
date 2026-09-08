@@ -28,13 +28,6 @@ import java.util.function.Supplier;
 
 /**
  * Base implementation for all Builders, to be extended by all further implementations.
- *
- * @param <O> Type of Registrar.
- * @param <P> Type of Parent.
- * @param <T> Type of Registry.
- * @param <R> Type of Entry.
- * @param <B> Type of Builder.
- * @param <E> Type of RegistryEntry.
  */
 @SuppressWarnings("unchecked")
 public abstract class AbstractBuilder<O extends AbstractRegistrar<O>, P, T, R extends T, B extends AbstractBuilder<O, P, T, R, B, E>, E extends RegistryEntry<R>> implements Builder<O, P, T, R, B, E>
@@ -181,9 +174,6 @@ public abstract class AbstractBuilder<O extends AbstractRegistrar<O>, P, T, R ex
 
     /**
      * Set the LootTable generator for this Block.
-     *
-     * @param listener Generator listener.
-     * @return This Builder.
      */
     public final <L extends LootTableSubProvider> B setLootTableProvider(LootType<L> lootType, BiConsumer<L, E> listener)
     {
@@ -193,8 +183,6 @@ public abstract class AbstractBuilder<O extends AbstractRegistrar<O>, P, T, R ex
 
     /**
      * Clears the currently registered LootTable generator.
-     *
-     * @return This Builder.
      */
     public final <L extends LootTableSubProvider> B clearLootTableProvider(LootType<L> lootType)
     {
@@ -218,8 +206,6 @@ public abstract class AbstractBuilder<O extends AbstractRegistrar<O>, P, T, R ex
 
     /**
      * Registers default English-US translation provider.
-     *
-     * @return This Builder.
      */
     public final B defaultLangUS()
     {
@@ -228,8 +214,6 @@ public abstract class AbstractBuilder<O extends AbstractRegistrar<O>, P, T, R ex
 
     /**
      * Registers default English-GB translation provider.
-     *
-     * @return This Builder.
      */
     public final B defaultLangGB()
     {
@@ -238,10 +222,6 @@ public abstract class AbstractBuilder<O extends AbstractRegistrar<O>, P, T, R ex
 
     /**
      * Set a region specific translation for this Entry.
-     *
-     * @param region Region to register translation for.
-     * @param value Translation to register.
-     * @return This Builder.
      */
     public final B lang(String region, String value)
     {
@@ -250,10 +230,6 @@ public abstract class AbstractBuilder<O extends AbstractRegistrar<O>, P, T, R ex
 
     /**
      * Set a region specific translation for this Entry.
-     *
-     * @param region Region to register translation for.
-     * @param valueProvider Translation to register.
-     * @return This Builder.
      */
     public final B lang(String region, BiFunction<LanguageBuilder, E, String> valueProvider)
     {
@@ -271,8 +247,6 @@ public abstract class AbstractBuilder<O extends AbstractRegistrar<O>, P, T, R ex
 
     /**
      * Mark this entry as not generating any Translations.
-     *
-     * @return This Builder.
      */
     public final B noLang()
     {

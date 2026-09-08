@@ -11,10 +11,6 @@ import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.types.Ho
 import xyz.apex.minecraft.fantasyfurniture.internal.lib.helper.VoxelShapeHelper;
 import xyz.apex.minecraft.fantasyfurniture.common.block.component.ConnectionBlockComponent;
 
-/**
- * Counter with a medium container, connecting like the other furniture sets'
- * counters.
- */
 public final class BoneCounterBlock extends BoneMediumContainerBlock
 {
     public static final VoxelShape SHAPE = VoxelShapeHelper.combine(

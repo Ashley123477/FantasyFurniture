@@ -5,9 +5,7 @@ import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.BaseBloc
 import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.BlockComponentRegistrar;
 import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.types.DyeColorBlockComponent;
 
-/**
- * Royal wool: a dyeable wool block, dyed through the block state dye color.
- */
+// Dyeable wool, dyed through the block state dye color.
 public final class RoyalWoolBlock extends BaseBlockComponentHolder
 {
     public RoyalWoolBlock(Properties properties)

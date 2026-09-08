@@ -47,10 +47,6 @@ import java.util.stream.Stream;
  * Block Builder implementation.
  * <p>
  * Used to build and register Block entries.
- *
- * @param <O> Type of Registrar.
- * @param <T> Type of Block [Entry].
- * @param <P> Type of Parent.
  */
 public final class BlockBuilder<O extends AbstractRegistrar<O>, T extends Block, P> extends AbstractBuilder<O, P, Block, T, BlockBuilder<O, T, P>, BlockEntry<T>> implements FeaturedBuilder<O, P, Block, T, BlockBuilder<O, T, P>, BlockEntry<T>>
 {
@@ -81,9 +77,6 @@ public final class BlockBuilder<O extends AbstractRegistrar<O>, T extends Block,
 
     /**
      * Registers a RenderType for this Block.
-     *
-     * @param renderType RenderType for this Block.
-     * @return This Builder.
      */
     public BlockBuilder<O, T, P> renderType(Supplier<Supplier<RenderType>> renderType)
     {
@@ -93,10 +86,6 @@ public final class BlockBuilder<O extends AbstractRegistrar<O>, T extends Block,
 
     /**
      * Returns new Builder constructing BlockEntity bound to this Block.
-     *
-     * @param blockEntityFactory Factory used to construct the BlockEntity.
-     * @return New Builder constructing BlockEntity bound to this Block.
-     * @param <B> Type of BlockEntity.
      */
     public <B extends BlockEntity> BlockEntityBuilder<O, B, BlockBuilder<O, T, P>> blockEntity(BlockEntityFactory<B> blockEntityFactory)
     {
@@ -105,10 +94,6 @@ public final class BlockBuilder<O extends AbstractRegistrar<O>, T extends Block,
 
     /**
      * Constructs and registers new default BlockEntity bound to this Block.
-     *
-     * @param blockEntityFactory Factory used to construct the BlockEntity.
-     * @return This Builder.
-     * @param <B> Type of BlockEntity.
      */
     public <B extends BlockEntity> BlockBuilder<O, T, P> defaultBlockEntity(BlockEntityFactory<B> blockEntityFactory)
     {
@@ -117,19 +102,12 @@ public final class BlockBuilder<O extends AbstractRegistrar<O>, T extends Block,
 
     /**
      * Returns new Builder constructing Item bound to this Block.
-     *
-     * @param itemFactory Factory used to construct the Item.
-     * @return New Builder constructing Item bound to this Block.
-     * @param <I> Type of Item.
      */
     public <I extends Item> ItemBuilder<O, I, BlockBuilder<O, T, P>> item(BlockItemFactory<I, T> itemFactory)
     {
         return registrar.item(self, registrationName(), properties -> itemFactory.create(getEntry(), properties)).defaultBlockItemModel().noLang().noRecipe().noAdvancement();
     }
 
-    /**
-     * @return New Builder constructing Item bound to this Block.
-     */
     public ItemBuilder<O, BlockItem, BlockBuilder<O, T, P>> item()
     {
         return item(BlockItem::new);
@@ -137,10 +115,6 @@ public final class BlockBuilder<O extends AbstractRegistrar<O>, T extends Block,
 
     /**
      * Constructs and registers new default Item bound to this Block.
-     *
-     * @param itemFactory Factory used to construct the Item.
-     * @return This Builder.
-     * @param <I> Type of Item.
      */
     public <I extends Item> BlockBuilder<O, T, P> defaultItem(BlockItemFactory<I, T> itemFactory)
     {
@@ -149,8 +123,6 @@ public final class BlockBuilder<O extends AbstractRegistrar<O>, T extends Block,
 
     /**
      * Constructs and registers new default Item bound to this Block.
-     *
-     * @return This Builder.
      */
     public BlockBuilder<O, T, P> defaultItem()
     {
@@ -159,9 +131,6 @@ public final class BlockBuilder<O extends AbstractRegistrar<O>, T extends Block,
 
     /**
      * Initial Block properties for this Block.
-     *
-     * @param initialProperties Initial Block properties.
-     * @return This Builder.
      */
     public BlockBuilder<O, T, P> initialProperties(Supplier<BlockBehaviour.Properties> initialProperties)
     {
@@ -171,9 +140,6 @@ public final class BlockBuilder<O extends AbstractRegistrar<O>, T extends Block,
 
     /**
      * Copy Initial Block properties from another Block.
-     *
-     * @param block Block to copy the Initial properties from.
-     * @return This Builder.
      */
     public BlockBuilder<O, T, P> copyInitialPropertiesFrom(Supplier<BlockBehaviour> block)
     {
@@ -182,9 +148,6 @@ public final class BlockBuilder<O extends AbstractRegistrar<O>, T extends Block,
 
     /**
      * Adds a new property modifier, used to modify the finalized Block properties.
-     *
-     * @param propertiesModifier Modifier used to modify the finalized Block properties.
-     * @return This Builder.
      */
     public BlockBuilder<O, T, P> properties(UnaryOperator<BlockBehaviour.Properties> propertiesModifier)
     {
@@ -194,9 +157,6 @@ public final class BlockBuilder<O extends AbstractRegistrar<O>, T extends Block,
 
     /**
      * Set the map color for this Block.
-     *
-     * @param mapColor Map color for this Block.
-     * @return This Builder.
      */
     public BlockBuilder<O, T, P> mapColor(DyeColor mapColor)
     {
@@ -205,9 +165,6 @@ public final class BlockBuilder<O extends AbstractRegistrar<O>, T extends Block,
 
     /**
      * Set the map color for this Block.
-     *
-     * @param mapColor Map color for this Block.
-     * @return This Builder.
      */
     public BlockBuilder<O, T, P> mapColor(MapColor mapColor)
     {
@@ -216,9 +173,6 @@ public final class BlockBuilder<O extends AbstractRegistrar<O>, T extends Block,
 
     /**
      * Set the map color for this Block.
-     *
-     * @param mapColor Map color for this Block.
-     * @return This Builder.
      */
     public BlockBuilder<O, T, P> mapColor(Function<BlockState, MapColor> mapColor)
     {
@@ -227,8 +181,6 @@ public final class BlockBuilder<O extends AbstractRegistrar<O>, T extends Block,
 
     /**
      * Mark this Block as having no collision.
-     *
-     * @return This Builder.
      */
     public BlockBuilder<O, T, P> noCollision()
     {
@@ -237,8 +189,6 @@ public final class BlockBuilder<O extends AbstractRegistrar<O>, T extends Block,
 
     /**
      * Mark this Block as not occluding other nearby Blocks.
-     *
-     * @return This Builder.
      */
     public BlockBuilder<O, T, P> noOcclusion()
     {
@@ -247,9 +197,6 @@ public final class BlockBuilder<O extends AbstractRegistrar<O>, T extends Block,
 
     /**
      * Set this Blocks friction/slipperiness.
-     *
-     * @param friction Friction for this Block.
-     * @return This Builder.
      */
     public BlockBuilder<O, T, P> friction(float friction)
     {
@@ -258,9 +205,6 @@ public final class BlockBuilder<O extends AbstractRegistrar<O>, T extends Block,
 
     /**
      * Set the speed factor for Entities walking on this Block.
-     *
-     * @param speedFactor Speed factor this Block.
-     * @return This Builder.
      */
     public BlockBuilder<O, T, P> speedFactor(float speedFactor)
     {
@@ -269,9 +213,6 @@ public final class BlockBuilder<O extends AbstractRegistrar<O>, T extends Block,
 
     /**
      * Set the jump scale for Entities jumping on this Block.
-     *
-     * @param jumpFactor Jump factor for this Block.
-     * @return This Builder.
      */
     public BlockBuilder<O, T, P> jumpFactor(float jumpFactor)
     {
@@ -280,9 +221,6 @@ public final class BlockBuilder<O extends AbstractRegistrar<O>, T extends Block,
 
     /**
      * Set the sound type for this Block.
-     *
-     * @param soundType Sound type for this Block.
-     * @return This Builder.
      */
     public BlockBuilder<O, T, P> sound(SoundType soundType)
     {
@@ -291,9 +229,6 @@ public final class BlockBuilder<O extends AbstractRegistrar<O>, T extends Block,
 
     /**
      * Set the light level of this Block.
-     *
-     * @param lightEmission Light level for this Block.
-     * @return This Builder.
      */
     public BlockBuilder<O, T, P> lightLevel(ToIntFunction<BlockState> lightEmission)
     {
@@ -302,9 +237,6 @@ public final class BlockBuilder<O extends AbstractRegistrar<O>, T extends Block,
 
     /**
      * Set the light level of this Block.
-     *
-     * @param lightEmission Light level for this Block.
-     * @return This Builder.
      */
     public BlockBuilder<O, T, P> lightLevel(int lightEmission)
     {
@@ -315,10 +247,6 @@ public final class BlockBuilder<O extends AbstractRegistrar<O>, T extends Block,
 
     /**
      * Set the strength of this Block.
-     *
-     * @param destroyTime How long it takes to destroy this Block.
-     * @param explosionResistance  Explosion resistance of this Block.
-     * @return This Builder.
      */
     public BlockBuilder<O, T, P> strength(float destroyTime, float explosionResistance)
     {
@@ -327,8 +255,6 @@ public final class BlockBuilder<O extends AbstractRegistrar<O>, T extends Block,
 
     /**
      * Mark this Block as breaking instantly.
-     *
-     * @return This Builder.
      */
     public BlockBuilder<O, T, P> instabreak()
     {
@@ -337,9 +263,6 @@ public final class BlockBuilder<O extends AbstractRegistrar<O>, T extends Block,
 
     /**
      * Set the strength of this Block.
-     *
-     * @param strength Strength of this block.
-     * @return This Builder.
      */
     public BlockBuilder<O, T, P> strength(float strength)
     {
@@ -348,8 +271,6 @@ public final class BlockBuilder<O extends AbstractRegistrar<O>, T extends Block,
 
     /**
      * Mark this Block as receiving random Block updates.
-     *
-     * @return This Builder.
      */
     public BlockBuilder<O, T, P> randomTicks()
     {
@@ -358,8 +279,6 @@ public final class BlockBuilder<O extends AbstractRegistrar<O>, T extends Block,
 
     /**
      * Mark this Block as having a dynamic hitbox.
-     *
-     * @return This Builder.
      */
     public BlockBuilder<O, T, P> dynamicShape()
     {
@@ -370,8 +289,6 @@ public final class BlockBuilder<O extends AbstractRegistrar<O>, T extends Block,
      * Mark this Block as having no LootTable.
      * <p>
      * Also clears the currently registered LootTable generator.
-     *
-     * @return This Builder.
      */
     public BlockBuilder<O, T, P> noLootTable()
     {
@@ -382,9 +299,6 @@ public final class BlockBuilder<O extends AbstractRegistrar<O>, T extends Block,
      * Mark this Block as using the LootTable of another Block.
      * <p>
      * Also clears the currently registered LootTable generator.
-     *
-     * @param block Block to inherit LootTable from.
-     * @return This Builder.
      */
     public BlockBuilder<O, T, P> dropsLike(Supplier<Block> block)
     {
@@ -393,8 +307,6 @@ public final class BlockBuilder<O extends AbstractRegistrar<O>, T extends Block,
 
     /**
      * Mark this Block as being ignited by Lava.
-     *
-     * @return This Builder.
      */
     public BlockBuilder<O, T, P> ignitedByLava()
     {
@@ -403,8 +315,6 @@ public final class BlockBuilder<O extends AbstractRegistrar<O>, T extends Block,
 
     /**
      * Mark this Block as being a Liquid.
-     *
-     * @return This Builder.
      */
     public BlockBuilder<O, T, P> liquid()
     {
@@ -413,8 +323,6 @@ public final class BlockBuilder<O extends AbstractRegistrar<O>, T extends Block,
 
     /**
      * Forces this Block to always be solid.
-     *
-     * @return This Builder.
      */
     public BlockBuilder<O, T, P> forceSolidOn()
     {
@@ -423,8 +331,6 @@ public final class BlockBuilder<O extends AbstractRegistrar<O>, T extends Block,
 
     /**
      * Forces this Block to never be solid.
-     *
-     * @return This Builder.
      */
     public BlockBuilder<O, T, P> forceSolidOff()
     {
@@ -433,9 +339,6 @@ public final class BlockBuilder<O extends AbstractRegistrar<O>, T extends Block,
 
     /**
      * Set the Piston PushReaction for this Block.
-     *
-     * @param pushReaction Piston PushReaction.
-     * @return This Builder.
      */
     public BlockBuilder<O, T, P> pushReaction(PushReaction pushReaction)
     {
@@ -444,8 +347,6 @@ public final class BlockBuilder<O extends AbstractRegistrar<O>, T extends Block,
 
     /**
      * Mark this Block as being air-like.
-     *
-     * @return This Builder.
      */
     public BlockBuilder<O, T, P> air()
     {
@@ -454,9 +355,6 @@ public final class BlockBuilder<O extends AbstractRegistrar<O>, T extends Block,
 
     /**
      * Set predicate used when attempting to spawn an Entity on this Block.
-     *
-     * @param predicate Entity spawn predicate.
-     * @return This Builder.
      */
     public BlockBuilder<O, T, P> isValidSpawn(BlockBehaviour.StateArgumentPredicate<EntityType<?>> predicate)
     {
@@ -465,9 +363,6 @@ public final class BlockBuilder<O extends AbstractRegistrar<O>, T extends Block,
 
     /**
      * Set predicate used when checking if this Block should conduct a Redstone signal or not.
-     *
-     * @param predicate Redstone conductor predicate.
-     * @return This Builder.
      */
     public BlockBuilder<O, T, P> isRedstoneConductor(BlockBehaviour.StatePredicate predicate)
     {
@@ -476,9 +371,6 @@ public final class BlockBuilder<O extends AbstractRegistrar<O>, T extends Block,
 
     /**
      * Set predicate used when checking if this Block is suffocating.
-     *
-     * @param predicate Entity suffocation predicate.
-     * @return This Builder.
      */
     public BlockBuilder<O, T, P> isSuffocating(BlockBehaviour.StatePredicate predicate)
     {
@@ -487,9 +379,6 @@ public final class BlockBuilder<O extends AbstractRegistrar<O>, T extends Block,
 
     /**
      * Set predicate used when checking if this Block should block Players view.
-     *
-     * @param predicate Player view blocking predicate.
-     * @return This Builder.
      */
     public BlockBuilder<O, T, P> isViewBlocking(BlockBehaviour.StatePredicate predicate)
     {
@@ -498,9 +387,6 @@ public final class BlockBuilder<O extends AbstractRegistrar<O>, T extends Block,
 
     /**
      * Set predicate used when checking if this Block should be post-processed.
-     *
-     * @param predicate PostProcess predicate.
-     * @return This Builder.
      */
     public BlockBuilder<O, T, P> hasPostProcess(BlockBehaviour.StatePredicate predicate)
     {
@@ -509,9 +395,6 @@ public final class BlockBuilder<O extends AbstractRegistrar<O>, T extends Block,
 
     /**
      * Set predicate used when checking if this Block should be rendered with emissive lighting.
-     *
-     * @param predicate Emissive lighting predicate.
-     * @return This Builder.
      */
     public BlockBuilder<O, T, P> emissiveRendering(BlockBehaviour.StatePredicate predicate)
     {
@@ -520,8 +403,6 @@ public final class BlockBuilder<O extends AbstractRegistrar<O>, T extends Block,
 
     /**
      * Mark this Block as requiring the correct Tool for LootTable drops.
-     *
-     * @return This Builder.
      */
     public BlockBuilder<O, T, P> requiresCorrectToolForDrops()
     {
@@ -530,9 +411,6 @@ public final class BlockBuilder<O extends AbstractRegistrar<O>, T extends Block,
 
     /**
      * Set how long it takes to harvest this Block.
-     *
-     * @param destroyTime Destroy time for this Block.
-     * @return This Builder.
      */
     public BlockBuilder<O, T, P> destroyTime(float destroyTime)
     {
@@ -541,9 +419,6 @@ public final class BlockBuilder<O extends AbstractRegistrar<O>, T extends Block,
 
     /**
      * Set the explosion resistance for this Block.
-     *
-     * @param explosionResistance Explosion resistance for this Block.
-     * @return This Builder.
      */
     public BlockBuilder<O, T, P> explosionResistance(float explosionResistance)
     {
@@ -552,9 +427,6 @@ public final class BlockBuilder<O extends AbstractRegistrar<O>, T extends Block,
 
     /**
      * Set the type of offsets applied to this Blocks model when being rendered.
-     *
-     * @param offsetType Offset type for this Block.
-     * @return This Builder.
      */
     public BlockBuilder<O, T, P> offsetType(BlockBehaviour.OffsetType offsetType)
     {
@@ -563,8 +435,6 @@ public final class BlockBuilder<O extends AbstractRegistrar<O>, T extends Block,
 
     /**
      * Mark this Block as not spawning any terrain particles when being harvested.
-     *
-     * @return This Builder.
      */
     public BlockBuilder<O, T, P> noTerrainParticles()
     {
@@ -573,9 +443,6 @@ public final class BlockBuilder<O extends AbstractRegistrar<O>, T extends Block,
 
     /**
      * Set the NoteBlock Instrument type for this Block.
-     *
-     * @param instrument NoteBlock Instrument type.
-     * @return This Builder.
      */
     public BlockBuilder<O, T, P> instrument(NoteBlockInstrument instrument)
     {
@@ -584,8 +451,6 @@ public final class BlockBuilder<O extends AbstractRegistrar<O>, T extends Block,
 
     /**
      * Mark this Block as being replaceable by other Blocks.
-     *
-     * @return This Builder.
      */
     public BlockBuilder<O, T, P> replaceable()
     {
@@ -600,9 +465,6 @@ public final class BlockBuilder<O extends AbstractRegistrar<O>, T extends Block,
 
     /**
      * Set the BlockState generator for this Block.
-     *
-     * @param listener Generator listener.
-     * @return This Builder.
      */
     public BlockBuilder<O, T, P> blockState(BiFunction<ProviderLookup, BlockEntry<T>, BlockStateGenerator> listener)
     {
@@ -611,9 +473,6 @@ public final class BlockBuilder<O extends AbstractRegistrar<O>, T extends Block,
 
     /**
      * Set the Default BlockState generator for this Block.
-     *
-     * @param modelFactory Factory used to lookup desired Block Model.
-     * @return This Builder.
      */
     public BlockBuilder<O, T, P> defaultBlockState(TriFunction<ModelProvider, ProviderLookup, BlockEntry<T>, ModelBuilder> modelFactory)
     {
@@ -627,8 +486,6 @@ public final class BlockBuilder<O extends AbstractRegistrar<O>, T extends Block,
 
     /**
      * Set the Default BlockState generator for this Block.
-     *
-     * @return This Builder.
      */
     public BlockBuilder<O, T, P> defaultBlockState()
     {
@@ -639,10 +496,7 @@ public final class BlockBuilder<O extends AbstractRegistrar<O>, T extends Block,
     }
 
     /**
-     * Resister a set of Tags for this Block.
-     *
-     * @param tags Tags to be set.
-     * @return This Builder.
+     * Register a set of Tags for this Block.
      */
     @SafeVarargs
     public final BlockBuilder<O, T, P> tag(TagKey<Block>... tags)
@@ -652,9 +506,6 @@ public final class BlockBuilder<O extends AbstractRegistrar<O>, T extends Block,
 
     /**
      * Set the Tag generator for this Block.
-     *
-     * @param listener Generator listener.
-     * @return This Builder.
      */
     public BlockBuilder<O, T, P> tag(RegistryProviderListener<TagsProvider<Block>, T, BlockEntry<T>> listener)
     {
@@ -663,8 +514,6 @@ public final class BlockBuilder<O extends AbstractRegistrar<O>, T extends Block,
 
     /**
      * Clears the currently registered Tag generator.
-     *
-     * @return This Builder.
      */
     public BlockBuilder<O, T, P> noTags()
     {
@@ -673,9 +522,6 @@ public final class BlockBuilder<O extends AbstractRegistrar<O>, T extends Block,
 
     /**
      * Set the Recipe generator for this Block.
-     *
-     * @param listener Generator listener.
-     * @return This Builder.
      */
     public BlockBuilder<O, T, P> recipe(RegistryProviderListener<RecipeProvider, T, BlockEntry<T>> listener)
     {
@@ -684,8 +530,6 @@ public final class BlockBuilder<O extends AbstractRegistrar<O>, T extends Block,
 
     /**
      * Clears the currently registered Recipe generator.
-     *
-     * @return This Builder.
      */
     public BlockBuilder<O, T, P> noRecipe()
     {
@@ -693,14 +537,7 @@ public final class BlockBuilder<O extends AbstractRegistrar<O>, T extends Block,
     }
 
     /**
-     * Clears the currently registered Advancement generator.
-     *
-     * @return This Builder.
-     */
-    /**
      * No-op since 1.21.1: advancement generation is no longer part of the internal data generation framework.
-     *
-     * @return This Builder.
      */
     public BlockBuilder<O, T, P> noAdvancement()
     {
@@ -709,9 +546,6 @@ public final class BlockBuilder<O extends AbstractRegistrar<O>, T extends Block,
 
     /**
      * Set the LootTable generator for this Block.
-     *
-     * @param listener Generator listener.
-     * @return This Builder.
      */
     public BlockBuilder<O, T, P> lootTable(BiConsumer<BlockLootProvider, BlockEntry<T>> listener)
     {
@@ -720,8 +554,6 @@ public final class BlockBuilder<O extends AbstractRegistrar<O>, T extends Block,
 
     /**
      * Set the Default LootTable generator for this Block.
-     *
-     * @return This Builder.
      */
     public BlockBuilder<O, T, P> defaultLootTable()
     {
@@ -730,8 +562,6 @@ public final class BlockBuilder<O extends AbstractRegistrar<O>, T extends Block,
 
     /**
      * Clears the currently registered LootTable generator.
-     *
-     * @return This Builder.
      */
     public BlockBuilder<O, T, P> clearLootTable()
     {

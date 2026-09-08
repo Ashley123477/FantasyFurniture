@@ -11,11 +11,7 @@ import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.BlockCom
 import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.types.BlockComponentTypes;
 import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.types.DyeColorBlockComponent;
 import xyz.apex.minecraft.fantasyfurniture.common.block.component.BedComponent;
-/**
- * Royal bed single: two blocks long (model frame, root at the foot end, the clicked cell).
- * The model presents the foot end at the model origin and the pillow at the far (head) end,
- * so the far member (multi-block index 1) is the head, away from the placing player. Dyeable.
- */
+// 1x2 bed (model frame, root at the foot end, the clicked cell); head is the far end. Dyeable.
 public final class RoyalBedSingleBlock extends BaseBlockComponentHolder
 {
     public RoyalBedSingleBlock(Properties properties)

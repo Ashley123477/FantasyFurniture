@@ -12,9 +12,6 @@ import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.types.Bl
 import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.types.DyeColorBlockComponent;
 import xyz.apex.minecraft.fantasyfurniture.common.block.component.FaceAttachingComponent;
 import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.types.HorizontalFacingBlockComponent;
-/**
- * Royal wall light: attached to a wall face, emitting light level 14. Like the legacy royal wall light it spawns smoke and flame particles above the fixture.
- */
 public final class RoyalWallLightBlock extends BaseBlockComponentHolder
 {
     public RoyalWallLightBlock(Properties properties)
@@ -48,8 +45,8 @@ public final class RoyalWallLightBlock extends BaseBlockComponentHolder
         if(blockState.getValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.WATERLOGGED))
             return;
 
-        // Legacy royal wall light: .25 above the block center, .3 forward from the wall
-        // (opposite of the facing), with a .15 side offset on either candle.
+        // Particles .25 above the block center, .3 forward from the wall (opposite of the facing),
+        // with a .15 side offset on either candle.
         var x = pos.getX() + .5D;
         var y = pos.getY() + .75D;
         var z = pos.getZ() + .5D;

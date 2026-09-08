@@ -17,10 +17,7 @@ import xyz.apex.minecraft.fantasyfurniture.internal.lib.multiblock.MultiBlockCom
 import xyz.apex.minecraft.fantasyfurniture.common.block.SeatBlock;
 import xyz.apex.minecraft.fantasyfurniture.common.block.component.SeatComponent;
 
-/**
- * Two-block-tall chair (the pattern root is the bottom block and renders the
- * full model; the top block is invisible).
- */
+// Two-tall chair: root renders the full model, top block is invisible.
 public final class BoneChairBlock extends BaseBlockComponentHolder implements SeatBlock
 {
     public static final VoxelShape SHAPE = VoxelShapeHelper.combine(

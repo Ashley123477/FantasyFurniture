@@ -12,9 +12,6 @@ import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.types.Bl
 import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.types.DyeColorBlockComponent;
 import xyz.apex.minecraft.fantasyfurniture.common.block.component.SeatComponent;
 import xyz.apex.minecraft.fantasyfurniture.common.block.SeatBlock;
-/**
- * Royal chair. Dyeable (the legacy set dyed the chair origin only; the modern chair is a single block, so the whole block is dyed).
- */
 public final class RoyalChairBlock extends BaseBlockComponentHolder implements SeatBlock
 {
     public RoyalChairBlock(Properties properties)

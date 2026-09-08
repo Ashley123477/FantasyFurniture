@@ -10,12 +10,8 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 
-/**
- * Royal crown: the historical dyeable block item, also wearable in the head
- * slot. Keeping this as a block item is significant: vanilla's custom-head
- * layer renders non-armor head equipment through the normal item-model
- * pipeline and therefore honors the crown model's head transform and tints.
- */
+// Dyeable block item, also wearable in the head slot. Must stay a block item: the custom-head layer
+// renders non-armor head equipment through the item-model pipeline, honoring the head transform and tints.
 public final class RoyalCrownItem extends RoyalDyedBlockItem implements Equipable
 {
     public RoyalCrownItem(Block block, Item.Properties properties)

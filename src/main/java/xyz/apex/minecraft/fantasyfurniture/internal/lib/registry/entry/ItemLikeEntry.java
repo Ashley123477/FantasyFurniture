@@ -7,8 +7,6 @@ import org.jetbrains.annotations.ApiStatus;
 
 /**
  * Base interface for all Item-like Registry Entries.
- *
- * @param <T> Type of Entry.
  */
 public interface ItemLikeEntry<T extends ItemLike> extends RegistryEntry<T>, ItemLike
 {
