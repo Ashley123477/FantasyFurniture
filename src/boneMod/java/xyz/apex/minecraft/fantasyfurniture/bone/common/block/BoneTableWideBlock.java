@@ -11,10 +11,7 @@ import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.BlockCom
 import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.types.BlockComponentTypes;
 import xyz.apex.minecraft.fantasyfurniture.internal.lib.helper.VoxelShapeHelper;
 
-/**
- * Two-block-wide table (the pattern root is the +x half of the drawn model, the
- * second block extends to -x in the model frame).
- */
+// Two-wide table (model frame, second block extends to -x).
 public final class BoneTableWideBlock extends BaseBlockComponentHolder
 {
     public static final VoxelShape SHAPE = VoxelShapeHelper.combine(

@@ -55,20 +55,15 @@ public interface DunmerFurnitureSet
 
     WoodType WOOD_TYPE = FurnitureSets.woodType(REGISTRAR, builder -> builder.copyFrom(WoodType.OAK));
 
-    // Opt-in model frame multiblock conventions (see MultiBlockType#isModelFrame): the
-    // canonical pattern frame is the model geometry as drawn, i.e. the geometry and
-    // blockstate rotation used for FACING = NORTH (no rotation). Positions are expressed
-    // in that model frame, with the pattern root at the origin (negative offsets allowed).
+    // Model frame multiblocks: positions are in the model frame (FACING = NORTH, no rotation),
+    // root at the origin (negative offsets allowed).
     MultiBlockType MB_2TALL = MultiBlockType.builder().renderAtOriginOnly().modelFrame().withPositions(new BlockPos(0, 0, 0), new BlockPos(0, 1, 0)).build();
     MultiBlockType MB_2WIDE = MultiBlockType.builder().renderAtOriginOnly().modelFrame().withPositions(new BlockPos(0, 0, 0), new BlockPos(-1, 0, 0)).build();
     MultiBlockType MB_2x2 = MultiBlockType.builder().renderAtOriginOnly().modelFrame().withPositions(new BlockPos(0, 0, 0), new BlockPos(-1, 0, 0), new BlockPos(0, 0, 1), new BlockPos(-1, 0, 1)).build();
-    // Two wide by two tall by one deep (wardrobe bottom): root, west, above root, above west.
     MultiBlockType MB_2x2x1 = MultiBlockType.builder().renderAtOriginOnly().modelFrame().withPositions(new BlockPos(0, 0, 0), new BlockPos(-1, 0, 0), new BlockPos(0, 1, 0), new BlockPos(-1, 1, 0)).build();
     MultiBlockType MB_BED_SINGLE = MultiBlockType.builder().renderAtOriginOnly().modelFrame().withPositions(new BlockPos(0, 0, 0), new BlockPos(0, 0, 1)).build();
     MultiBlockType MB_BED_DOUBLE = MultiBlockType.builder().renderAtOriginOnly().modelFrame().withPositions(new BlockPos(0, 0, 0), new BlockPos(-1, 0, 0), new BlockPos(0, 0, 1), new BlockPos(-1, 0, 1)).build();
 
-    // Historical station crafting materials: the legacy furniture station accepted any
-    // planks plus any stone crafting material for all furniture sets.
     Ingredient PLANKS_MATERIAL = Ingredient.of(
             Blocks.OAK_PLANKS.asItem(), Blocks.SPRUCE_PLANKS.asItem(), Blocks.BIRCH_PLANKS.asItem(), Blocks.JUNGLE_PLANKS.asItem(),
             Blocks.ACACIA_PLANKS.asItem(), Blocks.DARK_OAK_PLANKS.asItem(), Blocks.MANGROVE_PLANKS.asItem(), Blocks.CHERRY_PLANKS.asItem()
@@ -96,8 +91,7 @@ public interface DunmerFurnitureSet
     BlockEntry<DunmerBookshelfBlock> BOOKSHELF = FurnitureSets.bookshelf(REGISTRAR, WOOD_TYPE, DunmerBookshelfBlock::new).lang("en_us", "Dunmer Bookshelf").recipe(DunmerFurnitureSet::dunmerFurnitureStationRecipe).register();
     BlockEntry<DunmerChestBlock> CHEST = FurnitureSets.chest(REGISTRAR, WOOD_TYPE, DunmerChestBlock::new).lang("en_us", "Dunmer Chest").recipe(DunmerFurnitureSet::dunmerFurnitureStationRecipe).register();
     BlockEntry<DunmerDresserBlock> DRESSER = FurnitureSets.dresser(REGISTRAR, WOOD_TYPE, DunmerDresserBlock::new).lang("en_us", "Dunmer Dresser").recipe(DunmerFurnitureSet::dunmerFurnitureStationRecipe).register();
-    // The upstream generated wardrobe wrappers used cutout; transparent shelf edges
-    // share planes with the wall panels and must not write depth there.
+    // Wardrobe renders cutout: transparent shelf edges share planes with the wall panels and must not write depth there.
     BlockEntry<DunmerWardrobeBottomBlock> WARDROBE_BOTTOM = FurnitureSets.wardrobeBottom(REGISTRAR, WOOD_TYPE, DunmerWardrobeBottomBlock::new).lang("en_us", "Dunmer Wardrobe Bottom").recipe(DunmerFurnitureSet::dunmerFurnitureStationRecipe).renderType(() -> RenderType::cutout).register();
     BlockEntry<DunmerWardrobeTopBlock> WARDROBE_TOP = FurnitureSets.wardrobeTop(REGISTRAR, WOOD_TYPE, DunmerWardrobeTopBlock::new).lang("en_us", "Dunmer Wardrobe Top").recipe(DunmerFurnitureSet::dunmerFurnitureStationRecipe).renderType(() -> RenderType::cutout).register();
     BlockEntry<DunmerBedSingleBlock> BED_SINGLE = FurnitureSets.bedSingle(REGISTRAR, WOOD_TYPE, DunmerBedSingleBlock::new, "", FurnitureSets.bedItemDisplay(false)).lang("en_us", "Dunmer Bed Single").recipe(DunmerFurnitureSet::dunmerFurnitureStationRecipe).register();
@@ -117,15 +111,12 @@ public interface DunmerFurnitureSet
             .renderType(() -> RenderType::cutout)
             .register();
 
-    // Block entities: shared common implementations, registered against this set's blocks.
     BlockEntityEntry<SmallContainerBlockEntity> SMALL_CONTAINER_BLOCK_ENTITY = FurnitureSets.smallContainer(REGISTRAR, DRAWER, LOCKBOX, DESK_LEFT, DESK_RIGHT).lang("en_us", "Dunmer Small Container").register();
     BlockEntityEntry<MediumContainerBlockEntity> MEDIUM_CONTAINER_BLOCK_ENTITY = FurnitureSets.mediumContainer(REGISTRAR, DRESSER, COUNTER).lang("en_us", "Dunmer Medium Container").register();
     BlockEntityEntry<LargeContainerBlockEntity> LARGE_CONTAINER_BLOCK_ENTITY = FurnitureSets.largeContainer(REGISTRAR, CHEST, WARDROBE_BOTTOM).lang("en_us", "Dunmer Large Container").register();
     BlockEntityEntry<BookshelfBlockEntity> BOOKSHELF_BLOCK_ENTITY = REGISTRAR.object("bookshelf").blockEntity(BookshelfBlockEntity::new).validBlocks(BOOKSHELF).lang("en_us", "Dunmer Bookshelf").register();
     BlockEntityEntry<DunmerCookingSpitBlockEntity> COOKING_SPIT_BLOCK_ENTITY = REGISTRAR.object("cooking_spit").blockEntity(DunmerCookingSpitBlockEntity::new).validBlocks(COOKING_SPIT).lang("en_us", "Dunmer Cooking Spit").register();
 
-    // Dedicated creative tab, mirroring the Nordic and Bone sets: populated from all of
-    // this set's bound items via the registrar enumeration.
     RegistryEntry<CreativeModeTab> CREATIVE_MODE_TAB = FurnitureSets.creativeModeTab(REGISTRAR, "Dunmer Furniture-Set", () -> BED_SINGLE::asStack);
 
     default void bootstrap()

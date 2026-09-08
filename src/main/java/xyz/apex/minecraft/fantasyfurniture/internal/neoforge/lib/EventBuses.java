@@ -12,11 +12,10 @@ import java.util.Map;
 import java.util.function.Consumer;
 
 /**
- * Simple handler to maintain and keep track of mod event buses.
+ * Tracks mod event buses by owner id.
  * <p>
- * Call {@link #register(String, IEventBus)} from your mods entry point.
- * <p>
- * NeoForge mods can make use of the shortcut method {@link #registerForJavaFML()}.
+ * Call {@link #register(String, IEventBus)} from a mod entry point, or
+ * {@link #registerForJavaFML()} for the active NeoForge mod.
  */
 public final class EventBuses
 {
@@ -25,10 +24,6 @@ public final class EventBuses
 
     /**
      * Registers and returns the given mod bus.
-     *
-     * @param ownerId Owner id to bind event bus to.
-     * @param modBus  Event bus to bind to owner id.
-     * @return Mod event bus.
      */
     public static IEventBus register(String ownerId, IEventBus modBus)
     {
@@ -43,7 +38,6 @@ public final class EventBuses
     /**
      * Registers and returns mod event bus for currently active NeoForge mod.
      *
-     * @return NeoForge event bus.
      * @see #register(String, IEventBus)
      */
     public static IEventBus registerForJavaFML()
@@ -52,12 +46,8 @@ public final class EventBuses
     }
 
     /**
-     * Registers listener to be invoked when event bus for the given owner id is registered.
-     * <p>
-     * Listener will immeditaly be invoked if event bus has already been registered.
-     *
-     * @param ownerId  Owner id of mod event bus.
-     * @param listener Listener to be invoked.
+     * Registers a listener to be invoked when the event bus for the given owner id is registered.
+     * Invoked immediately if the event bus is already registered.
      */
     public static void addListener(String ownerId, Consumer<IEventBus> listener)
     {

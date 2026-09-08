@@ -11,9 +11,6 @@ import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.BlockCom
 import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.types.BlockComponentTypes;
 import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.types.DyeColorBlockComponent;
 import xyz.apex.minecraft.fantasyfurniture.common.block.component.FaceAttachingComponent;
-/**
- * Royal wall mirror (small): a single tall mirror attached to a wall. Dyeable.
- */
 public final class RoyalWallMirrorSmallBlock extends BaseBlockComponentHolder
 {
     public RoyalWallMirrorSmallBlock(Properties properties)

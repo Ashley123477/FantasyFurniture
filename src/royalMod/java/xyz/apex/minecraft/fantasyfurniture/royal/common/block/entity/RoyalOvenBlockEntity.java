@@ -12,10 +12,7 @@ import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.entity.B
 import xyz.apex.minecraft.fantasyfurniture.common.block.entity.FurnaceBlockEntity;
 import xyz.apex.minecraft.fantasyfurniture.common.block.entity.component.FurnaceBlockEntityComponent;
 
-/**
- * Royal oven: cooks like the legacy royal oven — smoking recipe with standard
- * fuel burn times (unlike the bone oven, which burns fuel twice as fast).
- */
+// Smoking recipe, standard fuel burn times (unlike the bone oven, which burns fuel twice as fast).
 public final class RoyalOvenBlockEntity extends FurnaceBlockEntity
 {
     public RoyalOvenBlockEntity(BlockEntityType<? extends BaseBlockEntityComponentHolder> blockEntityType, BlockPos pos, BlockState blockState)

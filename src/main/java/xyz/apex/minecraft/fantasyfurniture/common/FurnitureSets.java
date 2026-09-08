@@ -117,16 +117,8 @@ public interface FurnitureSets
     }
 
     /**
-     * Dyeable wool: two-layer block model (plain frame texture plus a white tint mask on
-     * tint-index faces), mirroring the legacy dyeable wool presentation.
-     * <p>
-     * The cutout layer of the placed block is set through the block render-type hook
-     * (see {@link #renderType(Supplier)}), deliberately not via a top-level
-     * {@code render_type} in the block model: item models that inherit such a declaration
-     * from their block-model parent render their icon through the block layer and present
-     * as a flat face. The plain item model (parent = this block model, like every other
-     * block item here) then follows the standard block-item presentation: a 3D isometric
-     * cube in the GUI and hand.
+     * Dyeable wool uses a base texture with a tint mask.
+     * Render type is configured on the block to avoid affecting inherited item models.
      */
     static <R extends AbstractRegistrar<R>, B extends Block> BlockBuilder<R, B, R> woolDyeable(R registrar, BlockFactory<B> blockFactory, String family)
     {
@@ -172,12 +164,8 @@ public interface FurnitureSets
         return carpetDyeable(registrar, blockFactory, wool, "");
     }
 
-    /**
-     * Dyeable carpet: the standard carpet geometry (parenting {@code minecraft:block/carpet})
-     * with an added white tint-mask layer on tint-index faces, cutout rendering, mirroring the
-     * legacy dyeable carpet presentation. The tint layer reuses the set's wool frame/tint
-     * textures, like the plain carpet builder.
-     */
+    // Dyeable carpet: standard geometry plus a white tint-mask layer on tint-index faces, reusing the set's
+    // wool frame/tint textures. Base layer rebuilt locally (child elements replace the parent's own elements).
     static <R extends AbstractRegistrar<R>, B extends CarpetBlock> BlockBuilder<R, B, R> carpetDyeable(R registrar, BlockFactory<B> blockFactory, BlockEntry<? extends Block> wool, String family)
     {
         return registrar
@@ -191,9 +179,7 @@ public interface FurnitureSets
                                 .carpet(entry.value(), models.getTexturePath(wool.value()))
                                 .texture("tint_wool", models.getTexturePath(wool.value(), "_tint"))
                                 .renderType(ResourceLocation.parse("cutout"))
-                                // Base layer: the un-tinted frame/trim texture. Child elements
-                                // replace the parent carpet's own elements, so the base must be
-                                // rebuilt here or the outer gold trim would vanish.
+                                // Base layer: un-tinted frame texture (child elements replace the parent's own elements).
                                 .element()
                                         .from(0F, 0F, 0F)
                                         .to(16F, 1F, 16F)
@@ -225,11 +211,6 @@ public interface FurnitureSets
         ;
     }
 
-    /**
-     * Builds the registration name for an object of the given furniture family. An empty
-     * family produces the plain name, a non-empty family produces a nested
-     * {@code family/name} path (see {@link net.minecraft.resources.ResourceLocation}).
-     */
     private static String objectName(String family, String name)
     {
         return family == null || family.isEmpty() ? name : family + "/" + name;
@@ -275,8 +256,6 @@ public interface FurnitureSets
 
     static <R extends AbstractRegistrar<R>, B extends Block> BlockBuilder<R, B, R> floorLightMulti(R registrar, WoodType woodType, BlockFactory<B> blockFactory, String family)
     {
-        // A floor light that occupies two vertical blocks (the block class registers the
-        // multi-block component) and rotates with horizontal facing, like the wall light.
         return registrar
                 .object(objectName(family, "floor_light"))
                 .block(blockFactory)
@@ -413,7 +392,7 @@ public interface FurnitureSets
 
     static <R extends AbstractRegistrar<R>, B extends Block> BlockBuilder<R, B, R> skull(R registrar, WoodType woodType, BlockFactory<B> blockFactory, String family)
     {
-        // Skull-shaped seat block, behaviourally identical to a cushion.
+        // Skull-shaped seat, behaviourally identical to a cushion.
         return registrar
                 .object(objectName(family, "skull"))
                 .block(blockFactory)
@@ -453,10 +432,8 @@ public interface FurnitureSets
                 )
                 .tag(BlockTags.MINEABLE_WITH_AXE);
 
-        // The block model geometry is a wall-mounted flat panel (z = 14..16), so its geometric
-        // centre is offset in Z and the inventory icon renders off-centre. The item model
-        // inherits the parent display transforms per context, so only the GUI transform is
-        // overridden here to add the correction translation; all other contexts are unchanged.
+        // The block model is a wall-mounted flat panel (z = 14..16), so its icon renders off-centre; the
+        // item model overrides only the GUI transform to add the correction translation.
         builder.item(BlockItem::new)
                .model((provider, lookup, entry) ->
                {
@@ -805,9 +782,8 @@ public interface FurnitureSets
         var builder = registrar
                 .object(objectName(family, "bed_single"))
                 .block(blockFactory)
-                // bed blocks have .mapColor() check the BedBlock.PART property which our blocks do not have
-                // .copyInitialPropertiesFrom(() -> Blocks.RED_BED)
-                // bed properties without .mapColor()
+                // Bed's mapColor() checks the BedBlock.PART property our blocks do not have, so bed
+                // properties are defined manually instead of copying from RED_BED.
                 .initialProperties(() -> BlockBehaviour.Properties
                         .of()
                         .strength(.2F)
@@ -854,9 +830,8 @@ public interface FurnitureSets
         var builder = registrar
                 .object(objectName(family, "bed_double"))
                 .block(blockFactory)
-                // bed blocks have .mapColor() check the BedBlock.PART property which our blocks do not have
-                // .copyInitialPropertiesFrom(() -> Blocks.RED_BED)
-                // bed properties without .mapColor()
+                // Bed's mapColor() checks the BedBlock.PART property our blocks do not have, so bed
+                // properties are defined manually instead of copying from RED_BED.
                 .initialProperties(() -> BlockBehaviour.Properties
                         .of()
                         .strength(.2F)
@@ -888,15 +863,6 @@ public interface FurnitureSets
         return builder.onRegisterAfter(Registries.POINT_OF_INTEREST_TYPE, block -> registerHomePoiBlock(block, BedComponent::isBedHead));
     }
 
-    /**
-     * Item-level GUI display transform override for bed item models (Dunmer and Royal). The
-     * block models of those packs were flipped 180 degrees in Z relative to the legacy models
-     * whose display calibrations they still carry (gui y = 45 degrees), which left the
-     * inventory icons rotated 180 degrees, unlike the other packs (e.g. Nordic, whose gui
-     * calibration is the same rotation plus 180 degrees). The item model therefore overrides
-     * the GUI display context only, keeping every other display context inherited from the
-     * block model and leaving world rendering untouched.
-     */
     static UnaryOperator<ModelBuilder> bedItemDisplay(boolean isDouble)
     {
         return builder -> builder
@@ -980,7 +946,6 @@ public interface FurnitureSets
                 .block(blockFactory)
                 .copyInitialPropertiesFrom(() -> Blocks.OAK_PLANKS)
                 .sound(woodType.soundType())
-                // Historical light emission: 14, only while not waterlogged.
                 .lightLevel(blockState -> !blockState.getOptionalValue(BlockStateProperties.WATERLOGGED).orElse(false) ? 14 : 0)
                 .noOcclusion()
                 .blockState((lookup, entry) -> MultiVariantBuilder.builder(entry.value(), Variant.variant().model(ModelLocationUtils.getModelLocation(entry.value()))))
@@ -1220,9 +1185,8 @@ public interface FurnitureSets
         ;
     }
 
-    // Beds are registered to the HOME poi type through NeoForge's ExtendPoiTypesEvent,
-    // which fires once after the registry phase. The blocks are recorded here and
-    // drained by the event listener (see FantasyFurnitureImpl).
+    // Beds are wired into the HOME poi type via ExtendPoiTypesEvent (fires once after the registry phase);
+    // the listener in FantasyFurnitureImpl drains the blocks recorded here.
     static final List<Block> HOME_POI_BLOCKS = Collections.synchronizedList(new ArrayList<>());
 
     static void registerHomePoiBlock(Block block, Predicate<BlockState> validBlockState)
@@ -1230,9 +1194,6 @@ public interface FurnitureSets
         HOME_POI_BLOCKS.add(block);
     }
 
-    /**
-     * Takes (and clears) the pending HOME poi blocks, resolving each to its valid block states.
-     */
     public static Set<BlockState> takeHomePoiBlockStates()
     {
         var states = HOME_POI_BLOCKS.stream()

@@ -11,9 +11,6 @@ import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.BlockCom
 import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.types.BlockComponentTypes;
 import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.types.DyeColorBlockComponent;
 
-/**
- * Royal bookshelf: two blocks wide and two tall (model frame); holds books and scrolls. Dyeable.
- */
 public final class RoyalBookshelfBlock extends BaseBlockComponentHolder
 {
     public RoyalBookshelfBlock(Properties properties)

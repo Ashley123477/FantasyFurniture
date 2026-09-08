@@ -11,11 +11,7 @@ import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.BlockCom
 import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.types.BlockComponentTypes;
 import xyz.apex.minecraft.fantasyfurniture.internal.lib.helper.VoxelShapeHelper;
 
-/**
- * Wardrobe top: a decorative piece stacked on the wardrobe bottom, two wide by
- * one tall by one deep (model frame: the pattern root is the +x corner, with the
- * west member beside it). The shape is the exact historical Bone top geometry.
- */
+// Wardrobe top: 2-wide piece above the wardrobe bottom (model frame, root at the +x corner).
 public final class BoneWardrobeTopBlock extends BaseBlockComponentHolder
 {
     public static final VoxelShape SHAPE = VoxelShapeHelper.combine(

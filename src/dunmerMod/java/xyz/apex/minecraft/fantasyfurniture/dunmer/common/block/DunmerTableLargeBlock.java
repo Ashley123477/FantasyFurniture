@@ -10,9 +10,7 @@ import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.BaseBloc
 import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.BlockComponentRegistrar;
 import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.types.BlockComponentTypes;
 
-/**
- * Two-by-two table (the pattern root is the +x/-z corner of the drawn model).
- */
+// Two-by-two table (model frame, root at the +x/-z corner).
 public final class DunmerTableLargeBlock extends BaseBlockComponentHolder
 {
     public DunmerTableLargeBlock(Properties properties)

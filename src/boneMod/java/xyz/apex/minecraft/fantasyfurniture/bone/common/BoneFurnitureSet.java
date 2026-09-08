@@ -86,33 +86,23 @@ public interface BoneFurnitureSet
 
     WoodType WOOD_TYPE = FurnitureSets.woodType(REGISTRAR, builder -> builder.copyFrom(WoodType.OAK));
 
-    // Opt-in model frame multiblock conventions (see MultiBlockType#isModelFrame): the
-    // canonical pattern frame is the model geometry as drawn, i.e. the geometry and
-    // blockstate rotation used for FACING = NORTH (no rotation). Positions are expressed
-    // in that model frame, with the pattern root at the origin (negative offsets allowed).
-    // The existing Nordic patterns (pattern frame) remain untouched.
+    // Model frame multiblocks: positions are in the model frame (FACING = NORTH, no rotation),
+    // root at the origin (negative offsets allowed).
     MultiBlockType MB_2TALL = MultiBlockType.builder().renderAtOriginOnly().modelFrame().withPositions(new BlockPos(0, 0, 0), new BlockPos(0, 1, 0)).build();
     MultiBlockType MB_2WIDE = MultiBlockType.builder().renderAtOriginOnly().modelFrame().withPositions(new BlockPos(0, 0, 0), new BlockPos(-1, 0, 0)).build();
     MultiBlockType MB_2x2 = MultiBlockType.builder().renderAtOriginOnly().modelFrame().withPositions(new BlockPos(0, 0, 0), new BlockPos(-1, 0, 0), new BlockPos(0, 0, 1), new BlockPos(-1, 0, 1)).build();
-    // Two wide by two tall by one deep (wardrobe bottom): root, west, above root, above west.
     MultiBlockType MB_2x2x1 = MultiBlockType.builder().renderAtOriginOnly().modelFrame().withPositions(new BlockPos(0, 0, 0), new BlockPos(-1, 0, 0), new BlockPos(0, 1, 0), new BlockPos(-1, 1, 0)).build();
     MultiBlockType MB_BED_SINGLE = MultiBlockType.builder().renderAtOriginOnly().modelFrame().withPositions(new BlockPos(0, 0, 0), new BlockPos(0, 0, 1)).build();
     MultiBlockType MB_BED_DOUBLE = MultiBlockType.builder().renderAtOriginOnly().modelFrame().withPositions(new BlockPos(0, 0, 0), new BlockPos(-1, 0, 0), new BlockPos(0, 0, 1), new BlockPos(-1, 0, 1)).build();
 
-    // Historical station crafting materials shared by all 62 bone recipes: the station
-    // binder (Clay Ball) is handled by the station itself; the recipe materials are any
-    // planks + stone.
     Ingredient PLANKS_MATERIAL = Ingredient.of(
             Blocks.OAK_PLANKS.asItem(), Blocks.SPRUCE_PLANKS.asItem(), Blocks.BIRCH_PLANKS.asItem(), Blocks.JUNGLE_PLANKS.asItem(),
             Blocks.ACACIA_PLANKS.asItem(), Blocks.DARK_OAK_PLANKS.asItem(), Blocks.MANGROVE_PLANKS.asItem(), Blocks.CHERRY_PLANKS.asItem()
     );
     Ingredient STONE_MATERIAL = Ingredient.of(Blocks.STONE.asItem(), Blocks.COBBLESTONE.asItem());
 
-    // The bone door models are faithful per-hinge legacy copies (base = legacy left
-    // model, flipped = legacy right model). The historical blockstate keeps each hinge
-    // on its own model in every open state (legacy applyDoorProperties), whereas the
-    // shared door helper swaps the model when the door opens. Bone doors therefore use
-    // this per-hinge model selection with the same historical Y rotation.
+    // Bone doors keep each hinge on its own model in every open state; the shared
+    // door helper swaps the model when the door opens.
     static PropertyDispatch.C3<Direction, DoorHingeSide, Boolean> boneDoorProperties(ProviderLookup lookup, BlockEntry<?> entry)
     {
         return PropertyDispatch
@@ -203,15 +193,12 @@ public interface BoneFurnitureSet
     BlockEntry<BoneOvenBlock> WITHER_OVEN = FurnitureSets.oven(REGISTRAR, WOOD_TYPE, BoneOvenBlock::new, "wither").lang("en_us", "Wither Bone Oven").recipe(BoneFurnitureSet::boneFurnitureStationRecipe).register();
     // endregion
 
-    // Block entities: shared between both families (only the registered blocks differ).
     BlockEntityEntry<SmallContainerBlockEntity> SMALL_CONTAINER_BLOCK_ENTITY = FurnitureSets.smallContainer(REGISTRAR, SKELETON_DRAWER, WITHER_DRAWER, SKELETON_LOCKBOX, WITHER_LOCKBOX, SKELETON_DESK_LEFT, WITHER_DESK_LEFT, SKELETON_DESK_RIGHT, WITHER_DESK_RIGHT).lang("en_us", "Bone Small Container").register();
     BlockEntityEntry<MediumContainerBlockEntity> MEDIUM_CONTAINER_BLOCK_ENTITY = FurnitureSets.mediumContainer(REGISTRAR, SKELETON_DRESSER, WITHER_DRESSER, SKELETON_COUNTER, WITHER_COUNTER).lang("en_us", "Bone Medium Container").register();
     BlockEntityEntry<LargeContainerBlockEntity> LARGE_CONTAINER_BLOCK_ENTITY = FurnitureSets.largeContainer(REGISTRAR, SKELETON_CHEST, WITHER_CHEST, SKELETON_WARDROBE_BOTTOM, WITHER_WARDROBE_BOTTOM).lang("en_us", "Bone Large Container").register();
     BlockEntityEntry<BookshelfBlockEntity> BOOKSHELF_BLOCK_ENTITY = REGISTRAR.object("bookshelf").blockEntity(BookshelfBlockEntity::new).validBlocks(SKELETON_BOOKSHELF, WITHER_BOOKSHELF).lang("en_us", "Bone Bookshelf").register();
     BlockEntityEntry<BoneOvenBlockEntity> OVEN_BLOCK_ENTITY = REGISTRAR.object("oven").blockEntity(BoneOvenBlockEntity::new).validBlocks(SKELETON_OVEN, WITHER_OVEN).lang("en_us", "Bone Oven").register();
 
-    // Dedicated creative tab, mirroring the Nordic set: populated from all of
-    // this set's bound items (both families) via the registrar enumeration.
     RegistryEntry<CreativeModeTab> CREATIVE_MODE_TAB = FurnitureSets.creativeModeTab(REGISTRAR, "Bone Furniture-Set", () -> SKELETON_BED_SINGLE::asStack);
 
     default void bootstrap()

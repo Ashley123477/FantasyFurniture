@@ -10,10 +10,6 @@ import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.BlockCom
 import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.types.BlockComponentTypes;
 import xyz.apex.minecraft.fantasyfurniture.internal.lib.helper.VoxelShapeHelper;
 
-/**
- * Two-block-wide desk (mirrored of {@link BoneDeskLeftBlock}). Holds a small
- * container.
- */
 public final class BoneDeskRightBlock extends BoneSmallContainerBlock
 {
     public static final VoxelShape SHAPE = VoxelShapeHelper.combine(

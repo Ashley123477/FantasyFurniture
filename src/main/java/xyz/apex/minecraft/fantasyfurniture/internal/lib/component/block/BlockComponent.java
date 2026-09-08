@@ -161,10 +161,6 @@ public sealed interface BlockComponent permits BaseBlockComponent
 
     /**
      * Returns the path type mob pathfinding should assign to this block state, or {@code null} to fall back to vanilla behaviour.
-     *
-     * @param blockState Block state to provide a path type for.
-     * @param mob        Mob computing the path.
-     * @return Path type to be assigned, or null.
      */
     default @Nullable PathType getPathType(BlockState blockState, Mob mob)
     {

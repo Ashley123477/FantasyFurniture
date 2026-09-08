@@ -434,7 +434,7 @@ public final class FurnaceBlockEntityComponent extends BaseContainerBlockEntityC
             changed = true;
             blockState = blockState.setValue(FurnaceBlockComponent.LIT, furnace.isLit());
             level.setBlock(pos, blockState, Block.UPDATE_ALL);
-            // Legacy multiblock ovens updated every cell while retaining one ticking inventory at the root.
+            // Multiblock ovens update every cell while retaining one ticking inventory at the root cell.
             var litState = blockState;
             BlockComponentHolder.runAsComponent(litState, MultiBlockComponent.COMPONENT_TYPE, component -> {
                 var type = component.getMultiBlockType();

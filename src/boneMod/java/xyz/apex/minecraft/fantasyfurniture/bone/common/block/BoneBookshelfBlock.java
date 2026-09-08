@@ -11,10 +11,7 @@ import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.BlockCom
 import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.types.BlockComponentTypes;
 import xyz.apex.minecraft.fantasyfurniture.internal.lib.helper.VoxelShapeHelper;
 
-/**
- * Two-block-wide bookshelf (model frame: the second block extends to -x of the
- * drawn model).
- */
+// Two-wide bookshelf (model frame, second block extends to -x).
 public final class BoneBookshelfBlock extends BoneLargeContainerBlock
 {
     public static final VoxelShape SHAPE = VoxelShapeHelper.combine(

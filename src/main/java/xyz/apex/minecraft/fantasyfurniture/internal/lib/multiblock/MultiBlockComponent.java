@@ -155,10 +155,8 @@ public final class MultiBlockComponent extends BaseBlockComponent
     {
         if(multiBlockType.isModelFrame())
         {
-            // Model frame: the pattern's canonical frame is the model's facing = NORTH (no
-            // rotation), matching the standard blockstate facing rotations (NORTH -> R0,
-            // EAST -> R90, SOUTH -> R180, WEST -> R270) used by FurnitureSets.facingProperties.
-            // This is the same rotation table as VoxelShapeHelper.rotateHorizontal.
+            // Model frame: canonical frame is NORTH (no rotation); local positions rotate by the standard
+            // facing table (NORTH->R0, EAST->R90, SOUTH->R180, WEST->R270), matching VoxelShapeHelper.rotateHorizontal.
             return localPosition.rotate(switch(facing) {
                 default -> Rotation.NONE;
                 case EAST -> Rotation.CLOCKWISE_90;
@@ -215,7 +213,6 @@ public final class MultiBlockComponent extends BaseBlockComponent
                 if(!level.getBlockState(worldPosition).is(blockType))
                     level.destroyBlock(worldPosition, true, placer);
 
-                // level.setBlockAndUpdate(worldPosition, newBlockState);
                 level.setBlock(worldPosition, newBlockState, Block.UPDATE_ALL);
 
                 if(placer instanceof ServerPlayer sPlayer)
@@ -257,9 +254,7 @@ public final class MultiBlockComponent extends BaseBlockComponent
 
     private static boolean destroyBlock(Level level, BlockPos pos, boolean dropBlock, @Nullable LivingEntity destroyer)
     {
-        // custom destroy block method
-        // to stop playing the block
-        // breaking sound for every block in multi block
+        // Destroys a block without the usual breaking sound so a multi-block doesn't play it per block.
         var blockState = level.getBlockState(pos);
 
         if(blockState.isAir())
@@ -269,8 +264,7 @@ public final class MultiBlockComponent extends BaseBlockComponent
 
         if(!(blockState.getBlock() instanceof BaseFireBlock))
         {
-            // LevelEvent.PARTICLES_DESTROY_BLOCK - places destroy sound and break fx
-            // but we want just the fx
+            // addDestroyBlockEffect emits destroy fx only; the LevelEvent.PARTICLES_DESTROY_BLOCK path would also play a sound.
             // level.levelEvent(LevelEvent.PARTICLES_DESTROY_BLOCK, pos, Block.getId(blockState));
             level.addDestroyBlockEffect(pos, blockState);
         }

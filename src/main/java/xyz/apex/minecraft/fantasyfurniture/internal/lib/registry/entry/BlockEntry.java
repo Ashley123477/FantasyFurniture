@@ -14,9 +14,6 @@ public final class BlockEntry<T extends Block> extends BaseRegistryEntry<T> impl
         super(registrar, registryKey);
     }
 
-    /**
-     * @return Default BlockState for {@link #value()}.
-     */
     public BlockState defaultBlockState()
     {
         return value().defaultBlockState();

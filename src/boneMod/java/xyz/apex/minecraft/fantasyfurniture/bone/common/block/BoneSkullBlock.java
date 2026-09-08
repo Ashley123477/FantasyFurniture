@@ -12,10 +12,7 @@ import xyz.apex.minecraft.fantasyfurniture.internal.lib.helper.VoxelShapeHelper;
 import xyz.apex.minecraft.fantasyfurniture.common.block.SeatBlock;
 import xyz.apex.minecraft.fantasyfurniture.common.block.component.SeatComponent;
 
-/**
- * Skull-shaped seat block (behaviourally a cushion: the historical Bone families
- * used the cushion block for their skull furniture).
- */
+// Skull-shaped seat (behaviourally a cushion).
 public final class BoneSkullBlock extends BaseBlockComponentHolder implements SeatBlock
 {
     public static final VoxelShape SHAPE = VoxelShapeHelper.combine(

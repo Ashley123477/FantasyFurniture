@@ -16,11 +16,8 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.phys.BlockHitResult;
 import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.types.DyeColorBlockComponent;
 
-/**
- * Royal carpet: a dyeable carpet. Unlike the other royal blocks the carpet is a
- * vanilla {@link CarpetBlock}, so the dye color is managed directly on the block
- * state (the component framework is not available on vanilla block classes).
- */
+// Dyeable carpet extending vanilla CarpetBlock (no component framework on vanilla block classes),
+// so the dye color is a plain block state property.
 public final class RoyalCarpetBlock extends CarpetBlock
 {
     public RoyalCarpetBlock(Properties properties)

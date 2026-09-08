@@ -14,15 +14,7 @@ import org.jetbrains.annotations.ApiStatus;
 
 import static net.minecraft.world.level.block.Block.box;
 
-/**
- * Collision shapes of the Dunmer furniture blocks, ported verbatim from the legacy
- * {@code HitBoxes.Dunmer} class (extraction preserved in {@code .port/shapes.json}).
- *
- * <p>The shapes are the model geometry as drawn (model frame): the unrotated geometry
- * used for {@code FACING = NORTH}, anchored at the multiblock pattern root (or the
- * block itself for single-block pieces). See {@code DunmerFurnitureSet} for the
- * multiblock conventions.
- */
+// Model frame (FACING NORTH) shapes anchored at the block or multiblock root.
 @ApiStatus.Internal
 public interface DunmerShapes
 {
@@ -315,14 +307,6 @@ public interface DunmerShapes
             box(-16D, 8D, 0D, 16D, 10D, 16D),
             box(-13D, 0D, 2D, 13D, 8D, 14D));
 
-    /**
-     * Returns the collision shape for the given block state at the given position.
-     *
-     * @param holder      Block (must carry the block state's components)
-     * @param blockState  Block state
-     * @param pos         Position of the block
-     * @param fullShape   Full multiblock shape as drawn (model frame, root anchored)
-     */
     static VoxelShape shape(BlockComponentHolder holder, BlockState blockState, BlockPos pos, VoxelShape fullShape)
     {
         var facing = HorizontalFacingBlockComponent.getFacing(blockState);

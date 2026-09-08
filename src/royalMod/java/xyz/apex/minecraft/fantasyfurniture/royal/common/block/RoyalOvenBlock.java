@@ -10,9 +10,6 @@ import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.BlockCom
 import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.types.BlockComponentTypes;
 import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.types.DyeColorBlockComponent;
 
-/**
- * Royal oven: smokes like the legacy royal oven (standard fuel burn times) and is dyeable.
- */
 public final class RoyalOvenBlock extends FurnaceBlock
 {
     public RoyalOvenBlock(Properties properties)

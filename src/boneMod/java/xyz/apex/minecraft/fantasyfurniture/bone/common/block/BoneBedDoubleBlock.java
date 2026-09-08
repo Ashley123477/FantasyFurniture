@@ -12,11 +12,7 @@ import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.types.Bl
 import xyz.apex.minecraft.fantasyfurniture.internal.lib.helper.VoxelShapeHelper;
 import xyz.apex.minecraft.fantasyfurniture.common.block.component.BedComponent;
 
-/**
- * Double bed: two-by-two multiblock (model frame). The pattern root is the
- * foot block at the +x/-z corner; the head blocks are the two +z members
- * (multi-block indices 2 and 3).
- */
+// 2x2 bed (model frame): root is the foot block at the +x/-z corner; head is the +z members.
 public final class BoneBedDoubleBlock extends BaseBlockComponentHolder
 {
     public static final VoxelShape SHAPE = VoxelShapeHelper.combine(

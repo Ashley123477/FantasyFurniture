@@ -29,11 +29,8 @@ import xyz.apex.minecraft.fantasyfurniture.internal.lib.resgen.ProviderTypes;
 import java.util.function.Supplier;
 
 /**
- * Internal core bootstrap for the embedded ApexCore-derived registry/component framework.
- * <p>
- * This is NOT a separate mod: it initialises the framework used by the
- * {@code fantasyfurniture}, {@code fantasyfurniture_nordic} and
- * {@code fantasyfurniture_complete} registry owners.
+ * Bootstrap for the embedded ApexCore-derived framework (not a separate mod). Backs the
+ * {@code fantasyfurniture}, {@code fantasyfurniture_nordic} and {@code fantasyfurniture_complete} owners.
  */
 @ApiStatus.NonExtendable
 public interface InternalCore

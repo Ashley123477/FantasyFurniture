@@ -10,15 +10,10 @@ import org.jetbrains.annotations.ApiStatus;
 import xyz.apex.minecraft.fantasyfurniture.internal.lib.registry.AbstractRegistrar;
 import xyz.apex.minecraft.fantasyfurniture.internal.lib.registry.entry.RecipeEntry;
 
-
 /**
  * Recipe Builder implementation.
  * <p>
  * Used to build and register Recipe entries.
- *
- * @param <O> Type of Registrar.
- * @param <T> Type of Recipe [Entry].
- * @param <P> Type of Parent.
  */
 public final class RecipeBuilder<O extends AbstractRegistrar<O>, T extends Recipe<?>, P> extends AbstractBuilder<O, P, RecipeSerializer<?>, RecipeSerializer<T>, RecipeBuilder<O, T, P>, RecipeEntry<T>>
 {

@@ -22,12 +22,6 @@ public interface TagHelper
 
     /**
      * Returns new tag key for given registry type.
-     *
-     * @param registryType Registry type for this tag.
-     * @param ownerId      Owner ID for this tag.
-     * @param tagPath      Path for this tag.
-     * @param <T>          Type of registry.
-     * @return Tag key for given registry type.
      */
     static <T> TagKey<T> tag(ResourceKey<? extends Registry<T>> registryType, String ownerId, String tagPath)
     {
@@ -36,11 +30,6 @@ public interface TagHelper
 
     /**
      * Returns new Forge tag key for given registry type.
-     *
-     * @param registryType Registry type for this tag.
-     * @param tagPath      Path for this tag.
-     * @param <T>          Type of registry.
-     * @return Tag key for given registry type.
      */
     static <T> TagKey<T> forgeTag(ResourceKey<? extends Registry<T>> registryType, String tagPath)
     {
@@ -49,11 +38,6 @@ public interface TagHelper
 
     /**
      * Returns new Fabric tag key for given registry type.
-     *
-     * @param registryType Registry type for this tag.
-     * @param tagPath      Path for this tag.
-     * @param <T>          Type of registry.
-     * @return Tag key for given registry type.
      */
     static <T> TagKey<T> fabricTag(ResourceKey<? extends Registry<T>> registryType, String tagPath)
     {
@@ -62,11 +46,6 @@ public interface TagHelper
 
     /**
      * Returns new InternalCore tag key for given registry type.
-     *
-     * @param registryType Registry type for this tag.
-     * @param tagPath      Path for this tag.
-     * @param <T>          Type of registry.
-     * @return Tag key for given registry type.
      */
     static <T> TagKey<T> apexTag(ResourceKey<? extends Registry<T>> registryType, String tagPath)
     {
@@ -77,10 +56,6 @@ public interface TagHelper
 
     /**
      * Returns new Block tag.
-     *
-     * @param ownerId Owner ID for this tag.
-     * @param tagPath Path for this tag.
-     * @return New Block Tag.
      */
     static TagKey<Block> blockTag(String ownerId, String tagPath)
     {
@@ -89,9 +64,6 @@ public interface TagHelper
 
     /**
      * Returns new Forge Block tag.
-     *
-     * @param tagPath Path for this tag.
-     * @return New Block Tag.
      */
     static TagKey<Block> forgeBlockTag(String tagPath)
     {
@@ -100,9 +72,6 @@ public interface TagHelper
 
     /**
      * Returns new Fabric Block tag.
-     *
-     * @param tagPath Path for this tag.
-     * @return New Block Tag.
      */
     static TagKey<Block> fabricBlockTag(String tagPath)
     {
@@ -111,9 +80,6 @@ public interface TagHelper
 
     /**
      * Returns new InternalCore Block tag.
-     *
-     * @param tagPath Path for this tag.
-     * @return New Block Tag.
      */
     static TagKey<Block> apexBlockTag(String tagPath)
     {
@@ -125,10 +91,6 @@ public interface TagHelper
 
     /**
      * Returns new Item tag.
-     *
-     * @param ownerId Owner ID for this tag.
-     * @param tagPath Path for this tag.
-     * @return New Item Tag.
      */
     static TagKey<Item> itemTag(String ownerId, String tagPath)
     {
@@ -137,9 +99,6 @@ public interface TagHelper
 
     /**
      * Returns new Forge Item tag.
-     *
-     * @param tagPath Path for this tag.
-     * @return New Item Tag.
      */
     static TagKey<Item> forgeItemTag(String tagPath)
     {
@@ -148,9 +107,6 @@ public interface TagHelper
 
     /**
      * Returns new Fabric Item tag.
-     *
-     * @param tagPath Path for this tag.
-     * @return New Item Tag.
      */
     static TagKey<Item> fabricItemTag(String tagPath)
     {
@@ -159,9 +115,6 @@ public interface TagHelper
 
     /**
      * Returns new InternalCore Item tag.
-     *
-     * @param tagPath Path for this tag.
-     * @return New Item Tag.
      */
     static TagKey<Item> apexItemTag(String tagPath)
     {
@@ -173,10 +126,6 @@ public interface TagHelper
 
     /**
      * Returns new Entity tag.
-     *
-     * @param ownerId Owner ID for this tag.
-     * @param tagPath Path for this tag.
-     * @return New Entity Tag.
      */
     static TagKey<EntityType<?>> entityTag(String ownerId, String tagPath)
     {
@@ -185,9 +134,6 @@ public interface TagHelper
 
     /**
      * Returns new Forge Entity tag.
-     *
-     * @param tagPath Path for this tag.
-     * @return New Entity Tag.
      */
     static TagKey<EntityType<?>> forgeEntityTag(String tagPath)
     {
@@ -196,9 +142,6 @@ public interface TagHelper
 
     /**
      * Returns new Fabric Entity tag.
-     *
-     * @param tagPath Path for this tag.
-     * @return New Entity Tag.
      */
     static TagKey<EntityType<?>> fabricEntityTag(String tagPath)
     {
@@ -207,9 +150,6 @@ public interface TagHelper
 
     /**
      * Returns new InternalCore Entity tag.
-     *
-     * @param tagPath Path for this tag.
-     * @return New Entity Tag.
      */
     static TagKey<EntityType<?>> apexEntityTag(String tagPath)
     {

@@ -13,9 +13,6 @@ import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.types.Dy
 import xyz.apex.minecraft.fantasyfurniture.common.block.component.SeatComponent;
 import xyz.apex.minecraft.fantasyfurniture.common.block.SeatBlock;
 import xyz.apex.minecraft.fantasyfurniture.common.block.component.ConnectionBlockComponent;
-/**
- * Royal sofa: connects into sofa runs; seats entities. Dyeable.
- */
 public final class RoyalSofaBlock extends BaseBlockComponentHolder implements SeatBlock
 {
     public RoyalSofaBlock(Properties properties)

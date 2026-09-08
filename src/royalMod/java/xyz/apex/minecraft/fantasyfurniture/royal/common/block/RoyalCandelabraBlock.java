@@ -11,9 +11,6 @@ import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.BlockCom
 import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.types.BlockComponentTypes;
 import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.types.DyeColorBlockComponent;
 import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.types.HorizontalFacingBlockComponent;
-/**
- * Royal candelabra: emits light level 14. Like the legacy royal candelabra, it spawns smoke and flame particles above the candles, offset by its facing.
- */
 public final class RoyalCandelabraBlock extends BaseBlockComponentHolder
 {
     public RoyalCandelabraBlock(Properties properties)

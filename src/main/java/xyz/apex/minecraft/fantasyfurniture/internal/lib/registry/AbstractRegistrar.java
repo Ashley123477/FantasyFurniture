@@ -50,8 +50,6 @@ import java.util.function.Supplier;
  * Registrar used to register custom entries to the game.
  * <p>
  * Note: {@link #register()} <b>MUST</b> be invoked manually after all entries have been registered.
- *
- * @param <O> Type of Registrar.
  */
 @SuppressWarnings("unchecked")
 public abstract class AbstractRegistrar<O extends AbstractRegistrar<O>>
@@ -108,9 +106,6 @@ public abstract class AbstractRegistrar<O extends AbstractRegistrar<O>>
      * Enabling skipping of registry entries that error during registration.
      * <p>
      * <strong>Should only be used for debugging!</strong> {@code skipErrors(true)} will do nothing in production environments.
-     *
-     * @param skipErrors {@code true} to skip errors during registration.
-     * @return This Registrar.
      */
     public final O skipErrors(boolean skipErrors)
     {
@@ -128,8 +123,6 @@ public abstract class AbstractRegistrar<O extends AbstractRegistrar<O>>
      * Enabling skipping of registry entries that error during registration.
      * <p>
      * <strong>Should only be used for debugging!</strong> {@code skipErrors(true)} will do nothing in production environments.
-     *
-     * @return This Registrar.
      */
     public final O skipErrors()
     {
@@ -140,9 +133,6 @@ public abstract class AbstractRegistrar<O extends AbstractRegistrar<O>>
      * Begin a new object, this is typically used at the entry point of a new builder chain.
      * The given name will be used until this method is called again.
      * This makes it simple to create multiple entries with the same name, as is often the case with Blocks/Items/BlockEntities and Items/Entities.
-     *
-     * @param registrationName The name to use for future registrations.
-     * @return This Registrar.
      */
     public final O object(String registrationName)
     {
@@ -152,11 +142,6 @@ public abstract class AbstractRegistrar<O extends AbstractRegistrar<O>>
 
     /**
      * Returns previously created entry, of the current name (from the last invocation of {@link #object(String)}).
-     *
-     * @param registryType Type of Registry.
-     * @return Previously created entry.
-     * @param <T> Type of Registry.
-     * @param <R> Type of Entry.
      */
     public final <T, R extends T> RegistryEntry<R> get(ResourceKey<? extends Registry<T>> registryType)
     {
@@ -165,12 +150,6 @@ public abstract class AbstractRegistrar<O extends AbstractRegistrar<O>>
 
     /**
      * Returns previously created entry.
-     *
-     * @param registryType Type of Registry.
-     * @param registrationName Registration name for Entry.
-     * @return Previously created entry.
-     * @param <T> Type of Registry.
-     * @param <R> Type of Entry.
      */
     public final <T, R extends T> RegistryEntry<R> get(ResourceKey<? extends Registry<T>> registryType, String registrationName)
     {
@@ -179,11 +158,6 @@ public abstract class AbstractRegistrar<O extends AbstractRegistrar<O>>
 
     /**
      * Returns previously created entry, of the current name (from the last invocation of {@link #object(String)}).
-     *
-     * @param registryType Type of Registry.
-     * @return Previously created entry.
-     * @param <T> Type of Registry.
-     * @param <R> Type of Entry.
      */
     public final <T, R extends T> Optional<RegistryEntry<R>> getOptional(ResourceKey<? extends Registry<T>> registryType)
     {
@@ -192,12 +166,6 @@ public abstract class AbstractRegistrar<O extends AbstractRegistrar<O>>
 
     /**
      * Returns previously created entry.
-     *
-     * @param registryType Type of Registry.
-     * @param registrationName Registration name for Entry.
-     * @return Previously created entry.
-     * @param <T> Type of Registry.
-     * @param <R> Type of Entry.
      */
     public final <T, R extends T> Optional<RegistryEntry<R>> getOptional(ResourceKey<? extends Registry<T>> registryType, String registrationName)
     {
@@ -206,11 +174,7 @@ public abstract class AbstractRegistrar<O extends AbstractRegistrar<O>>
     }
 
     /**
-     * Returns a collection of all entries registries for the given Registry type.
-     *
-     * @param registryType Type of Registry.
-     * @return Collection of all entries.
-     * @param <T> Type of Registry.
+     * Returns a collection of all entries for the given Registry type.
      */
     public final <T> Collection<RegistryEntry<T>> getAll(ResourceKey<? extends Registry<T>> registryType)
     {
@@ -221,13 +185,6 @@ public abstract class AbstractRegistrar<O extends AbstractRegistrar<O>>
      * Adds a listener to be invoked when a certain entry has been registered.
      * <p>
      * This will be invoked <i>immediately</i> following registration, before further entries are registered.
-     *
-     * @param registryType Type of Registry.
-     * @param registrationName Registration name of Entry.
-     * @param listener Listener to be invoked.
-     * @return This Registrar.
-     * @param <T> Type of Registry.
-     * @param <R> Type of Entry.
      */
     public final <T, R extends T> O addRegisterListener(ResourceKey<? extends Registry<T>> registryType, String registrationName, Consumer<R> listener)
     {
@@ -243,11 +200,6 @@ public abstract class AbstractRegistrar<O extends AbstractRegistrar<O>>
 
     /**
      * Adds a listener to be invoked when a certain Registry has fully completed registration, i.e. all objects of that type have been registered.
-     *
-     * @param registryType Type of Registry.
-     * @param listener Listener to be invoked.
-     * @return This Registrar.
-     * @param <T> Type of Registry.
      */
     public final <T> O addRegisterListener(ResourceKey<? extends Registry<T>> registryType, Runnable listener)
     {
@@ -257,10 +209,6 @@ public abstract class AbstractRegistrar<O extends AbstractRegistrar<O>>
 
     /**
      * Return {@code true} if certain Registry has completed registration.
-     *
-     * @param registryType Type of Registry.
-     * @return {@code true} if Registry has completed registration.
-     * @param <T> Type of Registry.
      */
     public final <T> boolean isRegistered(ResourceKey<? extends Registry<T>> registryType)
     {
@@ -269,15 +217,6 @@ public abstract class AbstractRegistrar<O extends AbstractRegistrar<O>>
 
     /**
      * Register a listener to be invoked during resource generation for RegistryEntry of matching RegistryType and Name.
-     *
-     * @param providerType Type of Resource Provider to register listener for.
-     * @param registryType Type of Registry for RegistryEntry.
-     * @param registrationName Registration name of RegistryEntry to register listener for.
-     * @param listener Listener to be invoked.
-     * @return This Builder.
-     * @param <P> Type of Provider.
-     * @param <T> Type of Registry.
-     * @param <R> Type of Entry.
      */
     public final <P extends DataProvider, T, R extends T> O setResourceGenerator(ProviderType<P> providerType, ResourceKey<? extends Registry<T>> registryType, String registrationName, RegistryProviderListener<P, R, ? extends RegistryEntry<?>> listener)
     {
@@ -464,7 +403,6 @@ public abstract class AbstractRegistrar<O extends AbstractRegistrar<O>>
     }
     // endregion
 
-
     // region: Entities
     public final <T extends Entity, P> EntityBuilder<O, T, P> entity(P parent, String registrationName, MobCategory mobCategory, EntityFactory<T> entityFactory)
     {
@@ -558,7 +496,6 @@ public abstract class AbstractRegistrar<O extends AbstractRegistrar<O>>
         return recipe(currentName(), codec, streamCodec);
     }
     // endregion
-
 
     // region: Internal
     private <T, R extends T> Registration<T, R> registration(ResourceKey<? extends Registry<T>> registryType, String registrationName)

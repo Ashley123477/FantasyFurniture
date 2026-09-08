@@ -28,17 +28,12 @@ import java.util.stream.Stream;
  * Item Builder implementation.
  * <p>
  * Used to build and register Item entries.
- *
- * @param <O> Type of Registrar.
- * @param <T> Type of Item [Entry].
- * @param <P> Type of Parent.
  */
 public final class ItemBuilder<O extends AbstractRegistrar<O>, T extends Item, P> extends AbstractBuilder<O, P, Item, T, ItemBuilder<O, T, P>, ItemEntry<T>> implements FeaturedBuilder<O, P, Item, T, ItemBuilder<O, T, P>, ItemEntry<T>>
 {
     private final ItemFactory<T> itemFactory;
     private Supplier<Item.Properties> initialProperties = Item.Properties::new;
     private Function<Item.Properties, Item.Properties> propertiesModifier = Function.identity();
-
 
     @ApiStatus.Internal
     public ItemBuilder(O registrar, P parent, String registrationName, ItemFactory<T> itemFactory)
@@ -59,9 +54,6 @@ public final class ItemBuilder<O extends AbstractRegistrar<O>, T extends Item, P
 
     /**
      * Initial Item properties for this Item.
-     *
-     * @param initialProperties Initial Item properties.
-     * @return This Builder.
      */
     public ItemBuilder<O, T, P> initialProperties(Supplier<Item.Properties> initialProperties)
     {
@@ -71,9 +63,6 @@ public final class ItemBuilder<O extends AbstractRegistrar<O>, T extends Item, P
 
     /**
      * Adds a new property modifier, used to modify the finalized Item properties.
-     *
-     * @param propertiesModifier Modifier used to modify the finalized Item properties.
-     * @return This Builder.
      */
     public ItemBuilder<O, T, P> properties(UnaryOperator<Item.Properties> propertiesModifier)
     {
@@ -83,9 +72,6 @@ public final class ItemBuilder<O extends AbstractRegistrar<O>, T extends Item, P
 
     /**
      * Mark this Item as being an edible Item using the given food properties.
-     *
-     * @param foodProperties Food properties to be bound to this Item.
-     * @return This Builder.
      */
     public ItemBuilder<O, T, P> food(FoodProperties foodProperties)
     {
@@ -94,9 +80,6 @@ public final class ItemBuilder<O extends AbstractRegistrar<O>, T extends Item, P
 
     /**
      * Set the max stack size for this item.
-     *
-     * @param maxStackSize Max stack size for this Item.
-     * @return This Builder.
      */
     public ItemBuilder<O, T, P> stacksTo(int maxStackSize)
     {
@@ -104,10 +87,7 @@ public final class ItemBuilder<O extends AbstractRegistrar<O>, T extends Item, P
     }
 
     /**
-     * Set the durability of this Item, if it has not already been set.
-     *
-     * @param maxDamage Durability for this Item.
-     * @return This Builder.
+     * Set the durability of this Item.
      */
     public ItemBuilder<O, T, P> defaultDurability(int maxDamage)
     {
@@ -116,9 +96,6 @@ public final class ItemBuilder<O extends AbstractRegistrar<O>, T extends Item, P
 
     /**
      * Set the durability of this Item.
-     *
-     * @param maxDamage Durability for this Item.
-     * @return This Builder.
      */
     public ItemBuilder<O, T, P> durability(int maxDamage)
     {
@@ -127,9 +104,6 @@ public final class ItemBuilder<O extends AbstractRegistrar<O>, T extends Item, P
 
     /**
      * Set the crafting remainder Item left behind after using this Item during crafting recipes.
-     *
-     * @param craftingRemainderItem Crafting remainder Item.
-     * @return This Builder.
      */
     public ItemBuilder<O, T, P> craftRemainderItem(Supplier<ItemLike> craftingRemainderItem)
     {
@@ -138,9 +112,6 @@ public final class ItemBuilder<O extends AbstractRegistrar<O>, T extends Item, P
 
     /**
      * Set the rarity of this Item.
-     *
-     * @param rarity
-     * @return This Builder.
      */
     public ItemBuilder<O, T, P> rarity(Rarity rarity)
     {
@@ -148,9 +119,7 @@ public final class ItemBuilder<O extends AbstractRegistrar<O>, T extends Item, P
     }
 
     /**
-     * Mark this Item has being fire-resistant.
-     *
-     * @return This Builder.
+     * Mark this Item as being fire-resistant.
      */
     public ItemBuilder<O, T, P> fireResistant()
     {
@@ -159,9 +128,6 @@ public final class ItemBuilder<O extends AbstractRegistrar<O>, T extends Item, P
 
     /**
      * Set the Model generator for this Item.
-     *
-     * @param listener Generator listener.
-     * @return This Builder.
      */
     public ItemBuilder<O, T, P> model(RegistryProviderListener<ModelProvider, T, ItemEntry<T>> listener)
     {
@@ -170,8 +136,6 @@ public final class ItemBuilder<O extends AbstractRegistrar<O>, T extends Item, P
 
     /**
      * Clears the currently registered Model generator.
-     *
-     * @return This Builder.
      */
     public ItemBuilder<O, T, P> noModel()
     {
@@ -180,8 +144,6 @@ public final class ItemBuilder<O extends AbstractRegistrar<O>, T extends Item, P
 
     /**
      * Set the default Model generator for this Item.
-     *
-     * @return This Builder.
      */
     public ItemBuilder<O, T, P> defaultModel()
     {
@@ -190,8 +152,6 @@ public final class ItemBuilder<O extends AbstractRegistrar<O>, T extends Item, P
 
     /**
      * Set the default BlockItem Model generator for this Item.
-     *
-     * @return This Builder.
      */
     public ItemBuilder<O, T, P> defaultBlockItemModel()
     {
@@ -199,10 +159,7 @@ public final class ItemBuilder<O extends AbstractRegistrar<O>, T extends Item, P
     }
 
     /**
-     * Resister a set of Tags for this Item.
-     *
-     * @param tags Tags to be set.
-     * @return This Builder.
+     * Register a set of Tags for this Item.
      */
     @SafeVarargs
     public final ItemBuilder<O, T, P> tag(TagKey<Item>... tags)
@@ -212,9 +169,6 @@ public final class ItemBuilder<O extends AbstractRegistrar<O>, T extends Item, P
 
     /**
      * Set the Tag generator for this Item.
-     *
-     * @param listener Generator listener.
-     * @return This Builder.
      */
     public ItemBuilder<O, T, P> tag(RegistryProviderListener<TagsProvider<Item>, T, ItemEntry<T>> listener)
     {
@@ -223,8 +177,6 @@ public final class ItemBuilder<O extends AbstractRegistrar<O>, T extends Item, P
 
     /**
      * Clears the currently registered Tag generator.
-     *
-     * @return This Builder.
      */
     public ItemBuilder<O, T, P> noTags()
     {
@@ -233,9 +185,6 @@ public final class ItemBuilder<O extends AbstractRegistrar<O>, T extends Item, P
 
     /**
      * Set the Recipe generator for this Item.
-     *
-     * @param listener Generator listener.
-     * @return This Builder.
      */
     public ItemBuilder<O, T, P> recipe(RegistryProviderListener<RecipeProvider, T, ItemEntry<T>> listener)
     {
@@ -244,8 +193,6 @@ public final class ItemBuilder<O extends AbstractRegistrar<O>, T extends Item, P
 
     /**
      * Clears the currently registered Recipe generator.
-     *
-     * @return This Builder.
      */
     public ItemBuilder<O, T, P> noRecipe()
     {
@@ -253,14 +200,7 @@ public final class ItemBuilder<O extends AbstractRegistrar<O>, T extends Item, P
     }
 
     /**
-     * Clears the currently registered Advancement generator.
-     *
-     * @return This Builder.
-     */
-    /**
      * No-op since 1.21.1: advancement generation is no longer part of the internal data generation framework.
-     *
-     * @return This Builder.
      */
     public ItemBuilder<O, T, P> noAdvancement()
     {

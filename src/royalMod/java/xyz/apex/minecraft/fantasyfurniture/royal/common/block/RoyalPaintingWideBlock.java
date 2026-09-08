@@ -11,9 +11,6 @@ import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.BlockCom
 import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.types.BlockComponentTypes;
 import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.types.DyeColorBlockComponent;
 
-/**
- * Royal painting (wide): two blocks wide (model frame).
- */
 public final class RoyalPaintingWideBlock extends BaseBlockComponentHolder
 {
     public RoyalPaintingWideBlock(Properties properties)

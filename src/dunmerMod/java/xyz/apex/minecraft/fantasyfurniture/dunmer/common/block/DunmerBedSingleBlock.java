@@ -11,11 +11,7 @@ import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.BlockCom
 import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.types.BlockComponentTypes;
 import xyz.apex.minecraft.fantasyfurniture.common.block.component.BedComponent;
 
-/**
- * Single bed: one-by-two multiblock (model frame). The pattern root is the foot
- * block; the head block is the (0, 0, 1) member (model frame +z end, where the
- * headboard/pillow sit).
- */
+// 1x2 bed (model frame): root is the foot block; the +z end member is the head.
 public final class DunmerBedSingleBlock extends BaseBlockComponentHolder
 {
     public DunmerBedSingleBlock(Properties properties)

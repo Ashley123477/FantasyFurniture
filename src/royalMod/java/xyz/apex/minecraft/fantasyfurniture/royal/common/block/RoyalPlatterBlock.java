@@ -24,11 +24,6 @@ import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.BlockCom
 import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.types.BlockComponentTypes;
 import org.jetbrains.annotations.Nullable;
 
-/**
- * Royal chalices: a stackable goblet block. Right clicking with the item grows the
- * stack (up to three goblets) and right clicking without it shrinks it, popping a
- * chalice like the legacy stacked block. Dyeable.
- */
 public final class RoyalPlatterBlock extends BaseBlockComponentHolder
 {
     public static final IntegerProperty PLATTER = IntegerProperty.create("platter", 0, 15);
@@ -115,8 +110,6 @@ public final class RoyalPlatterBlock extends BaseBlockComponentHolder
     @Override
     protected InteractionResult useWithoutItem(BlockState blockState, Level level, BlockPos pos, Player player, BlockHitResult hit)
     {
-        // The legacy behavior only shrinks when the player is not holding the block item
-        // (holding it grows the stack through the placement path above).
         if(player.getItemInHand(InteractionHand.MAIN_HAND).is(asItem())
                 || player.getItemInHand(InteractionHand.OFF_HAND).is(asItem()))
             return InteractionResult.PASS;

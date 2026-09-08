@@ -11,9 +11,6 @@ import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.BlockCom
 import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.types.BlockComponentTypes;
 import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.types.DyeColorBlockComponent;
 
-/**
- * Royal lockbox: a five slot container. Dyeable.
- */
 public final class RoyalLockboxBlock extends RoyalSmallContainerBlock
 {
     public RoyalLockboxBlock(Properties properties)

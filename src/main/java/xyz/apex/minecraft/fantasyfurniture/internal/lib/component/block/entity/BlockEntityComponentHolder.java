@@ -27,10 +27,8 @@ import java.util.function.Consumer;
 import java.util.function.Function;
 import java.util.function.Predicate;
 
-// note although we extend the following interfaces
-// that does not mean, all inheritors have logic implemented
-// these interfaces are only implemented for instanceof checks and internal systems to function correctly
-// lookup the correct component type for each interface to get logic
+// The inherited interfaces are implemented only for instanceof checks and internal systems;
+// behavior comes from the matching component:
 //
 // - Nameable -> NameableBlockEntityComponent
 // - Container -> InventoryBlockEntityComponent

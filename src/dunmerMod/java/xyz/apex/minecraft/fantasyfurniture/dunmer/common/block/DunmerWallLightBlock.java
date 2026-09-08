@@ -11,11 +11,7 @@ import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.BlockCom
 import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.types.BlockComponentTypes;
 import xyz.apex.minecraft.fantasyfurniture.common.block.component.FaceAttachingComponent;
 
-/**
- * Dunmer wall light. Like the legacy set, the Dunmer wall light emits no light
- * particles (the legacy particle dispatcher had no Dunmer branch); it only
- * emits light level 14 through the set builder.
- */
+// Light level 14, no particles.
 public final class DunmerWallLightBlock extends BaseBlockComponentHolder
 {
     public DunmerWallLightBlock(Properties properties)
