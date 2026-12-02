@@ -1,5 +1,11 @@
 package xyz.apex.minecraft.fantasyfurniture.nordic.common;
 
+import xyz.apex.minecraft.fantasyfurniture.nordic.common.block.*;
+import xyz.apex.minecraft.fantasyfurniture.internal.lib.resgen.state.PropertyDispatch;
+import net.minecraft.data.models.model.ModelLocationUtils;
+import xyz.apex.minecraft.fantasyfurniture.internal.lib.resgen.state.MultiVariantBuilder;
+import xyz.apex.minecraft.fantasyfurniture.internal.lib.resgen.state.Variant;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.recipes.RecipeCategory;
@@ -31,7 +37,6 @@ import xyz.apex.minecraft.fantasyfurniture.common.block.entity.LargeContainerBlo
 import xyz.apex.minecraft.fantasyfurniture.common.block.entity.MediumContainerBlockEntity;
 import xyz.apex.minecraft.fantasyfurniture.common.block.entity.SmallContainerBlockEntity;
 import xyz.apex.minecraft.fantasyfurniture.common.recipe.FurnitureStationRecipe;
-import xyz.apex.minecraft.fantasyfurniture.nordic.common.block.*;
 import xyz.apex.minecraft.fantasyfurniture.nordic.common.block.entity.OvenBlockEntity;
 
 @ApiStatus.NonExtendable
@@ -85,6 +90,40 @@ public interface NordicFurnitureSet
 
     RegistryEntry<CreativeModeTab> CREATIVE_MODE_TAB = FurnitureSets.creativeModeTab(REGISTRAR, "Nordic Furniture-Set", () -> BED_SINGLE::asStack);
 
+    BlockEntry<NordicBoiledCremeTreatsBlock> BOILED_CREME_TREATS = REGISTRAR.object("boiled_creme_treats").block(NordicBoiledCremeTreatsBlock::new)
+            .copyInitialPropertiesFrom(() -> Blocks.OAK_PLANKS).strength(2.5F).noOcclusion()
+            .renderType(() -> net.minecraft.client.renderer.RenderType::cutout)
+            .blockState((lookup, entry) -> MultiVariantBuilder.builder(entry.value()).with(FurnitureSets.facingProperties()).with(PropertyDispatch.property(NordicBoiledCremeTreatsBlock.TREATS).generate(count -> Variant.variant().model(ModelLocationUtils.getModelLocation(entry.value()).withSuffix("_" + count)))))
+            .defaultItem().lang("en_us", "Boiled Creme Treats").recipe(NordicFurnitureSet::nordicFurnitureStationRecipe).register();
+
+    BlockEntry<NordicSweetRollsBlock> SWEETROLLS = REGISTRAR.object("sweetrolls").block(NordicSweetRollsBlock::new)
+            .copyInitialPropertiesFrom(() -> Blocks.OAK_PLANKS).strength(2.5F).noOcclusion()
+            .renderType(() -> net.minecraft.client.renderer.RenderType::cutout)
+            .blockState((lookup, entry) -> MultiVariantBuilder.builder(entry.value()).with(FurnitureSets.facingProperties()).with(PropertyDispatch.property(NordicSweetRollsBlock.ROLLS).generate(count -> Variant.variant().model(ModelLocationUtils.getModelLocation(entry.value()).withSuffix("_" + count)))))
+            .defaultItem().lang("en_us", "Sweetrolls").recipe(NordicFurnitureSet::nordicFurnitureStationRecipe).register();
+
+    BlockEntry<NordicMeadBottlesBlock> MEAD_BOTTLES = REGISTRAR.object("mead_bottles").block(NordicMeadBottlesBlock::new)
+            .copyInitialPropertiesFrom(() -> Blocks.OAK_PLANKS).strength(2.5F).noOcclusion()
+            .renderType(() -> net.minecraft.client.renderer.RenderType::cutout)
+            .blockState((lookup, entry) -> MultiVariantBuilder.builder(entry.value()).with(FurnitureSets.facingProperties()).with(PropertyDispatch.property(NordicMeadBottlesBlock.BOTTLES).generate(count -> Variant.variant().model(ModelLocationUtils.getModelLocation(entry.value()).withSuffix("_" + count)))))
+            .defaultItem().lang("en_us", "Mead Bottles").recipe(NordicFurnitureSet::nordicFurnitureStationRecipe).register();
+
+    BlockEntry<NordicSoulGemsBlock> SOUL_GEMS_LIGHT = REGISTRAR.object("soul_gems_light").block(NordicSoulGemsBlock::new)
+            .copyInitialPropertiesFrom(() -> Blocks.OAK_PLANKS).strength(2.5F).noOcclusion()
+            .renderType(() -> net.minecraft.client.renderer.RenderType::cutout)
+            .blockState((lookup, entry) -> MultiVariantBuilder.builder(entry.value(), Variant.variant().model(ModelLocationUtils.getModelLocation(entry.value()))).with(FurnitureSets.facingProperties()))
+            .defaultItem().lang("en_us", "Light Soul Gems").recipe(NordicFurnitureSet::nordicFurnitureStationRecipe).register();
+
+    BlockEntry<NordicSoulGemsBlock> SOUL_GEMS_DARK = REGISTRAR.object("soul_gems_dark").block(NordicSoulGemsBlock::new)
+            .copyInitialPropertiesFrom(() -> Blocks.OAK_PLANKS).strength(2.5F).noOcclusion()
+            .renderType(() -> net.minecraft.client.renderer.RenderType::cutout)
+            .blockState((lookup, entry) -> MultiVariantBuilder.builder(entry.value(), Variant.variant().model(ModelLocationUtils.getModelLocation(entry.value()))).with(FurnitureSets.facingProperties()))
+            .defaultItem().lang("en_us", "Dark Soul Gems").recipe(NordicFurnitureSet::nordicFurnitureStationRecipe).register();
+
+    BlockEntry<NordicLegacyTableBlock> TABLE_SMALL = FurnitureSets.tableSmall(REGISTRAR, WOOD_TYPE, properties -> new NordicLegacyTableBlock(properties, NordicLegacyTableBlock.Size.SMALL), "").lang("en_us", "Nordic Small Table").recipe(NordicFurnitureSet::nordicFurnitureStationRecipe).register();
+    BlockEntry<NordicLegacyTableBlock.Wide> TABLE_WIDE = FurnitureSets.tableWide(REGISTRAR, WOOD_TYPE, NordicLegacyTableBlock.Wide::new, "").lang("en_us", "Nordic Wide Table").recipe(NordicFurnitureSet::nordicFurnitureStationRecipe).register();
+    BlockEntry<NordicLegacyTableBlock.Large> TABLE_LARGE = FurnitureSets.tableLarge(REGISTRAR, WOOD_TYPE, NordicLegacyTableBlock.Large::new, "").lang("en_us", "Nordic Large Table").recipe(NordicFurnitureSet::nordicFurnitureStationRecipe).register();
+
     default void bootstrap()
     {
         CreativeModeTabHooks.get().modify(FantasyFurniture.CREATIVE_MODE_TAB.getRegistryKey(), output -> REGISTRAR
@@ -115,9 +154,9 @@ public interface NordicFurnitureSet
 
     private static <B extends Block> void nordicFurnitureStationRecipe(RecipeProvider provider, ProviderLookup lookup, BlockEntry<B> entry)
     {
-        FurnitureStationRecipe.builder(RecipeCategory.MISC, Ingredient.of(Items.OAK_PLANKS), Ingredient.of(Items.BROWN_WOOL), entry)
+        FurnitureStationRecipe.builder(RecipeCategory.MISC, Ingredient.of(net.minecraft.tags.ItemTags.PLANKS), Ingredient.of(net.minecraft.tags.ItemTags.STONE_CRAFTING_MATERIALS), entry)
                 .unlockedBy("has_oak_planks", provider.has(Items.OAK_PLANKS))
-                .unlockedBy("has_brown_wool", provider.has(Items.BROWN_WOOL))
+                .unlockedBy("has_stone", provider.has(Items.COBBLESTONE))
                 .group("furniture_set/nordic")
                 .save(provider, entry.getRegistryName());
     }

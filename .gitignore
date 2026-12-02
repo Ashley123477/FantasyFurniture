@@ -27,3 +27,13 @@ run
 
 # Ignore compiled jars
 jars
+/run-shape-validation/
+/run-consistency-client/
+/logs/
+
+*.exe
+
+/src/shapeValidation/
+/tools/
+/validation.gradle
+*.log

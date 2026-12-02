@@ -72,6 +72,10 @@ public interface FantasyFurniture
 
     RegistryEntry<CreativeModeTab> CREATIVE_MODE_TAB = FurnitureSets.creativeModeTab(REGISTRAR, "Fantasy's Furniture", () -> FURNITURE_STATION_BLOCK::asStack);
 
+    RegistryEntry<net.minecraft.core.particles.SimpleParticleType> NECROLORD_FLAME = REGISTRAR.simple(net.minecraft.core.registries.Registries.PARTICLE_TYPE, "necrolord_flame", () -> new net.minecraft.core.particles.SimpleParticleType(false)).register();
+    RegistryEntry<net.minecraft.core.particles.SimpleParticleType> SMALL_NECROLORD_FLAME = REGISTRAR.simple(net.minecraft.core.registries.Registries.PARTICLE_TYPE, "small_necrolord_flame", () -> new net.minecraft.core.particles.SimpleParticleType(false)).register();
+    RegistryEntry<net.minecraft.core.particles.SimpleParticleType> SMALL_SOUL_FLAME = REGISTRAR.simple(net.minecraft.core.registries.Registries.PARTICLE_TYPE, "small_soul_fire_flame", () -> new net.minecraft.core.particles.SimpleParticleType(false)).register();
+
     default void bootstrap()
     {
         REGISTRAR.register();

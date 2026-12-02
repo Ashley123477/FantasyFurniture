@@ -35,6 +35,6 @@ public abstract class MixinBedBlock
     {
         var blockState = level.getBlockState(pos);
         var direction = BedComponent.getBedDirection(blockState);
-        return direction;
+        return direction != null ? direction : original;
     }
 }

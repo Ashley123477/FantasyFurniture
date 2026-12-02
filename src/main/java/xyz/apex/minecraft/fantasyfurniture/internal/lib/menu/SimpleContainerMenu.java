@@ -54,7 +54,7 @@ public abstract class SimpleContainerMenu extends AbstractContainerMenu
             }
             else
             {
-                if(!moveItemStackTo(stack1, 0, slotIndex, false)) return ItemStack.EMPTY;
+                if(!moveItemStackTo(stack1, 0, slotCount, false)) return ItemStack.EMPTY;
             }
 
             if(stack1.isEmpty()) slot.setByPlayer(ItemStack.EMPTY);

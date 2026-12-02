@@ -30,6 +30,7 @@ public final class RoyalChairBlock extends BaseBlockComponentHolder implements S
     {
                 registrar.register(BlockComponentTypes.HORIZONTAL_FACING);
         registrar.register(BlockComponentTypes.WATERLOGGED);
+        registrar.register(xyz.apex.minecraft.fantasyfurniture.common.block.component.SeatComponent.COMPONENT_TYPE);
         registrar.register(DyeColorBlockComponent.COMPONENT_TYPE);
 
     }

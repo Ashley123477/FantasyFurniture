@@ -1,0 +1,237 @@
+package xyz.apex.minecraft.fantasyfurniture.common.block;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.BlockParticleOption;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.ItemInteractionResult;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.context.BlockPlaceContext;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelReader;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.IntegerProperty;
+import net.minecraft.world.level.storage.loot.LootParams;
+import net.minecraft.world.phys.BlockHitResult;
+import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.BaseBlockComponentHolder;
+import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.BlockComponentRegistrar;
+import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.types.BlockComponentTypes;
+import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.types.DyeColorBlockComponent;
+
+import java.util.List;
+
+public abstract class StackedDecorationBlock extends BaseBlockComponentHolder
+{
+    protected StackedDecorationBlock(Properties properties)
+    {
+        super(properties);
+    }
+
+    public abstract IntegerProperty getStackSizeProperty();
+
+    protected int getMinValue()
+    {
+        return getStackSizeProperty().getPossibleValues().stream().mapToInt(Integer::intValue).min().orElse(0);
+    }
+
+    protected int getMaxValue()
+    {
+        return getStackSizeProperty().getPossibleValues().stream().mapToInt(Integer::intValue).max().orElse(0);
+    }
+
+    protected boolean isForStack(ItemStack stack)
+    {
+        return stack.is(asItem());
+    }
+
+    @Override
+    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder)
+    {
+        super.createBlockStateDefinition(builder);
+        builder.add(getStackSizeProperty());
+    }
+
+    @Override
+    protected void registerComponents(BlockComponentRegistrar registrar)
+    {
+        registrar.register(BlockComponentTypes.HORIZONTAL_FACING);
+        registrar.register(BlockComponentTypes.WATERLOGGED);
+    }
+
+    protected ItemStack getPoppedStack(BlockState blockState)
+    {
+        return new ItemStack(this);
+    }
+
+    /** Whether the item can be added onto this stack (same block and dye). */
+    protected boolean canStackOnto(BlockState blockState, ItemStack stack)
+    {
+        return isForStack(stack);
+    }
+
+    @Override
+    public BlockState getStateForPlacement(BlockPlaceContext context)
+    {
+        var level = context.getLevel();
+        var pos = context.getClickedPos();
+        var targetState = level.getBlockState(pos);
+
+        if(targetState.is(this))
+        {
+            // adding to the stack, keep everything but the count
+            var property = getStackSizeProperty();
+            var amount = Math.min(getMaxValue(), targetState.getValue(property) + 1);
+
+            if(amount != targetState.getValue(property))
+            {
+                for(var i = 0; i < 5; i++)
+                {
+                    level.addParticle(new BlockParticleOption(ParticleTypes.BLOCK, targetState), pos.getX() + .5D, pos.getY() + .5D, pos.getZ() + .5D, 0D, 0D, 0D);
+                }
+            }
+
+            return targetState.setValue(property, amount);
+        }
+
+        return super.getStateForPlacement(context);
+    }
+
+    @Override
+    public boolean canBeReplaced(BlockState blockState, BlockPlaceContext context)
+    {
+        if(blockState.is(this) && canStackOnto(blockState, context.getItemInHand()) && blockState.getValue(getStackSizeProperty()) < getMaxValue())
+            return true;
+
+        return super.canBeReplaced(blockState, context);
+    }
+
+    @Override
+    protected ItemInteractionResult useItemOn(ItemStack stack, BlockState blockState, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit)
+    {
+        // empty hand goes to useWithoutItem
+        if(stack.isEmpty())
+            return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+
+        // handled by the dye component
+        if(DyeColorBlockComponent.isDye(stack))
+            return super.useItemOn(stack, blockState, level, pos, player, hand, hit);
+
+        return ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
+    }
+
+    @Override
+    protected InteractionResult useWithoutItem(BlockState blockState, Level level, BlockPos pos, Player player, BlockHitResult hit)
+    {
+        // let the offhand place onto the stack
+        if(!player.getMainHandItem().isEmpty()
+                || (canStackOnto(blockState, player.getOffhandItem()) && blockState.getValue(getStackSizeProperty()) < getMaxValue()))
+            return InteractionResult.PASS;
+
+        return shrink(blockState, level, pos, player);
+    }
+
+    private InteractionResult shrink(BlockState blockState, Level level, BlockPos pos, Player player)
+    {
+        if(level.isClientSide)
+            return InteractionResult.SUCCESS;
+
+        var property = getStackSizeProperty();
+        var count = blockState.getValue(property);
+        var popped = player.getAbilities().instabuild ? ItemStack.EMPTY : getPoppedStack(blockState);
+
+        if(count - 1 < getMinValue())
+        {
+            level.removeBlock(pos, false);
+            spawnItemRightAbove(level, pos, popped);
+            return InteractionResult.CONSUME;
+        }
+
+        var newState = blockState.setValue(property, count - 1);
+        level.playSound(null, pos, blockState.getSoundType().getPlaceSound(), SoundSource.BLOCKS, 1.0F, 1.0F);
+        level.setBlock(pos, newState, 3);
+        spawnItemRightAbove(level, pos, popped);
+        return InteractionResult.CONSUME;
+    }
+
+    @Override
+    protected List<ItemStack> getDrops(BlockState blockState, LootParams.Builder params)
+    {
+        // loot table only drops 1, so set the count here
+        var drops = super.getDrops(blockState, params);
+        var count = blockState.getValue(getStackSizeProperty()) - getMinValue() + 1;
+
+        if(count > 1)
+        {
+            for(var drop : drops)
+            {
+                if(isForStack(drop))
+                    drop.setCount(Math.min(drop.getMaxStackSize(), drop.getCount() * count));
+            }
+        }
+
+        return drops;
+    }
+
+    private void spawnItemRightAbove(Level level, BlockPos pos, ItemStack stack)
+    {
+        if(stack.isEmpty())
+            return;
+
+        var entity = new ItemEntity(level, pos.getX() + .5D, pos.getY() + 1.0D, pos.getZ() + .5D, stack);
+        entity.setPickUpDelay(10);
+        level.addFreshEntity(entity);
+    }
+
+    public static abstract class Dyeable extends StackedDecorationBlock
+    {
+        protected Dyeable(Properties properties)
+        {
+            super(properties);
+        }
+
+        @Override
+        protected void registerComponents(BlockComponentRegistrar registrar)
+        {
+            super.registerComponents(registrar);
+            registrar.register(DyeColorBlockComponent.COMPONENT_TYPE);
+        }
+
+        @Override
+        protected boolean canStackOnto(BlockState blockState, ItemStack stack)
+        {
+            if(!super.canStackOnto(blockState, stack))
+                return false;
+
+            var defaultColor = defaultBlockState().getValue(DyeColorBlockComponent.DYE_COLOR);
+            return DyeColorBlockComponent.dyeFromItemOr(stack, defaultColor) == blockState.getValue(DyeColorBlockComponent.DYE_COLOR);
+        }
+
+        @Override
+        protected List<ItemStack> getDrops(BlockState blockState, LootParams.Builder params)
+        {
+            // loot table doesnt copy the color either
+            var drops = super.getDrops(blockState, params);
+            drops.replaceAll(drop -> isForStack(drop) ? DyeColorBlockComponent.applyToItem(blockState, drop) : drop);
+            return drops;
+        }
+
+        @Override
+        protected ItemStack getPoppedStack(BlockState blockState)
+        {
+            return DyeColorBlockComponent.applyToItem(blockState, new ItemStack(this));
+        }
+
+        @Override
+        public ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState blockState)
+        {
+            var stack = super.getCloneItemStack(level, pos, blockState);
+            return DyeColorBlockComponent.applyToItem(blockState, stack);
+        }
+    }
+}

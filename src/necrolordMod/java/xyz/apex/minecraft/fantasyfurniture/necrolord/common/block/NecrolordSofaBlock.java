@@ -6,13 +6,13 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import xyz.apex.minecraft.fantasyfurniture.necrolord.common.NecrolordFurnitureSet;
-import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.BaseBlockComponentHolder;
+import xyz.apex.minecraft.fantasyfurniture.common.block.SoftFurnitureBlock;
 import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.BlockComponentRegistrar;
 import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.types.BlockComponentTypes;
 import xyz.apex.minecraft.fantasyfurniture.common.block.component.SeatComponent;
 import xyz.apex.minecraft.fantasyfurniture.common.block.SeatBlock;
 import xyz.apex.minecraft.fantasyfurniture.common.block.component.ConnectionBlockComponent;
-public final class NecrolordSofaBlock extends BaseBlockComponentHolder implements SeatBlock
+public final class NecrolordSofaBlock extends SoftFurnitureBlock implements SeatBlock
 {
     public NecrolordSofaBlock(Properties properties)
     {

@@ -51,6 +51,7 @@ public final class NordicWallLightBlock extends BaseBlockComponentHolder
     @Override
     public void animateTick(BlockState blockState, Level level, BlockPos pos, RandomSource random)
     {
+        if (blockState.getValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.WATERLOGGED)) return;
         var facing = HorizontalFacingBlockComponent.getFacing(blockState).getOpposite();
 
         var x = pos.getX() + .5D + (.12D * facing.getStepX());
