@@ -268,6 +268,46 @@ public non-sealed class BaseBlockComponentHolder extends BaseEntityBlock impleme
     }
 
     @Override
+    public boolean isBed(BlockState blockState, BlockGetter level, BlockPos pos, @Nullable LivingEntity sleeper)
+    {
+        for(var component : getComponents())
+        {
+            if(component.isBed(blockState, level, pos, sleeper))
+                return true;
+        }
+
+        return super.isBed(blockState, level, pos, sleeper);
+    }
+
+    @Override
+    public net.minecraft.core.Direction getBedDirection(BlockState blockState, net.minecraft.world.level.LevelReader level, BlockPos pos)
+    {
+        for(var component : getComponents())
+        {
+            var direction = component.getBedDirection(blockState, level, pos);
+
+            if(direction != null)
+                return direction;
+        }
+
+        return super.getBedDirection(blockState, level, pos);
+    }
+
+    @Override
+    public java.util.Optional<net.minecraft.server.level.ServerPlayer.RespawnPosAngle> getRespawnPosition(BlockState blockState, net.minecraft.world.entity.EntityType<?> type, net.minecraft.world.level.LevelReader level, BlockPos pos, float orientation)
+    {
+        for(var component : getComponents())
+        {
+            var respawn = component.getRespawnPosition(blockState, type, level, pos, orientation);
+
+            if(respawn.isPresent())
+                return respawn;
+        }
+
+        return super.getRespawnPosition(blockState, type, level, pos, orientation);
+    }
+
+    @Override
     public void onRemove(BlockState blockState, Level level, BlockPos pos, BlockState newBlockState, boolean isMoving)
     {
         if(getBlockEntity(level, pos, blockState) instanceof BlockEntityComponentHolder blockEntityComponentHolder)

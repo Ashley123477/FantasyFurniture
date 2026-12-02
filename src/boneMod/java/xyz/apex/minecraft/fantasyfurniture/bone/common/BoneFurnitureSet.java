@@ -1,5 +1,11 @@
 package xyz.apex.minecraft.fantasyfurniture.bone.common;
 
+import xyz.apex.minecraft.fantasyfurniture.bone.common.block.*;
+import xyz.apex.minecraft.fantasyfurniture.internal.lib.resgen.state.PropertyDispatch;
+import net.minecraft.data.models.model.ModelLocationUtils;
+import xyz.apex.minecraft.fantasyfurniture.internal.lib.resgen.state.MultiVariantBuilder;
+import xyz.apex.minecraft.fantasyfurniture.internal.lib.resgen.state.Variant;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -12,7 +18,6 @@ import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.CarpetBlock;
 import net.minecraft.world.level.block.state.properties.DoorHingeSide;
 import net.minecraft.world.level.block.state.properties.WoodType;
@@ -61,9 +66,6 @@ import xyz.apex.minecraft.fantasyfurniture.internal.lib.registry.entry.RegistryE
 import xyz.apex.minecraft.fantasyfurniture.internal.lib.resgen.ProviderLookup;
 import xyz.apex.minecraft.fantasyfurniture.internal.lib.resgen.ProviderTypes;
 import xyz.apex.minecraft.fantasyfurniture.internal.lib.resgen.RecipeProvider;
-import xyz.apex.minecraft.fantasyfurniture.internal.lib.resgen.state.MultiVariantBuilder;
-import xyz.apex.minecraft.fantasyfurniture.internal.lib.resgen.state.PropertyDispatch;
-import xyz.apex.minecraft.fantasyfurniture.internal.lib.resgen.state.Variant;
 import xyz.apex.minecraft.fantasyfurniture.common.FantasyFurniture;
 import xyz.apex.minecraft.fantasyfurniture.common.FurnitureSets;
 import xyz.apex.minecraft.fantasyfurniture.common.block.component.DoorComponent;
@@ -95,11 +97,8 @@ public interface BoneFurnitureSet
     MultiBlockType MB_BED_SINGLE = MultiBlockType.builder().renderAtOriginOnly().modelFrame().withPositions(new BlockPos(0, 0, 0), new BlockPos(0, 0, 1)).build();
     MultiBlockType MB_BED_DOUBLE = MultiBlockType.builder().renderAtOriginOnly().modelFrame().withPositions(new BlockPos(0, 0, 0), new BlockPos(-1, 0, 0), new BlockPos(0, 0, 1), new BlockPos(-1, 0, 1)).build();
 
-    Ingredient PLANKS_MATERIAL = Ingredient.of(
-            Blocks.OAK_PLANKS.asItem(), Blocks.SPRUCE_PLANKS.asItem(), Blocks.BIRCH_PLANKS.asItem(), Blocks.JUNGLE_PLANKS.asItem(),
-            Blocks.ACACIA_PLANKS.asItem(), Blocks.DARK_OAK_PLANKS.asItem(), Blocks.MANGROVE_PLANKS.asItem(), Blocks.CHERRY_PLANKS.asItem()
-    );
-    Ingredient STONE_MATERIAL = Ingredient.of(Blocks.STONE.asItem(), Blocks.COBBLESTONE.asItem());
+    Ingredient PLANKS_MATERIAL = Ingredient.of(net.minecraft.tags.ItemTags.PLANKS);
+    Ingredient STONE_MATERIAL = Ingredient.of(net.minecraft.tags.ItemTags.STONE_CRAFTING_MATERIALS);
 
     // Bone doors keep each hinge on its own model in every open state; the shared
     // door helper swaps the model when the door opens.
@@ -200,6 +199,48 @@ public interface BoneFurnitureSet
     BlockEntityEntry<BoneOvenBlockEntity> OVEN_BLOCK_ENTITY = REGISTRAR.object("oven").blockEntity(BoneOvenBlockEntity::new).validBlocks(SKELETON_OVEN, WITHER_OVEN).lang("en_us", "Bone Oven").register();
 
     RegistryEntry<CreativeModeTab> CREATIVE_MODE_TAB = FurnitureSets.creativeModeTab(REGISTRAR, "Bone Furniture-Set", () -> SKELETON_BED_SINGLE::asStack);
+
+    BlockEntry<BoneCandlesBlock> CANDLES = REGISTRAR.object("candles").block(BoneCandlesBlock::new)
+            .copyInitialPropertiesFrom(() -> Blocks.OAK_PLANKS).strength(2.5F).noOcclusion()
+            .renderType(() -> net.minecraft.client.renderer.RenderType::cutout)
+            .blockState((lookup, entry) -> MultiVariantBuilder.builder(entry.value(), Variant.variant().model(ModelLocationUtils.getModelLocation(entry.value()))).with(FurnitureSets.facingProperties()))
+            .lightLevel(state -> !state.getOptionalValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.WATERLOGGED).orElse(false) && state.getOptionalValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.LIT).orElse(false) ? 13 : 0).tag(net.minecraft.tags.BlockTags.CANDLES).defaultItem().lang("en_us", "Bone Candles").recipe(BoneFurnitureSet::boneFurnitureStationRecipe).register();
+
+    BlockEntry<BoneChalicesBlock> SKELETON_CHALICES = REGISTRAR.object("skeleton_chalices").block(BoneChalicesBlock::new)
+            .copyInitialPropertiesFrom(() -> Blocks.OAK_PLANKS).strength(2.5F).noOcclusion()
+            .renderType(() -> net.minecraft.client.renderer.RenderType::cutout)
+            .blockState((lookup, entry) -> MultiVariantBuilder.builder(entry.value()).with(FurnitureSets.facingProperties()).with(PropertyDispatch.property(BoneChalicesBlock.CHALICES).generate(count -> Variant.variant().model(ModelLocationUtils.getModelLocation(entry.value()).withSuffix("_" + count)))))
+            .defaultItem().lang("en_us", "Bone Chalices").recipe(BoneFurnitureSet::boneFurnitureStationRecipe).register();
+
+    BlockEntry<BoneChalicesBlock> WITHER_CHALICES = REGISTRAR.object("wither_chalices").block(BoneChalicesBlock::new)
+            .copyInitialPropertiesFrom(() -> Blocks.OAK_PLANKS).strength(2.5F).noOcclusion()
+            .renderType(() -> net.minecraft.client.renderer.RenderType::cutout)
+            .blockState((lookup, entry) -> MultiVariantBuilder.builder(entry.value()).with(FurnitureSets.facingProperties()).with(PropertyDispatch.property(BoneChalicesBlock.CHALICES).generate(count -> Variant.variant().model(ModelLocationUtils.getModelLocation(entry.value()).withSuffix("_" + count)))))
+            .defaultItem().lang("en_us", "Wither Bone Chalices").recipe(BoneFurnitureSet::boneFurnitureStationRecipe).register();
+
+    BlockEntry<BonePileBlock> SKELETON_PILE = REGISTRAR.object("skeleton_pile").block(BonePileBlock::new)
+            .copyInitialPropertiesFrom(() -> Blocks.OAK_PLANKS).strength(2.5F).noOcclusion()
+            .renderType(() -> net.minecraft.client.renderer.RenderType::cutout)
+            .blockState((lookup, entry) -> MultiVariantBuilder.builder(entry.value(), Variant.variant().model(ModelLocationUtils.getModelLocation(entry.value()))).with(FurnitureSets.facingProperties()))
+            .defaultItem().lang("en_us", "Bone Pile").recipe(BoneFurnitureSet::boneFurnitureStationRecipe).register();
+
+    BlockEntry<BonePileBlock> WITHER_PILE = REGISTRAR.object("wither_pile").block(BonePileBlock::new)
+            .copyInitialPropertiesFrom(() -> Blocks.OAK_PLANKS).strength(2.5F).noOcclusion()
+            .renderType(() -> net.minecraft.client.renderer.RenderType::cutout)
+            .blockState((lookup, entry) -> MultiVariantBuilder.builder(entry.value(), Variant.variant().model(ModelLocationUtils.getModelLocation(entry.value()))).with(FurnitureSets.facingProperties()))
+            .defaultItem().lang("en_us", "Wither Bone Pile").recipe(BoneFurnitureSet::boneFurnitureStationRecipe).register();
+
+    BlockEntry<BoneSkullBlossomsBlock> SKELETON_SKULL_BLOSSOMS = REGISTRAR.object("skeleton_skull_blossoms").block(BoneSkullBlossomsBlock::new)
+            .copyInitialPropertiesFrom(() -> Blocks.STONE).strength(2.5F).noOcclusion()
+            .blockState((lookup, entry) -> MultiVariantBuilder.builder(entry.value(), Variant.variant().model(ModelLocationUtils.getModelLocation(entry.value()))).with(FurnitureSets.facingProperties()))
+            .item().model((provider, lookup, entry) -> provider.entity(entry.value()).transform(net.minecraft.world.item.ItemDisplayContext.GUI).rotation(30F, -135F, 0F).scale(.5F).end())
+            .build().lang("en_us", "Skull Blossoms").recipe(BoneFurnitureSet::boneFurnitureStationRecipe).register();
+    BlockEntry<BoneSkullBlossomsBlock> WITHER_SKULL_BLOSSOMS = REGISTRAR.object("wither_skull_blossoms").block(BoneSkullBlossomsBlock::new)
+            .copyInitialPropertiesFrom(() -> Blocks.STONE).strength(2.5F).noOcclusion()
+            .blockState((lookup, entry) -> MultiVariantBuilder.builder(entry.value(), Variant.variant().model(ModelLocationUtils.getModelLocation(entry.value()))).with(FurnitureSets.facingProperties()))
+            .item().model((provider, lookup, entry) -> provider.entity(entry.value()).transform(net.minecraft.world.item.ItemDisplayContext.GUI).rotation(30F, -135F, 0F).scale(.5F).end())
+            .build().lang("en_us", "Wither Skull Blossoms").recipe(BoneFurnitureSet::boneFurnitureStationRecipe).register();
+    BlockEntityEntry<xyz.apex.minecraft.fantasyfurniture.bone.common.block.entity.BoneSkullBlossomsBlockEntity> SKULL_BLOSSOMS_BLOCK_ENTITY = REGISTRAR.object("skull_blossoms").blockEntity(xyz.apex.minecraft.fantasyfurniture.bone.common.block.entity.BoneSkullBlossomsBlockEntity::new).validBlocks(SKELETON_SKULL_BLOSSOMS, WITHER_SKULL_BLOSSOMS).register();
 
     default void bootstrap()
     {

@@ -70,6 +70,7 @@ public final class NordicFloorLightBlock extends BaseBlockComponentHolder
     @Override
     public void animateTick(BlockState blockState, Level level, BlockPos pos, RandomSource random)
     {
+        if (blockState.getValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.WATERLOGGED)) return;
         var multiBlockType = getRequiredComponent(BlockComponentTypes.MULTI_BLOCK).getMultiBlockType();
 
         if(MultiBlockComponent.getIndex(multiBlockType, blockState) != 0)

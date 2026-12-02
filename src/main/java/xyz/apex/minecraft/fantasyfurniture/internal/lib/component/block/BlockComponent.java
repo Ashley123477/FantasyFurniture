@@ -103,6 +103,31 @@ public sealed interface BlockComponent permits BaseBlockComponent
     @ForOverride
     void onRemove(BlockState blockState, Level level, BlockPos pos, BlockState newBlockState, boolean isMoving);
 
+    /** Whether this block counts as a bed (NeoForge re-checks this every tick while an entity sleeps). */
+    @DoNotCall
+    @ForOverride
+    default boolean isBed(BlockState blockState, BlockGetter level, BlockPos pos, @Nullable LivingEntity sleeper)
+    {
+        return false;
+    }
+
+    /** Direction from foot to head for bed blocks, or {@code null} to use the default. */
+    @DoNotCall
+    @ForOverride
+    @Nullable
+    default Direction getBedDirection(BlockState blockState, LevelReader level, BlockPos pos)
+    {
+        return null;
+    }
+
+    /** Where a player respawns when this block is their spawn point; empty to defer to other components / the default. */
+    @DoNotCall
+    @ForOverride
+    default Optional<net.minecraft.server.level.ServerPlayer.RespawnPosAngle> getRespawnPosition(BlockState blockState, net.minecraft.world.entity.EntityType<?> type, LevelReader level, BlockPos pos, float orientation)
+    {
+        return Optional.empty();
+    }
+
     @DoNotCall
     @ForOverride
     InteractionResult use(BlockState blockState, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit);

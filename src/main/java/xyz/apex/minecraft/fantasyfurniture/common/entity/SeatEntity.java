@@ -1,7 +1,7 @@
 package xyz.apex.minecraft.fantasyfurniture.common.entity;
 
-import com.google.common.base.Predicates;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
@@ -13,11 +13,13 @@ import net.minecraft.world.entity.animal.Panda;
 import net.minecraft.world.entity.animal.camel.Camel;
 import net.minecraft.world.entity.animal.horse.AbstractHorse;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.vehicle.DismountHelper;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.PushReaction;
 import org.jetbrains.annotations.Nullable;
 import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.phys.AABB;
 import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.BlockComponentHolder;
 import xyz.apex.minecraft.fantasyfurniture.internal.lib.helper.EntityHelper;
 import xyz.apex.minecraft.fantasyfurniture.common.FantasyFurniture;
@@ -54,7 +56,13 @@ public final class SeatEntity extends Entity
 
     public Optional<SeatComponent> getSittingBlockComponent()
     {
-        return getSittingBlockState().map(BlockState::getBlock).map(BlockComponentHolder.class::cast).map(componentHolder -> componentHolder.getRequiredComponent(SeatComponent.COMPONENT_TYPE));
+        // the block can change under a seat (broken, pushed, replaced) before the seat's next tick removes it;
+        // rider positioning still runs in that window, so never assume the block is still a seat
+        return getSittingBlockState()
+                .map(BlockState::getBlock)
+                .filter(BlockComponentHolder.class::isInstance)
+                .map(BlockComponentHolder.class::cast)
+                .map(componentHolder -> componentHolder.getComponent(SeatComponent.COMPONENT_TYPE));
     }
 
     @Override
@@ -62,18 +70,42 @@ public final class SeatEntity extends Entity
     {
         super.tick();
 
-        if(getPassengers().isEmpty())
-            discard();
-        if(!getSittingBlockState().map(SeatEntity::isSittable).orElse(false))
-            discard();
+        if(level().isClientSide)
+            return;
 
-        getSittingPos().ifPresent(pos -> {
-            for(var passenger : getPassengers())
+        if(getPassengers().isEmpty() || !getSittingBlockState().map(SeatEntity::isSittable).orElse(false))
+        {
+            // let riders off while this seat still exists, so they use getDismountLocationForPassenger;
+            // a removed vehicle drops its riders at their current (seated, partly in-floor) height
+            var riders = getPassengers();
+            ejectPassengers();
+            discard();
+            resyncPlayers(riders);
+            return;
+        }
+
+        for(var passenger : getPassengers())
+        {
+            if(!canSit(passenger))
             {
-                if(!canSit(passenger))
-                    passenger.unRide();
+                passenger.unRide();
+                resyncPlayers(java.util.List.of(passenger));
             }
-        });
+        }
+    }
+
+    /**
+     * A player's client places itself when it stops riding. When the server ends the ride (seat broken or removed),
+     * the client only learns that the seat is gone and would leave the player at the seated height, partly inside
+     * the floor, so send it the dismount position the server picked. Call after the seat has been removed.
+     */
+    private static void resyncPlayers(java.util.List<Entity> riders)
+    {
+        for(var rider : riders)
+        {
+            if(rider instanceof net.minecraft.server.level.ServerPlayer player && !player.isRemoved())
+                player.connection.teleport(player.getX(), player.getY(), player.getZ(), player.getYRot(), player.getXRot());
+        }
     }
 
     @Override
@@ -110,6 +142,50 @@ public final class SeatEntity extends Entity
     {
         onStopSitting(passenger);
         super.removePassenger(passenger);
+    }
+
+    @Override
+    public Vec3 getDismountLocationForPassenger(LivingEntity passenger)
+    {
+        var pos = getSittingPos().orElseGet(this::blockPosition);
+        var facing = passenger.getDirection();
+        Direction[] directions = { facing, facing.getClockWise(), facing.getCounterClockWise(), facing.getOpposite() };
+
+        // prefer standing up beside the seat, in the direction the rider is looking
+        for(var direction : directions)
+        {
+            var target = pos.relative(direction);
+
+            for(var dy : new int[] { 0, -1, 1 })
+            {
+                var standPos = target.above(dy);
+                var floor = level().getBlockFloorHeight(standPos);
+
+                if(!DismountHelper.isBlockFloorValid(floor))
+                    continue;
+
+                var location = Vec3.upFromBottomCenterOf(standPos, floor);
+
+                for(var pose : passenger.getDismountPoses())
+                {
+                    if(DismountHelper.canDismountTo(level(), passenger, passenger.getLocalBoundsForPose(pose).move(location)))
+                    {
+                        passenger.setPose(pose);
+                        return location;
+                    }
+                }
+            }
+        }
+
+        // nowhere free beside it: stand on top of the seat block
+        var shape = level().getBlockState(pos).getCollisionShape(level(), pos);
+        var top = shape.isEmpty() ? 0D : shape.max(Direction.Axis.Y);
+        var location = new Vec3(pos.getX() + .5D, pos.getY() + top, pos.getZ() + .5D);
+
+        if(DismountHelper.canDismountTo(level(), passenger, passenger.getLocalBoundsForPose(Pose.STANDING).move(location)))
+            return location;
+
+        return super.getDismountLocationForPassenger(passenger);
     }
 
     @Override
@@ -171,8 +247,14 @@ public final class SeatEntity extends Entity
     @Nullable
     public static SeatEntity findAssociatedSeat(Level level, Entity entity)
     {
-        var seats = level.getEntities(FantasyFurniture.SEAT_ENTITY, entity.getBoundingBox().inflate(1D), Predicates.alwaysTrue());
-        return seats.isEmpty() ? null : seats.get(0);
+        return entity.getVehicle() instanceof SeatEntity seat ? seat : null;
+    }
+
+    public static boolean isOccupied(Level level, BlockPos pos)
+    {
+        return !level.getEntities(FantasyFurniture.SEAT_ENTITY, new AABB(pos),
+                seat -> !seat.isRemoved() && !seat.getPassengers().isEmpty()
+                        && seat.getSittingPos().filter(pos::equals).isPresent()).isEmpty();
     }
 
     private static void onStartSitting(Entity entity)

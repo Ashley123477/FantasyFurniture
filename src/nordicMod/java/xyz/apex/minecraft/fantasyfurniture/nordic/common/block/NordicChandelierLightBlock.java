@@ -45,6 +45,7 @@ public final class NordicChandelierLightBlock extends BaseBlockComponentHolder
     @Override
     public void animateTick(BlockState blockState, Level level, BlockPos pos, RandomSource random)
     {
+        if (blockState.getValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.WATERLOGGED)) return;
         var x = pos.getX() + .5D;
         var y = pos.getY() + .65D;
         var z = pos.getZ() + .5D;

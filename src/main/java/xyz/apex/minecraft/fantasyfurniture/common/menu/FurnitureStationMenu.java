@@ -209,28 +209,26 @@ public final class FurnitureStationMenu extends AbstractContainerMenu
             {
                 item.onCraftedBy(stack2, player.level(), player);
 
-                if(!moveItemStackTo(stack2, 4, 38, true))
+                if(!moveItemStackTo(stack2, 4, 40, true))
                     return ItemStack.EMPTY;
 
                 slot.onQuickCraft(stack2, stack);
             }
             else if(index >= 0 && index < 3)
             {
-                if(!moveItemStackTo(stack2, 4, 38, false))
+                if(!moveItemStackTo(stack2, 4, 40, false))
                     return ItemStack.EMPTY;
             }
             else if(index >= 4 && index < 31)
             {
-                if(!moveItemStackTo(stack2, 0, 3, false))
-                    return ItemStack.EMPTY;
-                if(!moveItemStackTo(stack2, 31, 40, false))
+                // main inventory: try the inputs first, otherwise move to the hotbar
+                if(!moveItemStackTo(stack2, 0, 3, false) && !moveItemStackTo(stack2, 31, 40, false))
                     return ItemStack.EMPTY;
             }
             else if(index >= 31 && index < 40)
             {
-                if(!moveItemStackTo(stack2, 0, 3, false))
-                    return ItemStack.EMPTY;
-                if(!moveItemStackTo(stack2, 4, 31, false))
+                // hotbar: try the inputs first, otherwise move to the main inventory
+                if(!moveItemStackTo(stack2, 0, 3, false) && !moveItemStackTo(stack2, 4, 31, false))
                     return ItemStack.EMPTY;
             }
 

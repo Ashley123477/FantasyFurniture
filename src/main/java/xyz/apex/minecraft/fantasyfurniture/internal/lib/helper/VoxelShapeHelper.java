@@ -84,7 +84,7 @@ public interface VoxelShapeHelper
      */
     static VoxelShape rotateHorizontal(VoxelShape shape, Direction side)
     {
-        return rotate(shape, box -> rotateHorizontal(box, side));
+        return HorizontalShapeCache.get(shape, side);
     }
 
     /**

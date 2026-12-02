@@ -1,23 +1,26 @@
 package xyz.apex.minecraft.fantasyfurniture.dunmer.common;
 
+import xyz.apex.minecraft.fantasyfurniture.dunmer.common.block.*;
+import xyz.apex.minecraft.fantasyfurniture.internal.lib.resgen.state.PropertyDispatch;
+import net.minecraft.data.models.model.ModelLocationUtils;
+import xyz.apex.minecraft.fantasyfurniture.internal.lib.resgen.state.MultiVariantBuilder;
+import xyz.apex.minecraft.fantasyfurniture.internal.lib.resgen.state.Variant;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.recipes.RecipeCategory;
-import net.minecraft.data.models.model.ModelLocationUtils;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.contents.TranslatableContents;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.CarpetBlock;
 import net.minecraft.world.level.block.state.properties.WoodType;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.jetbrains.annotations.ApiStatus;
-import xyz.apex.minecraft.fantasyfurniture.dunmer.common.block.*;
 import xyz.apex.minecraft.fantasyfurniture.dunmer.common.block.entity.DunmerCookingSpitBlockEntity;
 import xyz.apex.minecraft.fantasyfurniture.internal.Services;
 import xyz.apex.minecraft.fantasyfurniture.internal.lib.hook.CreativeModeTabHooks;
@@ -30,9 +33,6 @@ import xyz.apex.minecraft.fantasyfurniture.internal.lib.registry.entry.RegistryE
 import xyz.apex.minecraft.fantasyfurniture.internal.lib.resgen.ProviderLookup;
 import xyz.apex.minecraft.fantasyfurniture.internal.lib.resgen.ProviderTypes;
 import xyz.apex.minecraft.fantasyfurniture.internal.lib.resgen.RecipeProvider;
-import xyz.apex.minecraft.fantasyfurniture.internal.lib.resgen.state.MultiVariantBuilder;
-import xyz.apex.minecraft.fantasyfurniture.internal.lib.resgen.state.PropertyDispatch;
-import xyz.apex.minecraft.fantasyfurniture.internal.lib.resgen.state.Variant;
 import xyz.apex.minecraft.fantasyfurniture.common.block.component.FurnaceBlockComponent;
 import xyz.apex.minecraft.fantasyfurniture.common.FantasyFurniture;
 import xyz.apex.minecraft.fantasyfurniture.common.FurnitureSets;
@@ -64,11 +64,8 @@ public interface DunmerFurnitureSet
     MultiBlockType MB_BED_SINGLE = MultiBlockType.builder().renderAtOriginOnly().modelFrame().withPositions(new BlockPos(0, 0, 0), new BlockPos(0, 0, 1)).build();
     MultiBlockType MB_BED_DOUBLE = MultiBlockType.builder().renderAtOriginOnly().modelFrame().withPositions(new BlockPos(0, 0, 0), new BlockPos(-1, 0, 0), new BlockPos(0, 0, 1), new BlockPos(-1, 0, 1)).build();
 
-    Ingredient PLANKS_MATERIAL = Ingredient.of(
-            Blocks.OAK_PLANKS.asItem(), Blocks.SPRUCE_PLANKS.asItem(), Blocks.BIRCH_PLANKS.asItem(), Blocks.JUNGLE_PLANKS.asItem(),
-            Blocks.ACACIA_PLANKS.asItem(), Blocks.DARK_OAK_PLANKS.asItem(), Blocks.MANGROVE_PLANKS.asItem(), Blocks.CHERRY_PLANKS.asItem()
-    );
-    Ingredient STONE_MATERIAL = Ingredient.of(Blocks.STONE.asItem(), Blocks.COBBLESTONE.asItem());
+    Ingredient PLANKS_MATERIAL = Ingredient.of(net.minecraft.tags.ItemTags.PLANKS);
+    Ingredient STONE_MATERIAL = Ingredient.of(net.minecraft.tags.ItemTags.STONE_CRAFTING_MATERIALS);
 
     BlockEntry<Block> WOOL = FurnitureSets.wool(REGISTRAR, Block::new).lang("en_us", "Dunmer Wool").recipe(DunmerFurnitureSet::dunmerFurnitureStationRecipe).register();
     BlockEntry<CarpetBlock> CARPET = FurnitureSets.carpet(REGISTRAR, CarpetBlock::new, WOOL).lang("en_us", "Dunmer Carpet").recipe(DunmerFurnitureSet::dunmerFurnitureStationRecipe).register();
@@ -118,6 +115,18 @@ public interface DunmerFurnitureSet
     BlockEntityEntry<DunmerCookingSpitBlockEntity> COOKING_SPIT_BLOCK_ENTITY = REGISTRAR.object("cooking_spit").blockEntity(DunmerCookingSpitBlockEntity::new).validBlocks(COOKING_SPIT).lang("en_us", "Dunmer Cooking Spit").register();
 
     RegistryEntry<CreativeModeTab> CREATIVE_MODE_TAB = FurnitureSets.creativeModeTab(REGISTRAR, "Dunmer Furniture-Set", () -> BED_SINGLE::asStack);
+
+    BlockEntry<DunmerPotteryBlock> POTTERY_0 = REGISTRAR.object("pottery_0").block(DunmerPotteryBlock::new)
+            .copyInitialPropertiesFrom(() -> Blocks.OAK_PLANKS).strength(2.5F).noOcclusion()
+            .renderType(() -> net.minecraft.client.renderer.RenderType::cutout)
+            .blockState((lookup, entry) -> MultiVariantBuilder.builder(entry.value(), Variant.variant().model(ModelLocationUtils.getModelLocation(entry.value()))).with(FurnitureSets.facingProperties()))
+            .defaultItem().lang("en_us", "Dunmer Pottery 1").recipe(DunmerFurnitureSet::dunmerFurnitureStationRecipe).register();
+
+    BlockEntry<DunmerPotteryBlock> POTTERY_1 = REGISTRAR.object("pottery_1").block(DunmerPotteryBlock::new)
+            .copyInitialPropertiesFrom(() -> Blocks.OAK_PLANKS).strength(2.5F).noOcclusion()
+            .renderType(() -> net.minecraft.client.renderer.RenderType::cutout)
+            .blockState((lookup, entry) -> MultiVariantBuilder.builder(entry.value(), Variant.variant().model(ModelLocationUtils.getModelLocation(entry.value()))).with(FurnitureSets.facingProperties()))
+            .defaultItem().lang("en_us", "Dunmer Pottery 2").recipe(DunmerFurnitureSet::dunmerFurnitureStationRecipe).register();
 
     default void bootstrap()
     {

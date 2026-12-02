@@ -46,8 +46,8 @@ public final class RoyalChandelierLightBlock extends BaseBlockComponentHolder
         var y = pos.getY() + .875D;
         var z = pos.getZ() + .5D;
 
-        for(var dx : new double[] { .275D, .275D, -.275D, -.275D })
-        for(var dz : new double[] { .275D, -.275D, .275D, -.275D })
+        for(var dx : new double[] { .275D, -.275D })
+        for(var dz : new double[] { .275D, -.275D })
         {
             level.addParticle(net.minecraft.core.particles.ParticleTypes.SMOKE, x + dx, y, z + dz, 0D, 0D, 0D);
             level.addParticle(net.minecraft.core.particles.ParticleTypes.FLAME, x + dx, y, z + dz, 0D, 0D, 0D);

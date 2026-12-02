@@ -88,11 +88,8 @@ public interface DecorationsFurnitureSet
     Registrar REGISTRAR = Registrar.create(ID);
     Component JEI_NAME = Component.translatable("gui.jei.category.furniture_set.decorations");
 
-    Ingredient PLANKS_MATERIAL = Ingredient.of(
-            Blocks.OAK_PLANKS.asItem(), Blocks.SPRUCE_PLANKS.asItem(), Blocks.BIRCH_PLANKS.asItem(), Blocks.JUNGLE_PLANKS.asItem(),
-            Blocks.ACACIA_PLANKS.asItem(), Blocks.DARK_OAK_PLANKS.asItem(), Blocks.MANGROVE_PLANKS.asItem(), Blocks.CHERRY_PLANKS.asItem()
-    );
-    Ingredient STONE_MATERIAL = Ingredient.of(Blocks.STONE.asItem(), Blocks.COBBLESTONE.asItem());
+    Ingredient PLANKS_MATERIAL = Ingredient.of(net.minecraft.tags.ItemTags.PLANKS);
+    Ingredient STONE_MATERIAL = Ingredient.of(net.minecraft.tags.ItemTags.STONE_CRAFTING_MATERIALS);
 
     BlockEntry<DecorationsBowlBlock> BOWL_EMPTY = REGISTRAR.object("bowl_empty")
             .block(DecorationsBowlBlock::new)

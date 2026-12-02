@@ -45,7 +45,7 @@ public final class NecrolordChandelierLightBlock extends BaseBlockComponentHolde
         var z = pos.getZ() + .5D;
 
         level.addParticle(net.minecraft.core.particles.ParticleTypes.SMOKE, x, y, z, 0D, 0D, 0D);
-        level.addParticle(net.minecraft.core.particles.ParticleTypes.FLAME, x, y, z, 0D, 0D, 0D);
+        level.addParticle(xyz.apex.minecraft.fantasyfurniture.common.FantasyFurniture.NECROLORD_FLAME.value(), x, y, z, 0D, 0D, 0D);
     }
 
 }

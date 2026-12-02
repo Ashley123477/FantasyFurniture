@@ -74,11 +74,8 @@ public interface RoyalFurnitureSet
     MultiBlockType MB_BED_SINGLE = MultiBlockType.builder().renderAtOriginOnly().modelFrame().withPositions(new BlockPos(0, 0, 0), new BlockPos(0, 0, 1)).build();
     MultiBlockType MB_BED_DOUBLE = MultiBlockType.builder().renderAtOriginOnly().modelFrame().withPositions(new BlockPos(0, 0, 0), new BlockPos(-1, 0, 0), new BlockPos(0, 0, 1), new BlockPos(-1, 0, 1)).build();
 
-    Ingredient PLANKS_MATERIAL = Ingredient.of(
-            Blocks.OAK_PLANKS.asItem(), Blocks.SPRUCE_PLANKS.asItem(), Blocks.BIRCH_PLANKS.asItem(), Blocks.JUNGLE_PLANKS.asItem(),
-            Blocks.ACACIA_PLANKS.asItem(), Blocks.DARK_OAK_PLANKS.asItem(), Blocks.MANGROVE_PLANKS.asItem(), Blocks.CHERRY_PLANKS.asItem()
-    );
-    Ingredient STONE_MATERIAL = Ingredient.of(Blocks.STONE.asItem(), Blocks.COBBLESTONE.asItem());
+    Ingredient PLANKS_MATERIAL = Ingredient.of(net.minecraft.tags.ItemTags.PLANKS);
+    Ingredient STONE_MATERIAL = Ingredient.of(net.minecraft.tags.ItemTags.STONE_CRAFTING_MATERIALS);
 
     // region: Blocks
     // Wool and carpet are dyed through their block state dye color; the two-layer
@@ -171,7 +168,7 @@ public interface RoyalFurnitureSet
             .block(RoyalCandelabraBlock::new)
             .copyInitialPropertiesFrom(() -> Blocks.OAK_PLANKS)
             .sound(WOOD_TYPE.soundType())
-            .lightLevel(14)
+            .lightLevel(state -> !state.getOptionalValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.WATERLOGGED).orElse(false) ? 14 : 0)
             .blockState((lookup, entry) -> RoyalFurnitureSet.facingBlockState(entry.value(), Variant.variant().model(ModelLocationUtils.getModelLocation(entry.value()))))
             .defaultItem()
             .recipe(RoyalFurnitureSet::royalFurnitureStationRecipe)

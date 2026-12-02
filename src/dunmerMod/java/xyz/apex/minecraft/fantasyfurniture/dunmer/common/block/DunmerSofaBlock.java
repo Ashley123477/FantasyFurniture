@@ -5,7 +5,7 @@ import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.BaseBlockComponentHolder;
+import xyz.apex.minecraft.fantasyfurniture.common.block.SoftFurnitureBlock;
 import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.BlockComponentRegistrar;
 import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.types.BlockComponentTypes;
 import xyz.apex.minecraft.fantasyfurniture.common.block.SeatBlock;
@@ -13,7 +13,7 @@ import xyz.apex.minecraft.fantasyfurniture.common.block.component.ConnectionBloc
 import xyz.apex.minecraft.fantasyfurniture.common.block.component.SeatComponent;
 import xyz.apex.minecraft.fantasyfurniture.common.block.property.ConnectionType;
 
-public final class DunmerSofaBlock extends BaseBlockComponentHolder implements SeatBlock
+public final class DunmerSofaBlock extends SoftFurnitureBlock implements SeatBlock
 {
     public DunmerSofaBlock(Properties properties)
     {

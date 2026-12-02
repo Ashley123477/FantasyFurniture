@@ -4,27 +4,20 @@ NeoForge 1.21.1 port. Requires Java 21.
 
 ## Building
 
-Generate resources before building, including from a fresh clone:
+Run datagen before building, including on a fresh clone:
 
-```powershell
-java -jar gradle/wrapper/gradle-wrapper.jar runData build
 ```
-
-`src/generated` is intentionally ignored by Git. Building without datagen can
-produce jars without the generated models, recipes, tags, and translations.
-The wrapper-JAR invocation also works when the checkout path contains `&`.
+./gradlew runData build
+```
 
 ## Installation
 
-The core jar (`fantasyfurniture-1.21.1-10.1.jar`) contains only the shared core.
-Install it alongside whichever individual furniture-set jars you want to use.
+For everything, install `fantasyfurniture_complete-1.21.1-10.5.jar` on its own.
+It includes the core and all furniture sets.
 
-For the full suite, install `fantasyfurniture_complete-1.21.1-10.1.jar` by itself.
-It embeds the core and all furniture sets.
+To pick sets, install the core jar (`fantasyfurniture-1.21.1-10.5.jar`) plus the set jars you want.
+Don't mix the complete jar with the core or set jars.
 
-Do not install the complete jar alongside the standalone core or individual set jars.
+JEI and REI support is optional and not bundled.
 
-JEI and REI are optional integrations and are not bundled.
-
-Upstream authorship and GPL licensing are retained in `LICENSE`, the module
-metadata, and the embedded framework's provenance documentation.
+Original mod by ApexModder and Viscerus, licensed under the GPL (see `LICENSE`).

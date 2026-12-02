@@ -50,7 +50,7 @@ public final class FurnitureStationJeiPlugin implements IModPlugin
                 FurnitureStationMenu.class,
                 FantasyFurniture.FURNITURE_STATION_MENU.value(),
                 RECIPE_TYPE.get(),
-                FurnitureStationMenu.SLOT_BINDING_AGENT,
+                0, // menu slots 0-2 are the station inputs (binding agent, A, B)
                 FurnitureStationMenu.SLOT_COUNT,
                 FurnitureStationMenu.SLOT_COUNT + 1,
                 (9 * 3) + 9

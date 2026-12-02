@@ -52,11 +52,11 @@ public final class RoyalCandelabraBlock extends BaseBlockComponentHolder
         var stepZ = facing.getStepZ();
 
         level.addParticle(net.minecraft.core.particles.ParticleTypes.SMOKE, x, y, z, 0D, 0D, 0D);
-        level.addParticle(net.minecraft.core.particles.ParticleTypes.FLAME, x, y, z, 0D, 0D, 0D);
+        level.addParticle(net.minecraft.core.particles.ParticleTypes.SMALL_FLAME, x, y, z, 0D, 0D, 0D);
         level.addParticle(net.minecraft.core.particles.ParticleTypes.SMOKE, x + stepX * .25D, y - .05D, z + stepZ * .25D, 0D, 0D, 0D);
-        level.addParticle(net.minecraft.core.particles.ParticleTypes.FLAME, x + stepX * .25D, y - .05D, z + stepZ * .25D, 0D, 0D, 0D);
+        level.addParticle(net.minecraft.core.particles.ParticleTypes.SMALL_FLAME, x + stepX * .25D, y - .05D, z + stepZ * .25D, 0D, 0D, 0D);
         level.addParticle(net.minecraft.core.particles.ParticleTypes.SMOKE, x - stepX * .25D, y - .05D, z - stepZ * .25D, 0D, 0D, 0D);
-        level.addParticle(net.minecraft.core.particles.ParticleTypes.FLAME, x - stepX * .25D, y - .05D, z - stepZ * .25D, 0D, 0D, 0D);
+        level.addParticle(net.minecraft.core.particles.ParticleTypes.SMALL_FLAME, x - stepX * .25D, y - .05D, z - stepZ * .25D, 0D, 0D, 0D);
     }
 
 }

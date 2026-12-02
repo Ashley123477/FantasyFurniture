@@ -27,3 +27,16 @@ run
 
 # Ignore compiled jars
 jars
+# Isolated shape regression worlds and native check logs
+/run-shape-validation/
+/run-consistency-client/
+/logs/
+
+# Never commit executables
+*.exe
+
+# Local test and release tooling
+/src/shapeValidation/
+/tools/
+/validation.gradle
+*.log

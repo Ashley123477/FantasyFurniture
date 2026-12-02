@@ -62,7 +62,7 @@ public final class NameableBlockEntityComponent extends BaseBlockEntityComponent
     public void serializeInto(CompoundTag tag, boolean forNetwork, HolderLookup.Provider registries)
     {
         if(customName != null)
-            tag.putString(NBT_CUSTOM_NAME, Component.Serializer.toJson(customName, getGameObject().getLevel().registryAccess()));
+            tag.putString(NBT_CUSTOM_NAME, Component.Serializer.toJson(customName, registries));
     }
 
     @Override
@@ -71,7 +71,7 @@ public final class NameableBlockEntityComponent extends BaseBlockEntityComponent
         customName = null;
 
         if(tag.contains(NBT_CUSTOM_NAME, Tag.TAG_STRING))
-            customName = Component.Serializer.fromJson(tag.getString(NBT_CUSTOM_NAME), getGameObject().getLevel().registryAccess());
+            customName = Component.Serializer.fromJson(tag.getString(NBT_CUSTOM_NAME), registries);
     }
 
     @Override

@@ -6,13 +6,13 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import xyz.apex.minecraft.fantasyfurniture.royal.common.RoyalFurnitureSet;
-import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.BaseBlockComponentHolder;
+import xyz.apex.minecraft.fantasyfurniture.common.block.SoftFurnitureBlock;
 import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.BlockComponentRegistrar;
 import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.types.BlockComponentTypes;
 import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.types.DyeColorBlockComponent;
 import xyz.apex.minecraft.fantasyfurniture.common.block.component.SeatComponent;
 import xyz.apex.minecraft.fantasyfurniture.common.block.SeatBlock;
-public final class RoyalCushionBlock extends BaseBlockComponentHolder implements SeatBlock
+public final class RoyalCushionBlock extends SoftFurnitureBlock implements SeatBlock
 {
     public RoyalCushionBlock(Properties properties)
     {
@@ -30,6 +30,7 @@ public final class RoyalCushionBlock extends BaseBlockComponentHolder implements
     {
                 registrar.register(BlockComponentTypes.HORIZONTAL_FACING);
         registrar.register(BlockComponentTypes.WATERLOGGED);
+        registrar.register(xyz.apex.minecraft.fantasyfurniture.common.block.component.SeatComponent.COMPONENT_TYPE);
         registrar.register(DyeColorBlockComponent.COMPONENT_TYPE);
 
     }

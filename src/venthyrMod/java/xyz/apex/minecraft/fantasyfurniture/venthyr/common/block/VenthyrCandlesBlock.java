@@ -31,6 +31,7 @@ public final class VenthyrCandlesBlock extends BaseBlockComponentHolder
     public VenthyrCandlesBlock(Properties properties)
     {
         super(properties);
+        registerDefaultState(defaultBlockState().setValue(BlockStateProperties.LIT, false));
     }
 
     @Override
@@ -81,13 +82,34 @@ public final class VenthyrCandlesBlock extends BaseBlockComponentHolder
     @Override
     protected InteractionResult useWithoutItem(BlockState blockState, Level level, BlockPos pos, Player player, BlockHitResult hit)
     {
-        if(player.getMainHandItem().isEmpty() && isLit(blockState))
+        if(player.getAbilities().mayBuild && player.getMainHandItem().isEmpty() && isLit(blockState))
         {
             extinguish(player, blockState, level, pos);
             return InteractionResult.sidedSuccess(level.isClientSide);
         }
 
         return InteractionResult.PASS;
+    }
+
+    @Override
+    protected net.minecraft.world.ItemInteractionResult useItemOn(net.minecraft.world.item.ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, net.minecraft.world.InteractionHand hand, BlockHitResult hit)
+    {
+        boolean flint = stack.is(net.minecraft.world.item.Items.FLINT_AND_STEEL);
+        if ((flint || stack.is(net.minecraft.world.item.Items.FIRE_CHARGE)) && canBeLit(state))
+        {
+            if (!level.isClientSide)
+            {
+                level.setBlock(pos, state.setValue(BlockStateProperties.LIT, true), 11);
+                level.playSound(null, pos, flint ? SoundEvents.FLINTANDSTEEL_USE : SoundEvents.FIRECHARGE_USE, SoundSource.BLOCKS, 1F, 1F);
+                if (!player.getAbilities().instabuild)
+                {
+                    if (flint) stack.hurtAndBreak(1, player, net.minecraft.world.entity.LivingEntity.getSlotForHand(hand));
+                    else stack.shrink(1);
+                }
+            }
+            return net.minecraft.world.ItemInteractionResult.sidedSuccess(level.isClientSide);
+        }
+        return super.useItemOn(stack, state, level, pos, player, hand, hit);
     }
 
     private boolean canBeLit(BlockState blockState)

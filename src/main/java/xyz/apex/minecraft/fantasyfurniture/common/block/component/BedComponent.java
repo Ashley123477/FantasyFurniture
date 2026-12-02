@@ -8,7 +8,11 @@ import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.monster.Monster;
+import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.entity.npc.Villager;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.BlockGetter;
@@ -73,6 +77,81 @@ public final class BedComponent extends BaseBlockComponent
     public void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder)
     {
         builder.add(OCCUPIED);
+    }
+
+    @Override
+    public boolean isBed(BlockState blockState, BlockGetter level, BlockPos pos, @Nullable LivingEntity sleeper)
+    {
+        // Without this NeoForge's LivingEntity#checkBedExists fails on the next tick and the sleeper is kicked out.
+        return true;
+    }
+
+    @Override
+    public Direction getBedDirection(BlockState blockState, net.minecraft.world.level.LevelReader level, BlockPos pos)
+    {
+        // our beds face away from the head, vanilla's FACING points foot -> head
+        return blockState.getValue(HorizontalFacingBlockComponent.FACING).getOpposite();
+    }
+
+    @Override
+    public Optional<ServerPlayer.RespawnPosAngle> getRespawnPosition(BlockState blockState, EntityType<?> type, net.minecraft.world.level.LevelReader level, BlockPos pos, float orientation)
+    {
+        // vanilla only respawns players at instanceof BedBlock; mirror its logic with our corrected direction
+        if(!(level instanceof Level realLevel) || !BedBlock.canSetSpawn(realLevel))
+            return Optional.empty();
+
+        var direction = getBedDirection(blockState, level, pos);
+        return BedBlock.findStandUpPosition(type, level, pos, direction, orientation).map(standUp -> ServerPlayer.RespawnPosAngle.of(standUp, pos));
+    }
+
+    /**
+     * Re-runs the vanilla sleep checks for our beds. ServerPlayer#startSleepInBed reads the raw FACING property,
+     * which on our beds points from head to foot (the reverse of vanilla), so its range and "obstructed" checks look
+     * at the wrong end of the bed. Returns the corrected problem, or {@code vanillaProblem} if this isn't our bed.
+     */
+    @Nullable
+    public static Player.BedSleepingProblem checkCanSleep(ServerPlayer player, BlockPos pos, BlockState blockState, @Nullable Player.BedSleepingProblem vanillaProblem)
+    {
+        var direction = getBedDirection(blockState); // foot -> head, null if not our bed
+
+        // these come before the direction-dependent checks in vanilla, so they're already correct
+        if(direction == null || vanillaProblem == Player.BedSleepingProblem.OTHER_PROBLEM || vanillaProblem == Player.BedSleepingProblem.NOT_POSSIBLE_HERE)
+            return vanillaProblem;
+
+        var level = player.serverLevel();
+        var foot = pos.relative(direction.getOpposite());
+
+        if(!isReachable(player, pos) && !isReachable(player, foot))
+            return Player.BedSleepingProblem.TOO_FAR_AWAY;
+        if(isSuffocating(level, pos.above()) || isSuffocating(level, foot.above()))
+            return Player.BedSleepingProblem.OBSTRUCTED;
+
+        player.setRespawnPosition(level.dimension(), pos, player.getYRot(), false, true);
+
+        if(level.isDay())
+            return Player.BedSleepingProblem.NOT_POSSIBLE_NOW;
+
+        if(!player.isCreative())
+        {
+            var center = Vec3.atBottomCenterOf(pos);
+            var monsters = level.getEntitiesOfClass(Monster.class, new AABB(center.x - 8D, center.y - 5D, center.z - 8D, center.x + 8D, center.y + 5D, center.z + 8D), monster -> monster.isPreventingPlayerRest(player));
+
+            if(!monsters.isEmpty())
+                return Player.BedSleepingProblem.NOT_SAFE;
+        }
+
+        return null;
+    }
+
+    private static boolean isReachable(Player player, BlockPos pos)
+    {
+        var center = Vec3.atBottomCenterOf(pos);
+        return Math.abs(player.getX() - center.x) <= 3D && Math.abs(player.getY() - center.y) <= 2D && Math.abs(player.getZ() - center.z) <= 3D;
+    }
+
+    private static boolean isSuffocating(Level level, BlockPos pos)
+    {
+        return level.getBlockState(pos).isSuffocating(level, pos);
     }
 
     @Override

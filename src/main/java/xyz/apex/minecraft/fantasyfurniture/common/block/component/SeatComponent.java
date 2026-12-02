@@ -48,8 +48,11 @@ public final class SeatComponent extends BaseBlockComponent implements SeatBlock
         var seatPos = getSittingPos(level, blockState, pos);
         var seatBlockState = level.getBlockState(seatPos);
 
-        if(!SeatEntity.isSittable(seatBlockState))
+        if(!SeatEntity.isSittable(seatBlockState) || SeatEntity.isOccupied(level, seatPos))
             return InteractionResultHelper.BlockUse.noActionTaken();
+
+        if(level.isClientSide)
+            return InteractionResultHelper.BlockUse.succeedAndSwingArmBothSides(true);
 
         var seat = FantasyFurniture.SEAT_ENTITY.create(level);
 
@@ -58,9 +61,14 @@ public final class SeatComponent extends BaseBlockComponent implements SeatBlock
 
         seat.setSittingPos(seatPos);
         seat.setPos(seatPos.getCenter().subtract(0D, .25D, 0D));
+        if(!level.addFreshEntity(seat))
+            return InteractionResult.PASS;
         seater.unRide();
-        seater.startRiding(seat, true);
-        level.addFreshEntity(seat);
+        if(!seater.startRiding(seat, true))
+        {
+            seat.discard();
+            return InteractionResult.PASS;
+        }
         return InteractionResultHelper.BlockUse.succeedAndSwingArmBothSides(level.isClientSide);
     }
 

@@ -228,7 +228,7 @@ public interface FurnitureSets
                 .block(blockFactory)
                 .copyInitialPropertiesFrom(() -> Blocks.WALL_TORCH)
                 .sound(woodType.soundType())
-                .lightLevel(14)
+                .lightLevel(blockState -> !blockState.getOptionalValue(BlockStateProperties.WATERLOGGED).orElse(false) ? 14 : 0)
                 .blockState((lookup, entry) -> MultiVariantBuilder
                         .builder(
                                 entry.value(),
@@ -247,7 +247,7 @@ public interface FurnitureSets
                 .block(blockFactory)
                 .copyInitialPropertiesFrom(() -> Blocks.TORCH)
                 .sound(woodType.soundType())
-                .lightLevel(14)
+                .lightLevel(blockState -> !blockState.getOptionalValue(BlockStateProperties.WATERLOGGED).orElse(false) ? 14 : 0)
                 .blockState((lookup, entry) -> MultiVariantBuilder.builder(entry.value(), Variant.variant().model(ModelLocationUtils.getModelLocation(entry.value()))))
                 .tag(Tags.Blocks.PLACEMENT_VISUALIZER)
                 .defaultItem()
@@ -261,7 +261,7 @@ public interface FurnitureSets
                 .block(blockFactory)
                 .copyInitialPropertiesFrom(() -> Blocks.TORCH)
                 .sound(woodType.soundType())
-                .lightLevel(14)
+                .lightLevel(blockState -> !blockState.getOptionalValue(BlockStateProperties.WATERLOGGED).orElse(false) ? 14 : 0)
                 .blockState((lookup, entry) -> MultiVariantBuilder
                         .builder(
                                 entry.value(),

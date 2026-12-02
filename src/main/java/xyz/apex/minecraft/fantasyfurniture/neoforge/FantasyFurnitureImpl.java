@@ -41,6 +41,13 @@ public final class FantasyFurnitureImpl implements FantasyFurniture
             if(!states.isEmpty())
                 event.addStatesToPoi(PoiTypes.HOME, states);
         }));
+
+        // our beds' FACING is reversed relative to vanilla, which breaks the vanilla sleep range/obstruction checks
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(net.neoforged.neoforge.event.entity.player.CanPlayerSleepEvent.class, event -> {
+            // leave it alone if another mod already changed the outcome
+            if(event.getProblem() == event.getVanillaProblem())
+                event.setProblem(xyz.apex.minecraft.fantasyfurniture.common.block.component.BedComponent.checkCanSleep(event.getEntity(), event.getPos(), event.getState(), event.getVanillaProblem()));
+        });
     }
 
     @Override
