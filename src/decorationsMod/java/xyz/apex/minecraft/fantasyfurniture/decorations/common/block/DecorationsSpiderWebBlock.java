@@ -20,8 +20,7 @@ import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.BaseBloc
 import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.BlockComponentRegistrar;
 import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.types.BlockComponentTypes;
 
-// Thin wall web that slows entities; NeoForge 21.1 shears only entities, so the block handles shears
-// itself (destroys the web and drops it).
+// NeoForge only shears entities, so the block handles shears itself (destroys and drops the web).
 public class DecorationsSpiderWebBlock extends BaseBlockComponentHolder
 {
     public DecorationsSpiderWebBlock(Properties properties)

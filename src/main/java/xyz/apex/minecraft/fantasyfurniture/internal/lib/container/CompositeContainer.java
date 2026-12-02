@@ -214,9 +214,7 @@ public final class CompositeContainer implements WorldlyContainer, ContainerData
 
             try
             {
-                // canTakeItem expects a non-null target container, but hoppers are the only
-                // vanilla caller of canTakeItemThroughFace and the wrapped containers ignore
-                // the target, so passing null is safe
+                // canTakeItem wants a non-null container; null is safe since hoppers are the only caller
                 return container.canTakeItem(null, slotIndex, stack);
             }
             catch(NullPointerException ignored)

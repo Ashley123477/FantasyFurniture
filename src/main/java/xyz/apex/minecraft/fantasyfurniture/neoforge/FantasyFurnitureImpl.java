@@ -34,15 +34,14 @@ public final class FantasyFurnitureImpl implements FantasyFurniture
         EventBuses.registerForJavaFML();
         PhysicalSide.CLIENT.runWhenOn(() -> FantasyFurnitureClient.INSTANCE::bootstrap);
 
-        // The HOME poi event fires once after the registry phase; the listener drains the pending bed blocks
-        // exactly once (later dispatches from other mod containers in this jar find an empty list).
+        // The HOME poi event fires once; the listener drains the pending bed blocks.
         EventBuses.addListener(InternalCore.ID, modBus -> modBus.addListener(ExtendPoiTypesEvent.class, event -> {
             var states = FurnitureSets.takeHomePoiBlockStates();
             if(!states.isEmpty())
                 event.addStatesToPoi(PoiTypes.HOME, states);
         }));
 
-        // our beds' FACING is reversed relative to vanilla, which breaks the vanilla sleep range/obstruction checks
+        // our beds' FACING is reversed vs vanilla, which breaks the sleep range checks
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(net.neoforged.neoforge.event.entity.player.CanPlayerSleepEvent.class, event -> {
             // leave it alone if another mod already changed the outcome
             if(event.getProblem() == event.getVanillaProblem())

@@ -57,8 +57,7 @@ public interface NecrolordFurnitureSet
 
     WoodType WOOD_TYPE = FurnitureSets.woodType(REGISTRAR, builder -> builder.copyFrom(WoodType.OAK));
 
-    // Model frame multiblocks: positions are in the model frame (FACING = NORTH, no rotation),
-    // root at the origin (negative offsets allowed).
+    // Model frame multiblocks: positions are in the model frame (FACING = NORTH), root at the origin.
     MultiBlockType MB_2TALL = MultiBlockType.builder().renderAtOriginOnly().modelFrame().withPositions(new BlockPos(0, 0, 0), new BlockPos(0, 1, 0)).build();
     MultiBlockType MB_2WIDE = MultiBlockType.builder().renderAtOriginOnly().modelFrame().withPositions(new BlockPos(0, 0, 0), new BlockPos(-1, 0, 0)).build();
     // Two by two (table large): pattern root is the +x/-z corner of the drawn model.
@@ -122,8 +121,7 @@ public interface NecrolordFurnitureSet
 
     BlockEntry<NecrolordLockboxBlock> LOCKBOX = FurnitureSets.lockbox(REGISTRAR, WOOD_TYPE, NecrolordLockboxBlock::new).lang("en_us", "Necrolord Lockbox").recipe(NecrolordFurnitureSet::necrolordFurnitureStationRecipe).register();
     BlockEntry<NecrolordCounterBlock> COUNTER = FurnitureSets.counter(REGISTRAR, WOOD_TYPE, NecrolordCounterBlock::new).lang("en_us", "Necrolord Counter").recipe(NecrolordFurnitureSet::necrolordFurnitureStationRecipe).register();
-    // Firebox interior is static soul-fire baked into the model (no lit model), so the
-    // block smolders constantly: LIT-gated light would leave the interior dark.
+    // Firebox has static soul fire baked in, so it always smolders instead of LIT-gating light.
     BlockEntry<NecrolordOvenBlock> OVEN = FurnitureSets.oven(
                     REGISTRAR,
                     WOOD_TYPE,

@@ -88,8 +88,7 @@ public interface BoneFurnitureSet
 
     WoodType WOOD_TYPE = FurnitureSets.woodType(REGISTRAR, builder -> builder.copyFrom(WoodType.OAK));
 
-    // Model frame multiblocks: positions are in the model frame (FACING = NORTH, no rotation),
-    // root at the origin (negative offsets allowed).
+    // Model frame multiblocks: positions are in the model frame (FACING = NORTH), root at the origin.
     MultiBlockType MB_2TALL = MultiBlockType.builder().renderAtOriginOnly().modelFrame().withPositions(new BlockPos(0, 0, 0), new BlockPos(0, 1, 0)).build();
     MultiBlockType MB_2WIDE = MultiBlockType.builder().renderAtOriginOnly().modelFrame().withPositions(new BlockPos(0, 0, 0), new BlockPos(-1, 0, 0)).build();
     MultiBlockType MB_2x2 = MultiBlockType.builder().renderAtOriginOnly().modelFrame().withPositions(new BlockPos(0, 0, 0), new BlockPos(-1, 0, 0), new BlockPos(0, 0, 1), new BlockPos(-1, 0, 1)).build();
@@ -100,8 +99,7 @@ public interface BoneFurnitureSet
     Ingredient PLANKS_MATERIAL = Ingredient.of(net.minecraft.tags.ItemTags.PLANKS);
     Ingredient STONE_MATERIAL = Ingredient.of(net.minecraft.tags.ItemTags.STONE_CRAFTING_MATERIALS);
 
-    // Bone doors keep each hinge on its own model in every open state; the shared
-    // door helper swaps the model when the door opens.
+    // Each hinge keeps its own model in every open state.
     static PropertyDispatch.C3<Direction, DoorHingeSide, Boolean> boneDoorProperties(ProviderLookup lookup, BlockEntry<?> entry)
     {
         return PropertyDispatch

@@ -16,8 +16,7 @@ import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.types.Bl
 import xyz.apex.minecraft.fantasyfurniture.internal.lib.multiblock.MultiBlockComponent;
 import xyz.apex.minecraft.fantasyfurniture.common.block.component.FaceAttachingComponent;
 
-// Two-tall floor light, rooted at the bottom. Particles spawn from the root at (x + .5, y + 2.0,
-// z + .5), above the top cell.
+// Two-tall floor light, rooted at the bottom. Particles spawn at (x + .5, y + 2.0, z + .5).
 public final class DunmerFloorLightBlock extends BaseBlockComponentHolder
 {
     public DunmerFloorLightBlock(Properties properties)

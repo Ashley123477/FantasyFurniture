@@ -12,8 +12,7 @@ import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.types.Bl
 import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.types.HorizontalFacingBlockComponent;
 import xyz.apex.minecraft.fantasyfurniture.internal.lib.multiblock.MultiBlockComponent;
 import xyz.apex.minecraft.fantasyfurniture.necrolord.common.NecrolordFurnitureSet;
-// Two blocks tall (root at the bottom block, model frame), horizontal facing. The top block
-// spawns smoke and flame particles above the lamp.
+// Two blocks tall (root at the bottom, model frame). The top block spawns smoke and flame.
 public final class NecrolordFloorLightBlock extends BaseBlockComponentHolder
 {
     public NecrolordFloorLightBlock(Properties properties)
@@ -51,8 +50,7 @@ public final class NecrolordFloorLightBlock extends BaseBlockComponentHolder
         if(MultiBlockComponent.getIndex(NecrolordFurnitureSet.MB_2TALL, blockState) != 0)
             return;
 
-        // Particles come from the top part (block above this root); the two side
-        // particles sit at +.3 of the facing, y - .05.
+        // Particles come from the top part; the side ones sit at +.3 of the facing, y - .05.
         var x = pos.getX() + .5D;
         var y = (pos.getY() + 1D) + .5D + .45D + .05D;
         var z = pos.getZ() + .5D;

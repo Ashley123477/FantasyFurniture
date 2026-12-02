@@ -100,8 +100,7 @@ public final class FurnitureStationMenu extends AbstractContainerMenu
 
     private FurnitureStationRecipeInput createRecipeInput()
     {
-        // Fixed three-position view: 0 = ingredient A, 1 = ingredient B, 2 = binding agent.
-        // Empty slots are preserved as EMPTY so partial fills still expose every semantic position.
+        // Fixed view: 0 = ingredient A, 1 = ingredient B, 2 = binding agent (empty stays EMPTY).
         return new FurnitureStationRecipeInput(inputSlotA.getItem(), inputSlotB.getItem(), bindingAgentSlot.getItem());
     }
 

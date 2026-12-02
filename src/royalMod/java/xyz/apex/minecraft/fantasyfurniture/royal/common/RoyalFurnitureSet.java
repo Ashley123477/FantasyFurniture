@@ -63,8 +63,7 @@ public interface RoyalFurnitureSet
 
     WoodType WOOD_TYPE = FurnitureSets.woodType(REGISTRAR, builder -> builder.copyFrom(WoodType.OAK));
 
-    // Model frame multiblocks: positions are in the model frame (FACING = NORTH, no rotation),
-    // root at the origin (negative offsets allowed).
+    // Model frame multiblocks: positions are in the model frame (FACING = NORTH), root at the origin.
     MultiBlockType MB_2TALL = MultiBlockType.builder().renderAtOriginOnly().modelFrame().withPositions(new BlockPos(0, 0, 0), new BlockPos(0, 1, 0)).build();
     MultiBlockType MB_2WIDE = MultiBlockType.builder().renderAtOriginOnly().modelFrame().withPositions(new BlockPos(0, 0, 0), new BlockPos(-1, 0, 0)).build();
     // Two by two (table large): pattern root is the +x/-z corner of the drawn model.
@@ -78,8 +77,7 @@ public interface RoyalFurnitureSet
     Ingredient STONE_MATERIAL = Ingredient.of(net.minecraft.tags.ItemTags.STONE_CRAFTING_MATERIALS);
 
     // region: Blocks
-    // Wool and carpet are dyed through their block state dye color; the two-layer
-    // frame + tint-mask models present the dyeable inner area (see FurnitureSets.woolDyeable).
+    // Wool and carpet dye via the block state; see FurnitureSets.woolDyeable.
     BlockEntry<RoyalWoolBlock> WOOL = FurnitureSets.woolDyeable(REGISTRAR, RoyalWoolBlock::new).lang("en_us", "Royal Wool").recipe(RoyalFurnitureSet::royalFurnitureStationRecipe).register();
     BlockEntry<RoyalCarpetBlock> CARPET = FurnitureSets.carpetDyeable(REGISTRAR, RoyalCarpetBlock::new, WOOL).lang("en_us", "Royal Carpet").recipe(RoyalFurnitureSet::royalFurnitureStationRecipe).register();
 
@@ -96,8 +94,7 @@ public interface RoyalFurnitureSet
     BlockEntry<RoyalPaintingSmallBlock> PAINTING_SMALL = FurnitureSets.paintingSmall(REGISTRAR, WOOD_TYPE, RoyalPaintingSmallBlock::new).lang("en_us", "Royal Painting Small").recipe(RoyalFurnitureSet::royalFurnitureStationRecipe).register();
     BlockEntry<RoyalPaintingWideBlock> PAINTING_WIDE = FurnitureSets.paintingWide(REGISTRAR, WOOD_TYPE, RoyalPaintingWideBlock::new).lang("en_us", "Royal Painting Wide").recipe(RoyalFurnitureSet::royalFurnitureStationRecipe).register();
 
-    // Drawer and dresser item models reuse the placed block model, so the item icon shows the
-    // complete visible top, including the tinted top panel.
+    // Drawer and dresser item models reuse the block model so the icon shows the full top.
     BlockEntry<RoyalDrawerBlock> DRAWER = FurnitureSets.drawer(REGISTRAR, WOOD_TYPE, RoyalDrawerBlock::new, "").lang("en_us", "Royal Drawer").recipe(RoyalFurnitureSet::royalFurnitureStationRecipe).register();
     BlockEntry<RoyalShelfBlock> SHELF = FurnitureSets.shelf(REGISTRAR, WOOD_TYPE, RoyalShelfBlock::new).lang("en_us", "Royal Shelf").recipe(RoyalFurnitureSet::royalFurnitureStationRecipe).register();
     BlockEntry<RoyalSofaBlock> SOFA = FurnitureSets.sofa(REGISTRAR, WOOD_TYPE, RoyalSofaBlock::new).lang("en_us", "Royal Sofa").recipe(RoyalFurnitureSet::royalFurnitureStationRecipe).register();
@@ -293,8 +290,7 @@ public interface RoyalFurnitureSet
                         .add(((TranslatableContents) JEI_NAME.getContents()).getKey(), "Royal Furniture Set")
                         .add("item.%s.crown".formatted(ID), "Royal Crown");
 
-            // Dyeable tooltip key for every dyeable block of this set:
-            // text.dyeable.<block description id> = "Dyeable".
+            // Dyeable tooltip key: text.dyeable.<block description id>
             REGISTRAR.getAll(Registries.BLOCK)
                     .stream()
                     .map(RegistryEntry::value)

@@ -41,9 +41,7 @@ public final class VenthyrChandelierLightBlock extends BaseBlockComponentHolder
         if(blockState.getValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.WATERLOGGED))
             return;
 
-        // Particle spawn points at the model's candle wick tips: lower ring of four at y + .4375 over the
-        // 0.190181/0.809819 diagonal corners, upper ring of four at y + .75 (wick top plus flame) over the
-        // 0.31183/0.68817 corners, so the flames sit on top of the wicks instead of overlapping them.
+        // Particle spawn points at the wick tips: lower ring at y + .4375, upper ring at y + .75.
         var x = pos.getX();
         var y = pos.getY();
         var z = pos.getZ();

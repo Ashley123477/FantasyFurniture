@@ -50,7 +50,7 @@ public final class BoneFloorLightBlock extends BaseBlockComponentHolder
         if(blockState.getValue(BlockStateProperties.WATERLOGGED))
             return;
 
-        // MB_2TALL: index 0 = bottom/root, index 1 = top. Particles spawn only from the top.
+        // MB_2TALL: index 0 is the root, 1 is the top. Particles only spawn from the top.
         if(blockState.getValue(BoneFurnitureSet.MB_2TALL.getProperty()) != 1)
             return;
 

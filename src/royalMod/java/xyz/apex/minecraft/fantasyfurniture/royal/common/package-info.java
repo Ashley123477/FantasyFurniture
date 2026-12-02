@@ -1,4 +1,2 @@
-/**
- * Common (both sides) code of the FantasyFurniture Royal furniture set.
- */
+/** Common code of the Royal furniture set. */
 package xyz.apex.minecraft.fantasyfurniture.royal.common;

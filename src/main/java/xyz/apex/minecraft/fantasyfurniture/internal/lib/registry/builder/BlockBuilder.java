@@ -536,9 +536,7 @@ public final class BlockBuilder<O extends AbstractRegistrar<O>, T extends Block,
         return clearProvider(ProviderTypes.RECIPES);
     }
 
-    /**
-     * No-op since 1.21.1: advancement generation is no longer part of the internal data generation framework.
-     */
+    /** No-op, advancement generation isn't part of the data gen framework. */
     public BlockBuilder<O, T, P> noAdvancement()
     {
         return this;

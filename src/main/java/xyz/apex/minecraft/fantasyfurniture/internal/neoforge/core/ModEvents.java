@@ -16,9 +16,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.function.Consumer;
 
-/**
- * Manages IModBus event listeners for any mod, keyed by mod id.
- */
+/** Manages IModBus event listeners per mod id. */
 @ApiStatus.Internal
 public final class ModEvents
 {

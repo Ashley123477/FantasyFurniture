@@ -8,7 +8,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.BaseBlockComponentHolder;
 
-/** Restores the legacy cushions' and sofas' soft landing behavior. */
+/** Soft landing for cushions and sofas. */
 public abstract class SoftFurnitureBlock extends BaseBlockComponentHolder
 {
     protected SoftFurnitureBlock(Properties properties) { super(properties); }

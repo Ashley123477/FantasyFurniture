@@ -68,8 +68,7 @@ public interface VenthyrFurnitureSet
 
     WoodType WOOD_TYPE = FurnitureSets.woodType(REGISTRAR, builder -> builder.copyFrom(WoodType.OAK));
 
-    // Model frame multiblocks: positions are in the model frame (FACING = NORTH, no rotation),
-    // root at the origin (negative offsets allowed).
+    // Model frame multiblocks: positions are in the model frame (FACING = NORTH), root at the origin.
     MultiBlockType MB_2TALL = MultiBlockType.builder().renderAtOriginOnly().modelFrame().withPositions(new BlockPos(0, 0, 0), new BlockPos(0, 1, 0)).build();
     MultiBlockType MB_2WIDE = MultiBlockType.builder().renderAtOriginOnly().modelFrame().withPositions(new BlockPos(0, 0, 0), new BlockPos(-1, 0, 0)).build();
     // Two by two (table large): pattern root is the +x/-z corner of the drawn model.
@@ -145,8 +144,7 @@ public interface VenthyrFurnitureSet
             .register();
 
     // region: Venthyr decorations
-    // The widow bloom is wearable (head slot) as well as placeable. Its item model is the
-    // builtin/entity marker, rendered by a custom client item renderer extension.
+    // Widow bloom is wearable and placeable, drawn by a custom client item renderer.
     BlockEntry<VenthyrWidowBloomBlock> WIDOW_BLOOM = REGISTRAR
             .object("widow_bloom")
             .block(VenthyrWidowBloomBlock::new)

@@ -10,8 +10,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 
-// Dyeable block item, also wearable in the head slot. Must stay a block item: the custom-head layer
-// renders non-armor head equipment through the item-model pipeline, honoring the head transform and tints.
+// Dyeable block item, also wearable on the head. Stays a block item so the head layer renders it.
 public final class RoyalCrownItem extends RoyalDyedBlockItem implements Equipable
 {
     public RoyalCrownItem(Block block, Item.Properties properties)

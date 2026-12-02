@@ -13,8 +13,7 @@ import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.types.Dy
 import xyz.apex.minecraft.fantasyfurniture.common.block.component.FaceAttachingComponent;
 import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.types.HorizontalFacingBlockComponent;
 import xyz.apex.minecraft.fantasyfurniture.internal.lib.multiblock.MultiBlockComponent;
-// Two blocks tall (root at the top block, model frame), horizontal facing. The top block
-// spawns smoke and flame particles above the lamp.
+// Two blocks tall (root at the top block, model frame). Particles spawn above the lamp.
 public final class RoyalFloorLightBlock extends BaseBlockComponentHolder
 {
     public RoyalFloorLightBlock(Properties properties)
@@ -52,9 +51,7 @@ public final class RoyalFloorLightBlock extends BaseBlockComponentHolder
         if(MultiBlockComponent.getIndex(RoyalFurnitureSet.MB_2TALL, blockState) != 0)
             return;
 
-        // From the root (bottom) cell: smoke and flame at (x + .5, y + 2.025, z + .5), plus the two
-        // side particles at .25 clockwise of the facing, .05 lower (the model's flame sits near the
-        // top of the top cell).
+        // Smoke and flame at (x + .5, y + 2.025, z + .5), plus two side particles near the flame.
         var x = pos.getX() + .5D;
         var y = pos.getY() + 2.025D;
         var z = pos.getZ() + .5D;

@@ -69,7 +69,7 @@ public abstract class StackedDecorationBlock extends BaseBlockComponentHolder
         return new ItemStack(this);
     }
 
-    /** Whether the given item may be added onto the given stack (same block, and same dye colour for dyeable stacks). */
+    /** Whether the item can be added onto this stack (same block and dye). */
     protected boolean canStackOnto(BlockState blockState, ItemStack stack)
     {
         return isForStack(stack);
@@ -84,7 +84,7 @@ public abstract class StackedDecorationBlock extends BaseBlockComponentHolder
 
         if(targetState.is(this))
         {
-            // adding onto an existing stack: keep its facing, dye colour and waterlogging, only bump the count
+            // adding onto a stack: keep facing, dye and waterlogging, just bump the count
             var property = getStackSizeProperty();
             var amount = Math.min(getMaxValue(), targetState.getValue(property) + 1);
 
@@ -122,16 +122,14 @@ public abstract class StackedDecorationBlock extends BaseBlockComponentHolder
         if(DyeColorBlockComponent.isDye(stack))
             return super.useItemOn(stack, blockState, level, pos, player, hand, hit);
 
-        // any other item (including this stack's own item, which places onto the stack via canBeReplaced)
-        // gets its normal item use instead of touching the stack
+        // any other item gets its normal use instead of touching the stack
         return ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
     }
 
     @Override
     protected InteractionResult useWithoutItem(BlockState blockState, Level level, BlockPos pos, Player player, BlockHitResult hit)
     {
-        // only reached with an empty main hand; if the offhand holds something that can stack onto this,
-        // pass so the offhand item gets placed instead of taking one off
+        // if the offhand can stack onto this, pass so it gets placed instead
         if(!player.getMainHandItem().isEmpty()
                 || (canStackOnto(blockState, player.getOffhandItem()) && blockState.getValue(getStackSizeProperty()) < getMaxValue()))
             return InteractionResult.PASS;

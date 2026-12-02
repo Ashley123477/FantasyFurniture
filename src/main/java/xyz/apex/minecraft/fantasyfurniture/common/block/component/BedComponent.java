@@ -82,7 +82,7 @@ public final class BedComponent extends BaseBlockComponent
     @Override
     public boolean isBed(BlockState blockState, BlockGetter level, BlockPos pos, @Nullable LivingEntity sleeper)
     {
-        // Without this NeoForge's LivingEntity#checkBedExists fails on the next tick and the sleeper is kicked out.
+        // Needed or checkBedExists fails next tick and the sleeper gets kicked out.
         return true;
     }
 
@@ -96,7 +96,7 @@ public final class BedComponent extends BaseBlockComponent
     @Override
     public Optional<ServerPlayer.RespawnPosAngle> getRespawnPosition(BlockState blockState, EntityType<?> type, net.minecraft.world.level.LevelReader level, BlockPos pos, float orientation)
     {
-        // vanilla only respawns players at instanceof BedBlock; mirror its logic with our corrected direction
+        // vanilla only respawns at instanceof BedBlock, so mirror it with our direction
         if(!(level instanceof Level realLevel) || !BedBlock.canSetSpawn(realLevel))
             return Optional.empty();
 
@@ -104,11 +104,7 @@ public final class BedComponent extends BaseBlockComponent
         return BedBlock.findStandUpPosition(type, level, pos, direction, orientation).map(standUp -> ServerPlayer.RespawnPosAngle.of(standUp, pos));
     }
 
-    /**
-     * Re-runs the vanilla sleep checks for our beds. ServerPlayer#startSleepInBed reads the raw FACING property,
-     * which on our beds points from head to foot (the reverse of vanilla), so its range and "obstructed" checks look
-     * at the wrong end of the bed. Returns the corrected problem, or {@code vanillaProblem} if this isn't our bed.
-     */
+    /** Reruns the vanilla sleep checks using our reversed bed FACING. */
     @Nullable
     public static Player.BedSleepingProblem checkCanSleep(ServerPlayer player, BlockPos pos, BlockState blockState, @Nullable Player.BedSleepingProblem vanillaProblem)
     {

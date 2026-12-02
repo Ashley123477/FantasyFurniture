@@ -443,8 +443,7 @@ public interface VenthyrShapes
         }).orElse(shape);
     }
 
-    // Move an already-oriented shape from the root cell to the given cell; the shape may already be
-    // rotated for a presentation facing that differs from the raw state facing.
+    // Move an oriented shape from the root cell to the given cell.
     static VoxelShape orientedShape(BlockComponentHolder holder, BlockState blockState, BlockPos pos, VoxelShape shapedShape)
     {
         return BlockComponentHolder.mapAsComponent(blockState, BlockComponentTypes.MULTI_BLOCK, component -> {

@@ -42,7 +42,7 @@ public final class VenthyrWidowBloomBlockEntityRenderer implements BlockEntityRe
             pose.mulPose(Axis.ZP.rotationDegrees(180F));
         }
 
-        // Packed colour is ARGB; alpha must be explicit.
+        // ARGB, so alpha has to be set explicitly.
         model.renderToBuffer(
                 pose,
                 modelBuffer,

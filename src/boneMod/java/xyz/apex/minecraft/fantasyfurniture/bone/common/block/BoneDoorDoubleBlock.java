@@ -55,8 +55,7 @@ public final class BoneDoorDoubleBlock extends BaseBlockComponentHolder
         var open = blockState.getValue(DoorComponent.OPEN);
         var hinge = blockState.getValue(DoorComponent.HINGE);
 
-        // The panel is drawn north-facing: a left-hinge door rotates to the stored facing, a right-hinge door
-        // to its opposite, and an open door to the counter-clockwise side.
+        // Panel is drawn north-facing; rotated by hinge side and open state.
         var shapeFacing = open
                 ? facing.getCounterClockWise()
                 : (hinge == DoorHingeSide.LEFT ? facing : facing.getOpposite());

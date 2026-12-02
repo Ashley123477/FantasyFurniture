@@ -199,9 +199,7 @@ public final class ItemBuilder<O extends AbstractRegistrar<O>, T extends Item, P
         return clearProvider(ProviderTypes.RECIPES);
     }
 
-    /**
-     * No-op since 1.21.1: advancement generation is no longer part of the internal data generation framework.
-     */
+    /** No-op, advancement generation isn't part of the data gen framework. */
     public ItemBuilder<O, T, P> noAdvancement()
     {
         return this;

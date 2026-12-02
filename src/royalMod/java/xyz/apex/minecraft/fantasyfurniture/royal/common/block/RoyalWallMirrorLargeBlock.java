@@ -12,8 +12,7 @@ import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.types.Bl
 import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.types.DyeColorBlockComponent;
 import xyz.apex.minecraft.fantasyfurniture.common.block.component.FaceAttachingComponent;
 import xyz.apex.minecraft.fantasyfurniture.internal.lib.multiblock.MultiBlockComponent;
-// Two blocks tall (model frame, root at the top block), wall-attached. Dyeable;
-// both halves share the dye color.
+// Two blocks tall (model frame, root at the top block), wall-attached. Dyeable.
 public final class RoyalWallMirrorLargeBlock extends BaseBlockComponentHolder
 {
     public RoyalWallMirrorLargeBlock(Properties properties)

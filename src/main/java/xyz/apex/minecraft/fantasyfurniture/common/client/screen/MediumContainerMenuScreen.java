@@ -24,8 +24,7 @@ public final class MediumContainerMenuScreen extends SimpleContainerMenuScreen<M
     {
         super.init();
 
-        // draw the medium storage frame 1:1; the texture has no baked slot outlines
-        // (slot frames are drawn dynamically by the base class)
+        // draw the medium storage frame 1:1; slot frames come from the base class
         setFrameSize(176, 166);
     }
 

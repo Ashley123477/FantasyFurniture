@@ -49,7 +49,7 @@ public non-sealed class BaseBlockComponentHolder extends BaseEntityBlock impleme
 {
     private final Map<BlockComponentType<?>, BlockComponent> componentRegistry = registerComponents();
 
-    // The signal methods have no BlockPos parameter, so block entity state is cached here instead.
+    // Signal methods have no BlockPos, so block entity state is cached here.
     private final Map<BlockState, Boolean> isSignalSource = Maps.newHashMap();
     private final Map<BlockState, Boolean> hasAnalogOutputSignal = Maps.newHashMap();
 
@@ -229,9 +229,7 @@ public non-sealed class BaseBlockComponentHolder extends BaseEntityBlock impleme
         return BlockBehaviour.simpleCodec(this::createCodecInstance);
     }
 
-    /**
-     * Creates an instance of this block for codec deserialization; concrete blocks override this to return their own type.
-     */
+    /** Creates an instance for codec deserialization; concrete blocks override this. */
     protected BaseBlockComponentHolder createCodecInstance(Properties properties)
     {
         return new BaseBlockComponentHolder(properties);

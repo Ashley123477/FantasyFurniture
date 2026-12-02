@@ -21,8 +21,7 @@ final class HorizontalShapeCache {
     private HorizontalShapeCache() {}
 
     static VoxelShape get(VoxelShape source, Direction facing) {
-        // Weak keys use identity, so geometrically similar shapes cannot share a
-        // rotation accidentally. The size bound also limits dynamic-shape callers.
+        // Weak identity keys so similar shapes don't share a rotation; the size bound caps dynamic shapes.
         return SHAPES.getUnchecked(source).computeIfAbsent(facing,
                 side -> VoxelShapeHelper.rotate(source, box -> VoxelShapeHelper.rotateHorizontal(box, side)));
     }

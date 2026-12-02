@@ -24,8 +24,7 @@ import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.types.Bl
 import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.types.HorizontalFacingBlockComponent;
 import xyz.apex.minecraft.fantasyfurniture.internal.lib.helper.VoxelShapeHelper;
 
-// A four-candle plate: a lit candle spawns flame and smoke particles at the four candle positions
-// and plays the ambient candle sound; lit by an on-fire projectile, extinguished with an empty hand.
+// Four-candle plate: lit by fire projectiles, put out with an empty hand.
 public final class BoneCandlesBlock extends BaseBlockComponentHolder
 {
     public static final VoxelShape SHAPE = VoxelShapeHelper.combine(

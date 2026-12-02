@@ -31,8 +31,7 @@ import java.util.List;
 import java.util.Optional;
 import java.util.Set;
 
-// Dye color stored on the block state: inherited from the placing item or targeted block,
-// applied to the whole multiblock (both door halves); cloned items keep it via the dyed-color component.
+// Dye color lives on the block state and applies to the whole multiblock.
 public final class DyeColorBlockComponent extends BaseBlockComponent
 {
     public static final BlockComponentType<DyeColorBlockComponent> COMPONENT_TYPE = BlockComponentType.register(InternalCore.ID, "dye_color", DyeColorBlockComponent::new);
@@ -48,10 +47,7 @@ public final class DyeColorBlockComponent extends BaseBlockComponent
         super(componentHolder);
     }
 
-    /**
-     * Sets the dye color used by the default block state of this component's block.
-     * Must be called during block registration, before the state definition is built.
-     */
+    /** Sets the default dye color; call during registration, before the state definition is built. */
     public DyeColorBlockComponent withDefaultDyeColor(DyeColor defaultDyeColor)
     {
         if(isRegistered())
@@ -73,17 +69,13 @@ public final class DyeColorBlockComponent extends BaseBlockComponent
         builder.add(DYE_COLOR);
     }
 
-    /**
-     * Returns true if the given state carries a dye color property.
-     */
+    /** Whether the state has a dye color property. */
     public static boolean hasDyeColor(BlockState blockState)
     {
         return blockState.getBlock().getStateDefinition().getProperty(DYE_COLOR.getName()) != null;
     }
 
-    /**
-     * Returns the dye color of the given state, or null if the state carries no dye color.
-     */
+    /** Dye color of the state, or null if it has none. */
     @Nullable
     public static DyeColor getDyeColor(BlockState blockState)
     {
@@ -130,11 +122,7 @@ public final class DyeColorBlockComponent extends BaseBlockComponent
         return InteractionResult.PASS;
     }
 
-    /**
-     * Sets the dye color of the block at the given position and of all of its
-     * multiblock members (which includes both halves of a two-tall door).
-     * Returns true if any state was changed.
-     */
+    /** Sets the dye color on the block and all its multiblock members. Returns true if anything changed. */
     public boolean setDyeColor(Level level, BlockPos pos, BlockState blockState, DyeColor dyeColor)
     {
         if(!hasDyeColor(blockState) || blockState.getValue(DYE_COLOR) == dyeColor)
@@ -156,10 +144,7 @@ public final class DyeColorBlockComponent extends BaseBlockComponent
         return changed;
     }
 
-    /**
-     * Returns the world positions of the block at the given position and of
-     * all of its multiblock members.
-     */
+    /** World positions of the block and all its multiblock members. */
     private Set<BlockPos> memberPositions(BlockPos pos, BlockState blockState)
     {
         if(getComponentHolder().hasComponent(BlockComponentTypes.MULTI_BLOCK))
@@ -177,17 +162,13 @@ public final class DyeColorBlockComponent extends BaseBlockComponent
         return Set.of(pos);
     }
 
-    /**
-     * Uses the same vanilla/NeoForge dye resolution as the interaction path.
-     */
+    /** Same dye resolution as the interaction path. */
     public static boolean isDye(ItemStack stack)
     {
         return DyeColor.getColor(stack) != null;
     }
 
-    /**
-     * Returns the dye color stored on the given item stack, if any.
-     */
+    /** Dye color stored on the stack, if any. */
     public static Optional<DyeColor> dyeFromItem(ItemStack stack)
     {
         var dyedColor = stack.get(DataComponents.DYED_COLOR);
@@ -198,18 +179,13 @@ public final class DyeColorBlockComponent extends BaseBlockComponent
         return Optional.of(DyeColor.byId(dyedColor.rgb()));
     }
 
-    /**
-     * Returns the dye color stored on the given item stack, or the given default value.
-     */
+    /** Dye color stored on the stack, or the default. */
     public static DyeColor dyeFromItemOr(ItemStack stack, DyeColor defaultValue)
     {
         return dyeFromItem(stack).orElse(defaultValue);
     }
 
-    /**
-     * Stores the dye color of the given block state on the given item stack,
-     * using the vanilla dyed color data component. Returns the updated stack.
-     */
+    /** Stores the state's dye color on the stack. */
     public static ItemStack applyToItem(BlockState blockState, ItemStack stack)
     {
         if(!hasDyeColor(blockState))
@@ -219,27 +195,19 @@ public final class DyeColorBlockComponent extends BaseBlockComponent
         return stack;
     }
 
-    /**
-     * Returns the tint color of the given dye color: black dyes tint with
-     * 0x212121 (since black's texture diffuse color is pure black); every
-     * other dye uses its texture diffuse color.
-     */
+    /** Tint color of a dye; black uses 0x212121 since its diffuse color is pure black. */
     public static int tintFromDyeColor(DyeColor dyeColor)
     {
         return dyeColor == DyeColor.BLACK ? 0x212121 : dyeColor.getTextureDiffuseColor();
     }
 
-    /**
-     * Returns a tooltip line for dyeable blocks.
-     */
+    /** Tooltip line for dyeable blocks. */
     public static MutableComponent getDyeableComponent(Block block)
     {
         return Component.translatable(TRANSLATION_KEY_PREFIX + block.getDescriptionId()).withStyle(ChatFormatting.GRAY, ChatFormatting.ITALIC);
     }
 
-    /**
-     * Appends the dye color name to the tooltip of a cloned, dyed item.
-     */
+    /** Adds the dye color name to the tooltip of a cloned dyed item. */
     public static void appendDyeHoverText(ItemStack stack, List<Component> tooltip)
     {
         dyeFromItem(stack).ifPresent(color -> tooltip.add(Component.translatable("item.minecraft." + color.getName() + "_dye").withStyle(ChatFormatting.GRAY)));

@@ -11,8 +11,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 
-// Wearable in the head slot and placeable. Stays common; the item model is the builtin/entity marker
-// drawn by the set's custom client item renderer.
+// Wearable on the head and placeable; drawn by the set's custom client item renderer.
 public final class VenthyrWidowBloomBlockItem extends BlockItem implements Equipable
 {
     public VenthyrWidowBloomBlockItem(Block block, Item.Properties properties)

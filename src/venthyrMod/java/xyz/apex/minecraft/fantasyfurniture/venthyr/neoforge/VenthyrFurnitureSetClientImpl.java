@@ -32,7 +32,7 @@ public final class VenthyrFurnitureSetClientImpl implements VenthyrFurnitureSetC
                         () -> rendererProvider
                 );
 
-        // Custom item renderer: the vanilla BlockEntityWithoutLevelRenderer silently skips custom block items.
+        // Vanilla BlockEntityWithoutLevelRenderer skips custom block items, so use our own.
         ModEvents.active()
                 .addListener(RegisterClientExtensionsEvent.class, event -> event.registerItem(new IClientItemExtensions()
                 {

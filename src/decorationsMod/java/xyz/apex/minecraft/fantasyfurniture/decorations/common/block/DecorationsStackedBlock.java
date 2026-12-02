@@ -121,8 +121,7 @@ public abstract class DecorationsStackedBlock extends BaseBlockComponentHolder
     @Override
     protected InteractionResult useWithoutItem(BlockState blockState, Level level, BlockPos pos, Player player, BlockHitResult hit)
     {
-        // 1.21.1 routes every item-in-hand interaction through useWithoutItem, so only decrement when the
-        // player holds neither the stack's own item nor a dye (a held matching item must not pop one off).
+        // Only decrement when the player holds neither the stack's own item nor a dye.
         var mainHand = player.getMainHandItem();
         var offhand = player.getOffhandItem();
 

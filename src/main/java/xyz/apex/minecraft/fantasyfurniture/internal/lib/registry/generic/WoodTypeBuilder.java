@@ -91,9 +91,7 @@ public final class WoodTypeBuilder
 
     public WoodType register(ResourceLocation registryName)
     {
-        // Vanilla WoodType/BlockSetType registration targets non-thread-safe fastutil maps,
-        // and NeoForge loads mods on parallel threads, so concurrent registrations could
-        // corrupt them. Serialize writes to both shared maps.
+        // Vanilla registers into non-thread-safe maps and mods load in parallel, so lock around writes.
         synchronized (WoodType.class)
         {
             return WoodType.register(build(registryName));

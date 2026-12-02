@@ -320,7 +320,7 @@ public final class FurnaceBlockEntityComponent extends BaseContainerBlockEntityC
         cookingProgress = tag.getShort("CookTime");
         cookingTotalTime = tag.getShort("CookTimeTotal");
         litDuration = getBurnDuration(getFuel());
-        // The saved input already owns this progress; do not treat it as a new recipe on the first tick.
+        // saved input already owns this progress, don't restart it
         lastInput = getInput().copy();
 
         recipesUsed.clear();

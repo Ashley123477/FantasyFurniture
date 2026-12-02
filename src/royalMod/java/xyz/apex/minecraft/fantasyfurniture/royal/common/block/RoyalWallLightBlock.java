@@ -45,8 +45,7 @@ public final class RoyalWallLightBlock extends BaseBlockComponentHolder
         if(blockState.getValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.WATERLOGGED))
             return;
 
-        // Particles .25 above the block center, .3 forward from the wall (opposite of the facing),
-        // with a .15 side offset on either candle.
+        // Particles .25 above center, .3 out from the wall, .15 to either side for the candles.
         var x = pos.getX() + .5D;
         var y = pos.getY() + .75D;
         var z = pos.getZ() + .5D;

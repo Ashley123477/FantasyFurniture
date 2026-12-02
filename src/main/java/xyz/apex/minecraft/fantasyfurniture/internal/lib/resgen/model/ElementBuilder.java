@@ -148,8 +148,7 @@ public final class ElementBuilder
     {
         var json = new JsonObject();
 
-        // Vanilla's BlockModel parser requires "from" on every element, so both vectors
-        // must always be serialized even when they match the full-cube defaults.
+        // Vanilla's BlockModel parser needs "from" on every element, so always write both vectors.
         JsonHelper.addJsonIfNotEmpty(json, "from", JsonHelper.toJson(from));
         JsonHelper.addJsonIfNotEmpty(json, "to", JsonHelper.toJson(to));
         if(rotation != null)

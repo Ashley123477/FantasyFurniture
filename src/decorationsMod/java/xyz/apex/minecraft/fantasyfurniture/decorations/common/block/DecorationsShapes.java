@@ -129,8 +129,7 @@ public interface DecorationsShapes
 
     VoxelShape TOMES_SHAPE_0 = box(2.5D, 1.5D, 4D, 15.5D, 5D, 14D);
 
-    // The top tome box extends past the cell edge in Z;
-    // the shape is rotated about the block center, so the extent stays under the model.
+    // Top tome box pokes past the cell edge in Z; rotation keeps it under the model.
     VoxelShape TOMES_SHAPE_1 = VoxelShapeHelper.combine(
             box(2.5D, 1.5D, 4D, 15.5D, 5D, 14D),
             box(3D, 7.5D, -0.5D, 12D, 11D, 12.5D)
@@ -210,7 +209,7 @@ public interface DecorationsShapes
 
     VoxelShape SPIDER_WEB_SHAPE = box(0D, 0D, 14D, 16D, 16D, 16D);
 
-    // Two-wide web shape: extension block in the negative X half (the multiblock's (-1, 0, 0) member).
+    // Two-wide web shape: extension block in the negative X half.
     VoxelShape SPIDER_WEB_WIDE_SHAPE = box(-16D, 0D, 14D, 16D, 16D, 16D);
 
     static VoxelShape shape(BlockComponentHolder holder, BlockState blockState, BlockPos pos, VoxelShape fullShape)

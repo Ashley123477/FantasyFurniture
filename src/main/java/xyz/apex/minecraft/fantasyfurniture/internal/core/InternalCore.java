@@ -28,18 +28,13 @@ import xyz.apex.minecraft.fantasyfurniture.internal.lib.resgen.ProviderTypes;
 
 import java.util.function.Supplier;
 
-/**
- * Bootstrap for the embedded ApexCore-derived framework (not a separate mod). Backs the
- * {@code fantasyfurniture}, {@code fantasyfurniture_nordic} and {@code fantasyfurniture_complete} owners.
- */
+/** Bootstrap for the embedded ApexCore framework. */
 @ApiStatus.NonExtendable
 public interface InternalCore
 {
     Logger LOGGER = LogManager.getLogger("FantasyFurniture");
 
-    /**
-     * Namespace used by the embedded framework for its own data keys (shared component types, shared block tags).
-     */
+    /** Namespace for the framework's own data keys. */
     String ID = "fantasyfurniture";
 
     @ApiStatus.Internal InternalCore INSTANCE = Services.singleton(InternalCore.class);

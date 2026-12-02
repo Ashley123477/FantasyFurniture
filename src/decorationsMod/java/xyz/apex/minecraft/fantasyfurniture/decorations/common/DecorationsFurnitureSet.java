@@ -472,7 +472,7 @@ public interface DecorationsFurnitureSet
             .defaultItem(DecorationsDyedBlockItem::new)
             .register();
 
-    // Two-wide multiblock: extension block in the negative X half of the model frame (used by the wide spider web).
+    // Two-wide multiblock: extension block in the negative X half (wide spider web).
     MultiBlockType MB_2WIDE = MultiBlockType
             .builder()
             .renderAtOriginOnly()
@@ -534,7 +534,7 @@ public interface DecorationsFurnitureSet
             .initialProperties(() -> Block.Properties.of().strength(4F).noOcclusion())
             .sound(SoundType.WOOD)
             .noCollision()
-            .mapColor(MapColor.TERRACOTTA_WHITE) // 1.21.1 has no MapColor.WHITE; TERRACOTTA_WHITE is the vanilla cobweb white
+            .mapColor(MapColor.TERRACOTTA_WHITE) // no MapColor.WHITE in this version
             .renderType(() -> RenderType::cutout)
             .blockState((lookup, entry) -> DecorationsFurnitureSet.facingBlockState(entry.value(), Variant.variant().model(ModelLocationUtils.getModelLocation(entry.value()))))
             .lang("en_us", "Spider Web")
@@ -547,7 +547,7 @@ public interface DecorationsFurnitureSet
             .initialProperties(() -> Block.Properties.of().strength(4F).noOcclusion())
             .sound(SoundType.WOOD)
             .noCollision()
-            .mapColor(MapColor.TERRACOTTA_WHITE) // 1.21.1 has no MapColor.WHITE; TERRACOTTA_WHITE is the vanilla cobweb white
+            .mapColor(MapColor.TERRACOTTA_WHITE) // no MapColor.WHITE in this version
             .renderType(() -> RenderType::cutout)
             .blockState((lookup, entry) -> DecorationsFurnitureSet.facingBlockState(entry.value(), Variant.variant().model(ModelLocationUtils.getModelLocation(entry.value()))))
             .lang("en_us", "Spider Web Wide")
@@ -594,8 +594,7 @@ public interface DecorationsFurnitureSet
                         .add(descriptionKey, "Fantasy's Furniture - Decorations")
                         .add(((TranslatableContents) JEI_NAME.getContents()).getKey(), "Decorations Furniture Set");
 
-            // Dyeable blocks get a "Dyeable" tooltip language entry:
-            // text.dyeable.<block description id> = "Dyeable".
+            // Dyeable tooltip key: text.dyeable.<block description id>
             REGISTRAR.getAll(Registries.BLOCK)
                     .stream()
                     .map(RegistryEntry::value)

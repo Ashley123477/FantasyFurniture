@@ -45,7 +45,7 @@ public final class DunmerDoorSingleBlock extends BaseBlockComponentHolder
         var open = blockState.getValue(DoorComponent.OPEN);
         var hinge = blockState.getValue(DoorComponent.HINGE);
 
-        // Door collision: canonical shape rotated per state, shifted .875 (standard .81 plus the Dunmer .065).
+        // Collision shape rotated per state, shifted .875 (.81 plus the Dunmer .065).
         var shapeFacing = open
                 ? facing.getCounterClockWise()
                 : (hinge == DoorHingeSide.LEFT ? facing : facing.getOpposite());

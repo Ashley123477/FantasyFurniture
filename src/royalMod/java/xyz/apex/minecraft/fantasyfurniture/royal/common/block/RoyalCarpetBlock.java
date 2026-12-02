@@ -16,8 +16,7 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.phys.BlockHitResult;
 import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.types.DyeColorBlockComponent;
 
-// Dyeable carpet extending vanilla CarpetBlock (no component framework on vanilla block classes),
-// so the dye color is a plain block state property.
+// Dyeable carpet on vanilla CarpetBlock, so the dye color is a plain block state property.
 public final class RoyalCarpetBlock extends CarpetBlock
 {
     public RoyalCarpetBlock(Properties properties)

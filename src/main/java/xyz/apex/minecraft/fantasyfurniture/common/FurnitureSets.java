@@ -116,10 +116,7 @@ public interface FurnitureSets
         return woolDyeable(registrar, blockFactory, "");
     }
 
-    /**
-     * Dyeable wool uses a base texture with a tint mask.
-     * Render type is configured on the block to avoid affecting inherited item models.
-     */
+    /** Dyeable wool: base texture plus a tint mask. Render type is set on the block. */
     static <R extends AbstractRegistrar<R>, B extends Block> BlockBuilder<R, B, R> woolDyeable(R registrar, BlockFactory<B> blockFactory, String family)
     {
         return registrar
@@ -164,8 +161,7 @@ public interface FurnitureSets
         return carpetDyeable(registrar, blockFactory, wool, "");
     }
 
-    // Dyeable carpet: standard geometry plus a white tint-mask layer on tint-index faces, reusing the set's
-    // wool frame/tint textures. Base layer rebuilt locally (child elements replace the parent's own elements).
+    // Dyeable carpet: standard geometry plus a white tint-mask layer, reusing the wool textures.
     static <R extends AbstractRegistrar<R>, B extends CarpetBlock> BlockBuilder<R, B, R> carpetDyeable(R registrar, BlockFactory<B> blockFactory, BlockEntry<? extends Block> wool, String family)
     {
         return registrar
@@ -179,7 +175,7 @@ public interface FurnitureSets
                                 .carpet(entry.value(), models.getTexturePath(wool.value()))
                                 .texture("tint_wool", models.getTexturePath(wool.value(), "_tint"))
                                 .renderType(ResourceLocation.parse("cutout"))
-                                // Base layer: un-tinted frame texture (child elements replace the parent's own elements).
+                                // Base layer: un-tinted frame texture.
                                 .element()
                                         .from(0F, 0F, 0F)
                                         .to(16F, 1F, 16F)
@@ -432,8 +428,7 @@ public interface FurnitureSets
                 )
                 .tag(BlockTags.MINEABLE_WITH_AXE);
 
-        // The block model is a wall-mounted flat panel (z = 14..16), so its icon renders off-centre; the
-        // item model overrides only the GUI transform to add the correction translation.
+        // Item model shifts the GUI transform since the flat wall panel icon renders off-centre.
         builder.item(BlockItem::new)
                .model((provider, lookup, entry) ->
                {
@@ -782,8 +777,7 @@ public interface FurnitureSets
         var builder = registrar
                 .object(objectName(family, "bed_single"))
                 .block(blockFactory)
-                // Bed's mapColor() checks the BedBlock.PART property our blocks do not have, so bed
-                // properties are defined manually instead of copying from RED_BED.
+                // Bed mapColor() reads BedBlock.PART, which we don't have, so define the properties by hand.
                 .initialProperties(() -> BlockBehaviour.Properties
                         .of()
                         .strength(.2F)
@@ -830,8 +824,7 @@ public interface FurnitureSets
         var builder = registrar
                 .object(objectName(family, "bed_double"))
                 .block(blockFactory)
-                // Bed's mapColor() checks the BedBlock.PART property our blocks do not have, so bed
-                // properties are defined manually instead of copying from RED_BED.
+                // Bed mapColor() reads BedBlock.PART, which we don't have, so define the properties by hand.
                 .initialProperties(() -> BlockBehaviour.Properties
                         .of()
                         .strength(.2F)
@@ -1185,8 +1178,7 @@ public interface FurnitureSets
         ;
     }
 
-    // Beds are wired into the HOME poi type via ExtendPoiTypesEvent (fires once after the registry phase);
-    // the listener in FantasyFurnitureImpl drains the blocks recorded here.
+    // Beds join the HOME poi type via ExtendPoiTypesEvent; FantasyFurnitureImpl drains this list.
     static final List<Block> HOME_POI_BLOCKS = Collections.synchronizedList(new ArrayList<>());
 
     static void registerHomePoiBlock(Block block, Predicate<BlockState> validBlockState)

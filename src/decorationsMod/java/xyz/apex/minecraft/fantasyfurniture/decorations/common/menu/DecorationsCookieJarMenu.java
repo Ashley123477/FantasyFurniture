@@ -47,7 +47,7 @@ public class DecorationsCookieJarMenu extends SimpleContainerMenu
         return new DecorationsCookieJarMenu(menuType, syncId, inventory, new SimpleContainer(SIZE));
     }
 
-    // Only cookies may be placed (1.20.2 parity).
+    // Only cookies can be placed.
     public static final class CookieSlot extends EnhancedSlot
     {
         public CookieSlot(Container container, int slotIndex, int x, int y)

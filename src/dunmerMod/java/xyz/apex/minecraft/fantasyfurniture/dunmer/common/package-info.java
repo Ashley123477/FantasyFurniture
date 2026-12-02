@@ -1,4 +1,2 @@
-/**
- * Common (both sides) code of the FantasyFurniture Dunmer furniture set.
- */
+/** Common code of the Dunmer furniture set. */
 package xyz.apex.minecraft.fantasyfurniture.dunmer.common;

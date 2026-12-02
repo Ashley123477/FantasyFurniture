@@ -17,8 +17,7 @@ import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.BlockCom
 import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.types.BlockComponentTypes;
 import xyz.apex.minecraft.fantasyfurniture.internal.lib.multiblock.MultiBlockComponent;
 
-// Two-wide web (root plus one extension block). NeoForge 21.1 shears only entities, so the block
-// handles shears itself: the whole web is destroyed and dropped.
+// Two-wide web. Handles shears itself, destroying and dropping the whole web.
 public final class DecorationsSpiderWebWideBlock extends DecorationsSpiderWebBlock
 {
     public DecorationsSpiderWebWideBlock(Properties properties)

@@ -55,8 +55,7 @@ public interface DunmerFurnitureSet
 
     WoodType WOOD_TYPE = FurnitureSets.woodType(REGISTRAR, builder -> builder.copyFrom(WoodType.OAK));
 
-    // Model frame multiblocks: positions are in the model frame (FACING = NORTH, no rotation),
-    // root at the origin (negative offsets allowed).
+    // Model frame multiblocks: positions are in the model frame (FACING = NORTH), root at the origin.
     MultiBlockType MB_2TALL = MultiBlockType.builder().renderAtOriginOnly().modelFrame().withPositions(new BlockPos(0, 0, 0), new BlockPos(0, 1, 0)).build();
     MultiBlockType MB_2WIDE = MultiBlockType.builder().renderAtOriginOnly().modelFrame().withPositions(new BlockPos(0, 0, 0), new BlockPos(-1, 0, 0)).build();
     MultiBlockType MB_2x2 = MultiBlockType.builder().renderAtOriginOnly().modelFrame().withPositions(new BlockPos(0, 0, 0), new BlockPos(-1, 0, 0), new BlockPos(0, 0, 1), new BlockPos(-1, 0, 1)).build();
@@ -88,7 +87,7 @@ public interface DunmerFurnitureSet
     BlockEntry<DunmerBookshelfBlock> BOOKSHELF = FurnitureSets.bookshelf(REGISTRAR, WOOD_TYPE, DunmerBookshelfBlock::new).lang("en_us", "Dunmer Bookshelf").recipe(DunmerFurnitureSet::dunmerFurnitureStationRecipe).register();
     BlockEntry<DunmerChestBlock> CHEST = FurnitureSets.chest(REGISTRAR, WOOD_TYPE, DunmerChestBlock::new).lang("en_us", "Dunmer Chest").recipe(DunmerFurnitureSet::dunmerFurnitureStationRecipe).register();
     BlockEntry<DunmerDresserBlock> DRESSER = FurnitureSets.dresser(REGISTRAR, WOOD_TYPE, DunmerDresserBlock::new).lang("en_us", "Dunmer Dresser").recipe(DunmerFurnitureSet::dunmerFurnitureStationRecipe).register();
-    // Wardrobe renders cutout: transparent shelf edges share planes with the wall panels and must not write depth there.
+    // Cutout so the transparent shelf edges don't write depth.
     BlockEntry<DunmerWardrobeBottomBlock> WARDROBE_BOTTOM = FurnitureSets.wardrobeBottom(REGISTRAR, WOOD_TYPE, DunmerWardrobeBottomBlock::new).lang("en_us", "Dunmer Wardrobe Bottom").recipe(DunmerFurnitureSet::dunmerFurnitureStationRecipe).renderType(() -> RenderType::cutout).register();
     BlockEntry<DunmerWardrobeTopBlock> WARDROBE_TOP = FurnitureSets.wardrobeTop(REGISTRAR, WOOD_TYPE, DunmerWardrobeTopBlock::new).lang("en_us", "Dunmer Wardrobe Top").recipe(DunmerFurnitureSet::dunmerFurnitureStationRecipe).renderType(() -> RenderType::cutout).register();
     BlockEntry<DunmerBedSingleBlock> BED_SINGLE = FurnitureSets.bedSingle(REGISTRAR, WOOD_TYPE, DunmerBedSingleBlock::new, "", FurnitureSets.bedItemDisplay(false)).lang("en_us", "Dunmer Bed Single").recipe(DunmerFurnitureSet::dunmerFurnitureStationRecipe).register();

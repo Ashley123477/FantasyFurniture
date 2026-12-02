@@ -59,11 +59,7 @@ public final class MultiBlockType
         return renderAtOriginOnly;
     }
 
-    /**
-     * {@code true} when the pattern is defined in the model frame, so geometry and blockstate
-     * rotate around the {@code NORTH} (no-rotation) frame; the default uses the local-position
-     * rotation table. See {@link MultiBlockComponent#rotateLocalPosition(MultiBlockType, BlockPos, Direction)}.
-     */
+    /** True when the pattern is defined in the model frame (NORTH, no rotation). */
     public boolean isModelFrame()
     {
         return modelFrame;
@@ -81,8 +77,7 @@ public final class MultiBlockType
 
     public IntegerProperty getProperty()
     {
-        // Max value is the last valid local-position index (size - 1); using size would create an
-        // out-of-range state index for {@link #getLocalPositions()}.
+        // last valid local-position index (size - 1)
         return property(localPositions.size() - 1);
     }
 
@@ -113,11 +108,7 @@ public final class MultiBlockType
             return this;
         }
 
-        /**
-         * Sets the pattern's local positions explicitly, in index order. Unlike the row-based
-         * {@link #with(String...)} form this allows arbitrary (including negative) offsets, needed
-         * when geometry extends behind the pattern root in the model frame.
-         */
+        /** Sets local positions explicitly in index order, allowing negative offsets. */
         public Builder withPositions(BlockPos firstPosition, BlockPos... positions)
         {
             if(this.positions == null)
@@ -134,9 +125,7 @@ public final class MultiBlockType
             return this;
         }
 
-        /**
-         * Marks the pattern as defined in the model frame (see {@link MultiBlockType#isModelFrame()}).
-         */
+        /** Marks the pattern as defined in the model frame. */
         public Builder modelFrame()
         {
             modelFrame = true;

@@ -59,8 +59,7 @@ public final class DecorationsMushroomsBlock extends DecorationsStackedBlock
         var result = DecorationsShapes.shape(this, blockState, pos, shape);
         var offset = blockState.getOffset(level, pos);
 
-        // 1.21.1 getOffset is never null (returns Vec3.ZERO when no offset type),
-        // and Vec3 has no isZero(), so move unconditionally (a zero move is a no-op).
+        // getOffset is never null here, so just move unconditionally.
         return result.move(offset.x, offset.y, offset.z);
     }
 }

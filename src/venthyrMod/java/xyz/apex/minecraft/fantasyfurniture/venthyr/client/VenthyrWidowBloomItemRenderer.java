@@ -13,8 +13,7 @@ import xyz.apex.minecraft.fantasyfurniture.internal.lib.SideOnly;
 import xyz.apex.minecraft.fantasyfurniture.venthyr.common.VenthyrFurnitureSet;
 import xyz.apex.minecraft.fantasyfurniture.venthyr.common.block.entity.VenthyrWidowBloomBlockEntity;
 
-// Item rendering skips the builtin/entity model marker, so the item reuses the
-// block-entity renderer; its model layer bakes lazily after client-extension registration.
+// Reuses the block-entity renderer; its model layer bakes lazily.
 @SideOnly(PhysicalSide.CLIENT)
 public final class VenthyrWidowBloomItemRenderer extends BlockEntityWithoutLevelRenderer
 {

@@ -56,8 +56,7 @@ public final class SeatEntity extends Entity
 
     public Optional<SeatComponent> getSittingBlockComponent()
     {
-        // the block can change under a seat (broken, pushed, replaced) before the seat's next tick removes it;
-        // rider positioning still runs in that window, so never assume the block is still a seat
+        // the block can change under a seat before it ticks, so don't assume it's still a seat
         return getSittingBlockState()
                 .map(BlockState::getBlock)
                 .filter(BlockComponentHolder.class::isInstance)
@@ -75,8 +74,7 @@ public final class SeatEntity extends Entity
 
         if(getPassengers().isEmpty() || !getSittingBlockState().map(SeatEntity::isSittable).orElse(false))
         {
-            // let riders off while this seat still exists, so they use getDismountLocationForPassenger;
-            // a removed vehicle drops its riders at their current (seated, partly in-floor) height
+            // let riders off while the seat exists so getDismountLocationForPassenger is used
             var riders = getPassengers();
             ejectPassengers();
             discard();
@@ -94,11 +92,7 @@ public final class SeatEntity extends Entity
         }
     }
 
-    /**
-     * A player's client places itself when it stops riding. When the server ends the ride (seat broken or removed),
-     * the client only learns that the seat is gone and would leave the player at the seated height, partly inside
-     * the floor, so send it the dismount position the server picked. Call after the seat has been removed.
-     */
+    /** Tells the client where the server dismounted the player. Call after the seat is removed. */
     private static void resyncPlayers(java.util.List<Entity> riders)
     {
         for(var rider : riders)

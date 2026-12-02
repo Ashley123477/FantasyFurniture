@@ -10,8 +10,7 @@ import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.BlockCom
 import xyz.apex.minecraft.fantasyfurniture.common.block.component.FaceAttachingComponent;
 import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.types.BlockComponentTypes;
 
-// A single floor light block, light level 14. The 32px model frame overflows into the block above;
-// smoke and flame particles spawn at the four flame tips, one block above.
+// Single floor light, light level 14. The 32px model overflows into the block above.
 public final class VenthyrFloorLightBlock extends BaseBlockComponentHolder
 {
     public VenthyrFloorLightBlock(Properties properties)
@@ -44,8 +43,7 @@ public final class VenthyrFloorLightBlock extends BaseBlockComponentHolder
         if(blockState.getValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.WATERLOGGED))
             return;
 
-        // Smoke and flame at the four flame tips, one block above the placed block
-        // (x + .3/.7, y + 1.9, z + .3/.7).
+        // Smoke and flame at the four flame tips, one block up (x + .3/.7, y + 1.9, z + .3/.7).
         var x = pos.getX();
         var y = pos.getY() + 1.9D;
         var z = pos.getZ();

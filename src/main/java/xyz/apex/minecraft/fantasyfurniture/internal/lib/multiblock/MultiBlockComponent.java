@@ -155,8 +155,7 @@ public final class MultiBlockComponent extends BaseBlockComponent
     {
         if(multiBlockType.isModelFrame())
         {
-            // Model frame: canonical frame is NORTH (no rotation); local positions rotate by the standard
-            // facing table (NORTH->R0, EAST->R90, SOUTH->R180, WEST->R270), matching VoxelShapeHelper.rotateHorizontal.
+            // Model frame is NORTH (no rotation); other facings rotate like VoxelShapeHelper.rotateHorizontal.
             return localPosition.rotate(switch(facing) {
                 default -> Rotation.NONE;
                 case EAST -> Rotation.CLOCKWISE_90;
@@ -264,7 +263,7 @@ public final class MultiBlockComponent extends BaseBlockComponent
 
         if(!(blockState.getBlock() instanceof BaseFireBlock))
         {
-            // addDestroyBlockEffect emits destroy fx only; the LevelEvent.PARTICLES_DESTROY_BLOCK path would also play a sound.
+            // addDestroyBlockEffect only emits particles; the LevelEvent path would also play a sound.
             // level.levelEvent(LevelEvent.PARTICLES_DESTROY_BLOCK, pos, Block.getId(blockState));
             level.addDestroyBlockEffect(pos, blockState);
         }

@@ -12,7 +12,7 @@ import xyz.apex.minecraft.fantasyfurniture.internal.lib.helper.VoxelShapeHelper;
 import xyz.apex.minecraft.fantasyfurniture.internal.lib.multiblock.MultiBlockComponent;
 import xyz.apex.minecraft.fantasyfurniture.internal.lib.multiblock.MultiBlockType;
 
-/** Original Nordic table footprints, retained alongside the connecting table. */
+/** Original Nordic table footprints, kept next to the connecting table. */
 public class NordicLegacyTableBlock extends BaseBlockComponentHolder {
     public enum Size { SMALL, WIDE, LARGE }
     private static final VoxelShape SMALL = VoxelShapeHelper.combine(

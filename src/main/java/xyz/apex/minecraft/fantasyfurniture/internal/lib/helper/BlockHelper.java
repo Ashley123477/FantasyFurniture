@@ -13,15 +13,7 @@ import java.util.function.UnaryOperator;
 @ApiStatus.NonExtendable
 public interface BlockHelper
 {
-    /**
-     * Fully rebuilds the block's StateDefinition and re-registers its default state.
-     * Uses mixins instead of access transformers: Forge wants an AT line per block that
-     * overrides createBlockStateDefinition, which cannot be added for all modded blocks.
-     * BlockState init runs in the super constructor, so component states are not otherwise initialized.
-     *
-     * @param additionalProperties Registers extra component properties on the state-definition builder.
-     * @param registerDefaultBlockState Remaps the default state before re-registration.
-     */
+    /** Rebuilds the block's StateDefinition and re-registers its default state (needs a mixin, not an AT). */
     static void rebuildStateDefinition(Block block, Consumer<StateDefinition.Builder<Block, BlockState>> additionalProperties, UnaryOperator<BlockState> registerDefaultBlockState)
     {
         var builder = new StateDefinition.Builder<Block, BlockState>(block);
