@@ -24,12 +24,17 @@ import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.BaseBloc
 import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.BlockComponentHolder;
 import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.BlockComponentType;
 
+import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.Objects;
+import java.util.Set;
 import java.util.function.BiFunction;
 
 public final class MultiBlockComponent extends BaseBlockComponent
 {
     public static final BlockComponentType<MultiBlockComponent> COMPONENT_TYPE = BlockComponentType.register(InternalCore.ID, "multi_block", MultiBlockComponent::new);
+
+    private static final ThreadLocal<Set<BlockPos>> DESTROYING = ThreadLocal.withInitial(HashSet::new);
 
     @Nullable private MultiBlockType multiBlockType;
 
@@ -230,24 +235,40 @@ public final class MultiBlockComponent extends BaseBlockComponent
 
     public static void destroy(Level level, BlockPos pos, BlockState blockState, @Nullable LivingEntity destroyer)
     {
+        // onRemove of the other parts ends up back in here and would remove
+        // the block the player is breaking, which then drops nothing
+        var active = DESTROYING.get();
+
+        if(active.contains(pos))
+            return;
+
         BlockComponentHolder.runAsComponent(blockState, COMPONENT_TYPE, component -> {
             var multiBlockType = component.getMultiBlockType();
             var blockType = component.getGameObject();
             var root = rootPosition(multiBlockType, pos, blockState);
+            var parts = new ArrayList<BlockPos>(multiBlockType.size() + 1);
 
             for(var i = 0; i < multiBlockType.size(); i++)
+                parts.add(worldPosition(multiBlockType, root, setIndex(multiBlockType, blockState, i)).immutable());
+
+            parts.add(root.immutable());
+            var added = parts.stream().filter(active::add).toList();
+
+            try
             {
-                var worldPosition = worldPosition(multiBlockType, root, setIndex(multiBlockType, blockState, i));
+                for(var worldPosition : parts)
+                {
+                    if(worldPosition.equals(pos))
+                        continue;
 
-                if(worldPosition.equals(pos))
-                    continue;
-
-                if(level.getBlockState(worldPosition).is(blockType))
-                    destroyBlock(level, worldPosition, false, destroyer);
+                    if(level.getBlockState(worldPosition).is(blockType))
+                        destroyBlock(level, worldPosition, false, destroyer);
+                }
             }
-
-            if(!root.equals(pos) && level.getBlockState(root).is(blockType))
-                destroyBlock(level, root, false, destroyer);
+            finally
+            {
+                added.forEach(active::remove);
+            }
         });
     }
 
