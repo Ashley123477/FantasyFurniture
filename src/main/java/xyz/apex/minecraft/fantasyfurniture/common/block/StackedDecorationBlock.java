@@ -162,17 +162,16 @@ public abstract class StackedDecorationBlock extends BaseBlockComponentHolder
     @Override
     protected List<ItemStack> getDrops(BlockState blockState, LootParams.Builder params)
     {
-        // loot table only drops 1, so set the count here
-        var drops = super.getDrops(blockState, params);
-        var count = blockState.getValue(getStackSizeProperty()) - getMinValue() + 1;
+        return withStackCount(super.getDrops(blockState, params), this, blockState.getValue(getStackSizeProperty()) - getMinValue() + 1);
+    }
 
-        if(count > 1)
+    /** Loot tables only drop 1, so set the count here. */
+    public static List<ItemStack> withStackCount(List<ItemStack> drops, Block block, int count)
+    {
+        for(var drop : drops)
         {
-            for(var drop : drops)
-            {
-                if(isForStack(drop))
-                    drop.setCount(Math.min(drop.getMaxStackSize(), drop.getCount() * count));
-            }
+            if(drop.is(block.asItem()))
+                drop.setCount(Math.min(drop.getMaxStackSize(), drop.getCount() * count));
         }
 
         return drops;
@@ -210,15 +209,6 @@ public abstract class StackedDecorationBlock extends BaseBlockComponentHolder
 
             var defaultColor = defaultBlockState().getValue(DyeColorBlockComponent.DYE_COLOR);
             return DyeColorBlockComponent.dyeFromItemOr(stack, defaultColor) == blockState.getValue(DyeColorBlockComponent.DYE_COLOR);
-        }
-
-        @Override
-        protected List<ItemStack> getDrops(BlockState blockState, LootParams.Builder params)
-        {
-            // loot table doesnt copy the color either
-            var drops = super.getDrops(blockState, params);
-            drops.replaceAll(drop -> isForStack(drop) ? DyeColorBlockComponent.applyToItem(blockState, drop) : drop);
-            return drops;
         }
 
         @Override

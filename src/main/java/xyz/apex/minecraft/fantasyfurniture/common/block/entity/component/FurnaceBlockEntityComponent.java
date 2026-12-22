@@ -182,7 +182,7 @@ public final class FurnaceBlockEntityComponent extends BaseContainerBlockEntityC
         if(fuel.isEmpty())
             return 0;
 
-        var burnDuration = AbstractFurnaceBlockEntity.getFuel().getOrDefault(fuel.getItem(), 0);
+        var burnDuration = fuel.getBurnTime(getRecipeType());
 
         if(burnDuration == 0)
             return 0;
@@ -220,7 +220,11 @@ public final class FurnaceBlockEntityComponent extends BaseContainerBlockEntityC
     protected void onRemoved(Level level, BlockState newBlockState)
     {
         if(level instanceof ServerLevel sLevel)
+        {
             getRecipesToAwardAndPopExperience(sLevel, getGameObject().getBlockPos().getCenter());
+            // called once for every part of the oven
+            recipesUsed.clear();
+        }
     }
 
     @Override
@@ -258,7 +262,7 @@ public final class FurnaceBlockEntityComponent extends BaseContainerBlockEntityC
         else
         {
             var fuel = getFuel();
-            return AbstractFurnaceBlockEntity.isFuel(stack) || stack.is(Items.BUCKET) && !fuel.is(Items.BUCKET);
+            return stack.getBurnTime(getRecipeType()) > 0 || stack.is(Items.BUCKET) && !fuel.is(Items.BUCKET);
         }
     }
 
@@ -316,9 +320,9 @@ public final class FurnaceBlockEntityComponent extends BaseContainerBlockEntityC
     {
         super.deserializeFrom(tag, fromNetwork, registries);
 
-        litTime = tag.getShort("BurnTime");
-        cookingProgress = tag.getShort("CookTime");
-        cookingTotalTime = tag.getShort("CookTimeTotal");
+        litTime = tag.getInt("BurnTime");
+        cookingProgress = tag.getInt("CookTime");
+        cookingTotalTime = tag.getInt("CookTimeTotal");
         litDuration = getBurnDuration(getFuel());
         // saved input already owns this progress, don't restart it
         lastInput = getInput().copy();
@@ -333,9 +337,9 @@ public final class FurnaceBlockEntityComponent extends BaseContainerBlockEntityC
     {
         super.serializeInto(tag, forNetwork, registries);
 
-        tag.putShort("BurnTime", (short) litTime);
-        tag.putShort("CookTime", (short) cookingProgress);
-        tag.putShort("CookTimeTotal", (short) cookingTotalTime);
+        tag.putInt("BurnTime", litTime);
+        tag.putInt("CookTime", cookingProgress);
+        tag.putInt("CookTimeTotal", cookingTotalTime);
 
         var recipesUsedTag = new CompoundTag();
         recipesUsed.forEach((recipeId, count) -> recipesUsedTag.putInt(recipeId.toString(), count));
@@ -396,14 +400,11 @@ public final class FurnaceBlockEntityComponent extends BaseContainerBlockEntityC
 
                     if(hasFuel)
                     {
-                        var item = fuel.getItem();
+                        var remainder = fuel.getCraftingRemainingItem();
                         fuel.shrink(1);
 
                         if(fuel.isEmpty())
-                        {
-                            var item2 = item.getCraftingRemainingItem();
-                            furnace.setItem(SLOT_FUEL, item2 == null ? ItemStack.EMPTY : new ItemStack(item2));
-                        }
+                            furnace.setItem(SLOT_FUEL, remainder);
                     }
                 }
             }

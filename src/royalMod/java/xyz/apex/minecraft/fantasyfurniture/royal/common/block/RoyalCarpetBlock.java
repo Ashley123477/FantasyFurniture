@@ -1,11 +1,11 @@
 package xyz.apex.minecraft.fantasyfurniture.royal.common.block;
 
+import java.util.List;
+import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.component.DyedItemColor;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
@@ -82,15 +82,24 @@ public final class RoyalCarpetBlock extends CarpetBlock
     }
 
     @Override
+    protected List<ItemStack> getDrops(BlockState blockState, LootParams.Builder params)
+    {
+        var drops = super.getDrops(blockState, params);
+
+        for(var drop : drops)
+        {
+            if(drop.is(asItem()))
+                DyeColorBlockComponent.applyToItem(blockState, drop);
+        }
+
+        return drops;
+    }
+
+    @Override
     public ItemStack getCloneItemStack(net.minecraft.world.level.LevelReader level, BlockPos pos, BlockState blockState)
     {
         var stack = super.getCloneItemStack(level, pos, blockState);
 
-        if(DyeColorBlockComponent.hasDyeColor(blockState))
-        {
-            stack.set(DataComponents.DYED_COLOR, new DyedItemColor(blockState.getValue(DyeColorBlockComponent.DYE_COLOR).getId(), false));
-        }
-
-        return stack;
+        return DyeColorBlockComponent.applyToItem(blockState, stack);
     }
 }

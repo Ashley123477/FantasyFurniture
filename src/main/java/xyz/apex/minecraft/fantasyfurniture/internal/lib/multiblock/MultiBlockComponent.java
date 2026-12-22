@@ -14,7 +14,9 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.gameevent.GameEvent;
+import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import org.apache.commons.lang3.Validate;
 import org.jetbrains.annotations.Nullable;
@@ -182,6 +184,12 @@ public final class MultiBlockComponent extends BaseBlockComponent
         });
     }
 
+    // each part is waterlogged on its own
+    public static BlockState withWaterAt(BlockGetter level, BlockPos pos, BlockState blockState)
+    {
+        return blockState.trySetValue(BlockStateProperties.WATERLOGGED, level.getFluidState(pos).is(Fluids.WATER));
+    }
+
     @UnknownNullability("Nullable when 'mapper' returns null")
     public static <T> T asRoot(BlockGetter level, MultiBlockType multiBlockType, BlockPos worldPosition, BlockState blockState, BiFunction<BlockPos, BlockState, T> mapper)
     {
@@ -208,11 +216,13 @@ public final class MultiBlockComponent extends BaseBlockComponent
 
             for(var i = 0; i < multiBlockType.size(); i++)
             {
-                var newBlockState = setIndex(multiBlockType, blockState, i);
-                var worldPosition = worldPosition(multiBlockType, pos, newBlockState);
+                var partState = setIndex(multiBlockType, blockState, i);
+                var worldPosition = worldPosition(multiBlockType, pos, partState);
 
                 if(worldPosition.equals(pos))
                     continue;
+
+                var newBlockState = withWaterAt(level, worldPosition, partState);
 
                 if(!level.getBlockState(worldPosition).is(blockType))
                     level.destroyBlock(worldPosition, true, placer);

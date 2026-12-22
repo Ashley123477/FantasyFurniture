@@ -1,12 +1,10 @@
 package xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.entity.types;
 
 import net.minecraft.advancements.CriteriaTriggers;
-import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.nbt.Tag;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
@@ -31,7 +29,7 @@ public final class LootTableBlockEntityComponent extends BaseBlockEntityComponen
     private static final String NBT_LOOT_TABLE_SEED = RandomizableContainerBlockEntity.LOOT_TABLE_SEED_TAG;
 
     @Nullable private ResourceLocation lootTableId = null;
-    private long lootTableSeed = -1L;
+    private long lootTableSeed = 0L;
 
     private LootTableBlockEntityComponent(BlockEntityComponentHolder componentHolder)
     {
@@ -46,13 +44,13 @@ public final class LootTableBlockEntityComponent extends BaseBlockEntityComponen
 
     public void setLootTable(ResourceLocation lootTableId)
     {
-        setLootTable(lootTableId, -1L);
+        setLootTable(lootTableId, 0L);
     }
 
     public void clearLootTable()
     {
         lootTableId = null;
-        lootTableSeed = -1L;
+        lootTableSeed = 0L;
     }
 
     public void unpackLootTable(@Nullable Player player)
@@ -66,7 +64,7 @@ public final class LootTableBlockEntityComponent extends BaseBlockEntityComponen
             return;
 
         var lootTableKey = ResourceKey.create(Registries.LOOT_TABLE, lootTableId);
-        var lootTable = level.registryAccess().lookupOrThrow(Registries.LOOT_TABLE).get(lootTableKey).map(Holder::value).orElse(LootTable.EMPTY);
+        var lootTable = level.getServer().reloadableRegistries().getLootTable(lootTableKey);
 
         if(player instanceof ServerPlayer sPlayer)
             CriteriaTriggers.GENERATE_LOOT.trigger(sPlayer, lootTableKey);
@@ -98,7 +96,7 @@ public final class LootTableBlockEntityComponent extends BaseBlockEntityComponen
 
         tag.putString(NBT_LOOT_TABLE, lootTableId.toString());
 
-        if(lootTableSeed != -1)
+        if(lootTableSeed != 0L)
             tag.putLong(NBT_LOOT_TABLE_SEED, lootTableSeed);
     }
 
@@ -110,7 +108,7 @@ public final class LootTableBlockEntityComponent extends BaseBlockEntityComponen
         if(tag.contains(NBT_LOOT_TABLE, Tag.TAG_STRING))
         {
             lootTableId = ResourceLocation.parse(tag.getString(NBT_LOOT_TABLE));
-            lootTableSeed = tag.contains(NBT_LOOT_TABLE_SEED, Tag.TAG_ANY_NUMERIC) ? tag.getLong(NBT_LOOT_TABLE_SEED) : -1L;
+            lootTableSeed = tag.contains(NBT_LOOT_TABLE_SEED, Tag.TAG_ANY_NUMERIC) ? tag.getLong(NBT_LOOT_TABLE_SEED) : 0L;
         }
     }
 

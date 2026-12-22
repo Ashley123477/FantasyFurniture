@@ -1,5 +1,6 @@
 package xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block;
 
+import net.minecraft.world.level.storage.loot.LootParams;
 import com.google.common.collect.HashMultimap;
 import com.google.common.collect.ImmutableMap;
 import com.google.common.collect.Maps;
@@ -200,6 +201,21 @@ public non-sealed class BaseBlockComponentHolder extends BaseEntityBlock impleme
 
         getComponents().forEach(component -> component.playerDestroy(level, player, pos, blockState, blockEntity, tool));
         super.playerDestroy(level, player, pos, blockState, blockEntity, tool);
+    }
+
+    @Override
+    protected List<ItemStack> getDrops(BlockState blockState, LootParams.Builder params)
+    {
+        var drops = super.getDrops(blockState, params);
+
+        // loot tables dont copy the dye color
+        for(var drop : drops)
+        {
+            if(drop.is(asItem()))
+                DyeColorBlockComponent.applyToItem(blockState, drop);
+        }
+
+        return drops;
     }
 
     @Override

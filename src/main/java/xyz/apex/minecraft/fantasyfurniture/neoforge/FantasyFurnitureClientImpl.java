@@ -15,5 +15,10 @@ public final class FantasyFurnitureClientImpl implements FantasyFurnitureClient
                     event.registerSpriteSet(xyz.apex.minecraft.fantasyfurniture.common.FantasyFurniture.SMALL_NECROLORD_FLAME.value(), net.minecraft.client.particle.FlameParticle.SmallFlameProvider::new);
                     event.registerSpriteSet(xyz.apex.minecraft.fantasyfurniture.common.FantasyFurniture.SMALL_SOUL_FLAME.value(), net.minecraft.client.particle.FlameParticle.SmallFlameProvider::new);
                 });
+
+        // stops the game logging a warning for every furniture station recipe
+        xyz.apex.minecraft.fantasyfurniture.internal.neoforge.core.ModEvents.get(xyz.apex.minecraft.fantasyfurniture.common.FantasyFurniture.ID)
+                .addListener(net.neoforged.neoforge.client.event.RegisterRecipeBookCategoriesEvent.class, event ->
+                        event.registerRecipeCategoryFinder(xyz.apex.minecraft.fantasyfurniture.common.FantasyFurniture.FURNITURE_STATION_RECIPE, recipe -> net.minecraft.client.RecipeBookCategories.UNKNOWN));
     }
 }

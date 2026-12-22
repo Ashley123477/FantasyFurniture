@@ -184,10 +184,10 @@ public final class DyeColorBlockComponent extends BaseBlockComponent
         return dyeFromItem(stack).orElse(defaultValue);
     }
 
-    /** Stores the state's dye color on the stack. */
+    /** Stores the state's dye color on the stack. Default color is left off so it stacks with crafted ones. */
     public static ItemStack applyToItem(BlockState blockState, ItemStack stack)
     {
-        if(!hasDyeColor(blockState))
+        if(!hasDyeColor(blockState) || blockState.getValue(DYE_COLOR) == blockState.getBlock().defaultBlockState().getValue(DYE_COLOR))
             return stack;
 
         stack.set(DataComponents.DYED_COLOR, new DyedItemColor(blockState.getValue(DYE_COLOR).getId(), false));

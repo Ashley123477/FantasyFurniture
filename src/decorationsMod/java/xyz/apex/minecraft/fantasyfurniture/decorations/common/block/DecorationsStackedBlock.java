@@ -1,5 +1,9 @@
 package xyz.apex.minecraft.fantasyfurniture.decorations.common.block;
 
+import net.minecraft.world.item.DyeColor;
+import java.util.List;
+import net.minecraft.world.level.storage.loot.LootParams;
+import xyz.apex.minecraft.fantasyfurniture.common.block.StackedDecorationBlock;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
@@ -171,6 +175,12 @@ public abstract class DecorationsStackedBlock extends BaseBlockComponentHolder
         return InteractionResult.sidedSuccess(level.isClientSide);
     }
 
+    @Override
+    protected List<ItemStack> getDrops(BlockState blockState, LootParams.Builder params)
+    {
+        return StackedDecorationBlock.withStackCount(super.getDrops(blockState, params), this, blockState.getValue(getStackSizeProperty()) - getMinValue() + 1);
+    }
+
     private void spawnItemRightAbove(Level level, BlockPos pos, ItemStack stack)
     {
         if(stack.isEmpty())
@@ -193,6 +203,16 @@ public abstract class DecorationsStackedBlock extends BaseBlockComponentHolder
         {
             super.registerComponents(registrar);
             registrar.register(DyeColorBlockComponent.COMPONENT_TYPE);
+        }
+
+        @Override
+        public boolean canBeReplaced(BlockState blockState, BlockPlaceContext context)
+        {
+            // dont mix colors in one stack
+            if(blockState.is(this) && DyeColorBlockComponent.dyeFromItemOr(context.getItemInHand(), DyeColor.WHITE) != blockState.getValue(DyeColorBlockComponent.DYE_COLOR))
+                return false;
+
+            return super.canBeReplaced(blockState, context);
         }
 
         @Override

@@ -1,5 +1,7 @@
 package xyz.apex.minecraft.fantasyfurniture.bone.common;
 
+import xyz.apex.minecraft.fantasyfurniture.internal.lib.resgen.model.ModelBuilder;
+import net.minecraft.world.item.ItemDisplayContext;
 import xyz.apex.minecraft.fantasyfurniture.bone.common.block.*;
 import xyz.apex.minecraft.fantasyfurniture.internal.lib.resgen.state.PropertyDispatch;
 import net.minecraft.data.models.model.ModelLocationUtils;
@@ -21,6 +23,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.CarpetBlock;
 import net.minecraft.world.level.block.state.properties.DoorHingeSide;
 import net.minecraft.world.level.block.state.properties.WoodType;
+import net.minecraft.world.level.material.MapColor;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.jetbrains.annotations.ApiStatus;
@@ -228,14 +231,14 @@ public interface BoneFurnitureSet
             .defaultItem().lang("en_us", "Wither Bone Pile").recipe(BoneFurnitureSet::boneFurnitureStationRecipe).register();
 
     BlockEntry<BoneSkullBlossomsBlock> SKELETON_SKULL_BLOSSOMS = REGISTRAR.object("skeleton_skull_blossoms").block(BoneSkullBlossomsBlock::new)
-            .copyInitialPropertiesFrom(() -> Blocks.STONE).strength(2.5F).noOcclusion()
+            .initialProperties(() -> Block.Properties.of().mapColor(MapColor.STONE)).strength(2.5F).noOcclusion()
             .blockState((lookup, entry) -> MultiVariantBuilder.builder(entry.value(), Variant.variant().model(ModelLocationUtils.getModelLocation(entry.value()))).with(FurnitureSets.facingProperties()))
-            .item().model((provider, lookup, entry) -> provider.entity(entry.value()).transform(net.minecraft.world.item.ItemDisplayContext.GUI).rotation(30F, -135F, 0F).scale(.5F).end())
+            .item().model((provider, lookup, entry) -> skullBlossomsItemModel(provider.entity(entry.value())))
             .build().lang("en_us", "Skull Blossoms").recipe(BoneFurnitureSet::boneFurnitureStationRecipe).register();
     BlockEntry<BoneSkullBlossomsBlock> WITHER_SKULL_BLOSSOMS = REGISTRAR.object("wither_skull_blossoms").block(BoneSkullBlossomsBlock::new)
-            .copyInitialPropertiesFrom(() -> Blocks.STONE).strength(2.5F).noOcclusion()
+            .initialProperties(() -> Block.Properties.of().mapColor(MapColor.STONE)).strength(2.5F).noOcclusion()
             .blockState((lookup, entry) -> MultiVariantBuilder.builder(entry.value(), Variant.variant().model(ModelLocationUtils.getModelLocation(entry.value()))).with(FurnitureSets.facingProperties()))
-            .item().model((provider, lookup, entry) -> provider.entity(entry.value()).transform(net.minecraft.world.item.ItemDisplayContext.GUI).rotation(30F, -135F, 0F).scale(.5F).end())
+            .item().model((provider, lookup, entry) -> skullBlossomsItemModel(provider.entity(entry.value())))
             .build().lang("en_us", "Wither Skull Blossoms").recipe(BoneFurnitureSet::boneFurnitureStationRecipe).register();
     BlockEntityEntry<xyz.apex.minecraft.fantasyfurniture.bone.common.block.entity.BoneSkullBlossomsBlockEntity> SKULL_BLOSSOMS_BLOCK_ENTITY = REGISTRAR.object("skull_blossoms").blockEntity(xyz.apex.minecraft.fantasyfurniture.bone.common.block.entity.BoneSkullBlossomsBlockEntity::new).validBlocks(SKELETON_SKULL_BLOSSOMS, WITHER_SKULL_BLOSSOMS).register();
 
@@ -265,6 +268,18 @@ public interface BoneFurnitureSet
         );
 
         ProviderTypes.registerDefaultMcMetaGenerator(ID, Component.translatable(descriptionKey));
+    }
+
+    // model is about 1.4 blocks tall
+    private static ModelBuilder skullBlossomsItemModel(ModelBuilder model)
+    {
+        model.transform(ItemDisplayContext.THIRD_PERSON_LEFT_HAND).rotation(75F, 45F, 0F).translation(0F, 2.5F, 0F).scale(.375F).end();
+        model.transform(ItemDisplayContext.THIRD_PERSON_RIGHT_HAND).rotation(75F, 45F, 0F).translation(0F, 2.5F, 0F).scale(.375F).end();
+        model.transform(ItemDisplayContext.FIRST_PERSON_LEFT_HAND).rotation(0F, 225F, 0F).translation(0F, -3F, 0F).scale(.4F).end();
+        model.transform(ItemDisplayContext.FIRST_PERSON_RIGHT_HAND).rotation(0F, 45F, 0F).translation(0F, -3F, 0F).scale(.4F).end();
+        model.transform(ItemDisplayContext.GROUND).translation(0F, 3F, 0F).scale(.25F).end();
+        model.transform(ItemDisplayContext.FIXED).rotation(0F, 180F, 0F).translation(0F, -1.5F, 0F).scale(.5F).end();
+        return model.transform(ItemDisplayContext.GUI).rotation(30F, -135F, 0F).translation(0F, -1.5F, 0F).scale(.55F).end();
     }
 
     private static <B extends Block> void boneFurnitureStationRecipe(RecipeProvider provider, ProviderLookup lookup, BlockEntry<B> entry)

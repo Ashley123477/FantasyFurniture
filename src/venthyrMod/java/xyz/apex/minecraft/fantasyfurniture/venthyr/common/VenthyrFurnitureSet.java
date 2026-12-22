@@ -20,6 +20,7 @@ import net.minecraft.world.level.block.CarpetBlock;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.level.block.state.properties.WoodType;
+import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -237,10 +238,9 @@ public interface VenthyrFurnitureSet
     BlockEntry<VenthyrPlatterBlock> PLATTER = REGISTRAR
             .object("platter")
             .block(VenthyrPlatterBlock::new)
-            .copyInitialPropertiesFrom(() -> Blocks.IRON_BLOCK)
+            .initialProperties(() -> Block.Properties.of().mapColor(MapColor.METAL))
             .strength(2.5F)
             .sound(SoundType.METAL)
-            .requiresCorrectToolForDrops()
             .blockState((lookup, entry) -> VenthyrFurnitureSet.stackedBlockState(entry.value(), VenthyrPlatterBlock.PLATTER, count -> Variant.variant().model(ModelLocationUtils.getModelLocation(entry.value()).withSuffix("_" + count))))
             .defaultItem()
             .lang("en_us", "Venthyr Platter")

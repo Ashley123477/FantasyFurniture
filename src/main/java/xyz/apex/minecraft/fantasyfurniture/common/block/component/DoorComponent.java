@@ -83,7 +83,7 @@ public final class DoorComponent extends BaseBlockComponent
     {
         var powered = isPowered(level, pos, blockState);
 
-        if(!getGameObject().defaultBlockState().is(block) || powered != blockState.getValue(POWERED))
+        if(!getGameObject().defaultBlockState().is(block) && powered != blockState.getValue(POWERED))
         {
             if(powered != blockState.getValue(OPEN))
             {
@@ -135,7 +135,7 @@ public final class DoorComponent extends BaseBlockComponent
         if(!rootBlockState.is(getGameObject()))
             return Blocks.AIR.defaultBlockState();
 
-        return MultiBlockComponent.setIndex(multiBlockType, rootBlockState, index);
+        return MultiBlockComponent.withWaterAt(level, currentPos, MultiBlockComponent.setIndex(multiBlockType, rootBlockState, index));
     }
 
     // TODO: Move to override in InternalCore
@@ -227,7 +227,7 @@ public final class DoorComponent extends BaseBlockComponent
         return false;
     }
 
-    private void setBlockState(LevelWriter level, BlockPos pos, BlockState blockState, UnaryOperator<BlockState> modifier, int flags)
+    private void setBlockState(Level level, BlockPos pos, BlockState blockState, UnaryOperator<BlockState> modifier, int flags)
     {
         var multiBlockComponent = getComponent(BlockComponentTypes.MULTI_BLOCK);
 
@@ -242,7 +242,7 @@ public final class DoorComponent extends BaseBlockComponent
             {
                 var newBlockState = MultiBlockComponent.setIndex(multiBlockType, blockState, i);
                 var worldPosition = MultiBlockComponent.worldPosition(multiBlockType, rootPos, newBlockState);
-                level.setBlock(worldPosition, modifier.apply(newBlockState), flags);
+                level.setBlock(worldPosition, MultiBlockComponent.withWaterAt(level, worldPosition, modifier.apply(newBlockState)), flags);
             }
         }
     }

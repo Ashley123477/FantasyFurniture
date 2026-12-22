@@ -16,6 +16,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import org.apache.commons.lang3.Validate;
 import org.jetbrains.annotations.MustBeInvokedByOverriders;
 import org.jetbrains.annotations.Nullable;
+import xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.entity.types.LootTableBlockEntityComponent;
 import xyz.apex.minecraft.fantasyfurniture.internal.lib.container.EmptyContainer;
 
 import java.util.Iterator;
@@ -80,12 +81,10 @@ public class BaseContainerBlockEntityComponent<T extends BaseContainerBlockEntit
         var blockState = blockEntity.getBlockState();
 
         if(blockState.is(newBlockState.getBlock()))
-        {
-            onRemoved(level, newBlockState);
             return;
-        }
 
         var pos = blockEntity.getBlockPos();
+        LootTableBlockEntityComponent.unpackLootTable(blockEntity, null);
         Containers.dropContents(level, pos, this);
         level.updateNeighbourForOutputSignal(pos, blockState.getBlock());
 

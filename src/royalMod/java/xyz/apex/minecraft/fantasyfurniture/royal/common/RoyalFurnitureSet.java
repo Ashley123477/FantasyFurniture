@@ -18,6 +18,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.level.block.state.properties.WoodType;
+import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -204,10 +205,9 @@ public interface RoyalFurnitureSet
     BlockEntry<RoyalPlatterBlock> PLATTER = REGISTRAR
             .object("platter")
             .block(RoyalPlatterBlock::new)
-            .copyInitialPropertiesFrom(() -> Blocks.IRON_BLOCK)
+            .initialProperties(() -> Block.Properties.of().mapColor(MapColor.METAL))
             .strength(2.5F)
             .sound(SoundType.METAL)
-            .requiresCorrectToolForDrops()
             .blockState((lookup, entry) -> RoyalFurnitureSet.stackedBlockState(entry.value(), RoyalPlatterBlock.PLATTER, count -> Variant.variant().model(ModelLocationUtils.getModelLocation(entry.value()).withSuffix("_" + count))))
             .defaultItem()
             .recipe(RoyalFurnitureSet::royalFurnitureStationRecipe)

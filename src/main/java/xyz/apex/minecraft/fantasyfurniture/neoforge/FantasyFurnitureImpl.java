@@ -64,7 +64,7 @@ public final class FantasyFurnitureImpl implements FantasyFurniture
 
                 if(stack.isEmpty())
                     return true;
-                else if(!ItemStack.isSameItem(stack, result))
+                else if(!ItemStack.isSameItemSameComponents(stack, result))
                     return false;
                 else if(stack.getCount() + result.getCount() <= amount && stack.getCount() + result.getCount() <= stack.getMaxStackSize())
                     return true;
@@ -87,7 +87,7 @@ public final class FantasyFurnitureImpl implements FantasyFurniture
 
             if(current.isEmpty())
                 items.set(AbstractFurnaceBlockEntity.SLOT_RESULT, result.copy());
-            else if(current.is(result.getItem()))
+            else if(ItemStack.isSameItemSameComponents(current, result))
                 current.grow(result.getCount());
 
             if(inputStack.is(Blocks.WET_SPONGE.asItem()) && !items.get(AbstractFurnaceBlockEntity.SLOT_FUEL).isEmpty() && items.get(AbstractFurnaceBlockEntity.SLOT_FUEL).is(Items.BUCKET))

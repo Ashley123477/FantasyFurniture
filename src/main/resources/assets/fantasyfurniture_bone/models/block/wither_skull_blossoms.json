@@ -1,1 +1,6 @@
-{"parent": "builtin/entity"}
+{
+  "parent": "builtin/entity",
+  "textures": {
+    "particle": "fantasyfurniture_bone:block/wither/particle"
+  }
+}

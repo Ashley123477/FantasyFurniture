@@ -1029,7 +1029,7 @@ public interface FurnitureSets
                         )
                         .with(facingProperties())
                 )
-                .tag(BlockTags.MINEABLE_WITH_AXE)
+                .tag(BlockTags.MINEABLE_WITH_AXE, BlockTags.MINEABLE_WITH_PICKAXE)
                 .defaultItem()
         ;
     }

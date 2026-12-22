@@ -250,10 +250,10 @@ public final class TableComponent extends BaseBlockComponent
 
         list.forEach(tablePos -> {
             var state = level.getBlockState(tablePos);
-            var rotated = state.getValue(ROTATED);
+            var splitState = state.setValue(NORTH, false).setValue(EAST, false).setValue(SOUTH, false).setValue(WEST, false);
 
             level.setBlock(tablePos, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
-            level.setBlock(tablePos, state.getBlock().defaultBlockState().setValue(ROTATED, rotated), Block.UPDATE_ALL);
+            level.setBlock(tablePos, splitState, Block.UPDATE_ALL);
         });
     }
 

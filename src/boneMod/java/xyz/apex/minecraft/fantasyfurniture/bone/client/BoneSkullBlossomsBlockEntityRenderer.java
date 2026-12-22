@@ -39,7 +39,7 @@ public final class BoneSkullBlossomsBlockEntityRenderer implements BlockEntityRe
 		}
 		else
 		{
-			pose.translate(.5D, .5D, .5D);
+			pose.translate(.5D, 1.5D, .5D);
 			pose.mulPose(Axis.ZP.rotationDegrees(180F));
 		}
 

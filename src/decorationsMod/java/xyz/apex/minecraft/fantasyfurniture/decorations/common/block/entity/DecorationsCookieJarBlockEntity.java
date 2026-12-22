@@ -48,14 +48,27 @@ public final class DecorationsCookieJarBlockEntity extends BaseBlockEntityCompon
     {
     }
 
+    @Override
+    public void setChanged()
+    {
+        super.setChanged();
+        updateFillState();
+    }
+
     private void updateFillState()
     {
-        if(level == null)
+        if(level == null || level.isClientSide)
             return;
 
         var oldBlockState = getBlockState();
+
+        // dont put the jar back while its being broken
+        if(!level.getBlockState(worldPosition).is(oldBlockState.getBlock()))
+            return;
+
         var maxItems = 0;
         var filledItems = 0;
+        var stacks = 0F;
 
         for(var i = 0; i < getContainerSize(); i++)
         {
@@ -67,11 +80,13 @@ public final class DecorationsCookieJarBlockEntity extends BaseBlockEntityCompon
             {
                 maxItems += stack.getMaxStackSize();
                 filledItems += stack.getCount();
+                stacks += stack.getCount() / (float) stack.getMaxStackSize();
             }
         }
 
         var fillPercent = filledItems * 100 / maxItems;
-        var fillStage = fillPercent < 33 ? DecorationsCookieJarBlock.FillStage.EMPTY
+        // show some cookies once theres a full stack in there
+        var fillStage = fillPercent < 33 && stacks < 1F ? DecorationsCookieJarBlock.FillStage.EMPTY
                 : fillPercent < 66 ? DecorationsCookieJarBlock.FillStage.HALF
                 : DecorationsCookieJarBlock.FillStage.FULL;
 

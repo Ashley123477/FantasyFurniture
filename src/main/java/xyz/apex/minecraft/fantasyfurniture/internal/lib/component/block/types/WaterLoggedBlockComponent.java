@@ -1,6 +1,9 @@
 package xyz.apex.minecraft.fantasyfurniture.internal.lib.component.block.types;
 
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.world.item.context.BlockPlaceContext;
+import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SimpleWaterloggedBlock;
 import net.minecraft.world.level.block.state.BlockState;
@@ -40,6 +43,16 @@ public final class WaterLoggedBlockComponent extends BaseBlockComponent implemen
     {
         var fluidState = context.getLevel().getFluidState(context.getClickedPos());
         return placementBlockState.setValue(BlockStateProperties.WATERLOGGED, fluidState.is(Fluids.WATER));
+    }
+
+    @Override
+    public BlockState updateShape(BlockState blockState, Direction direction, BlockState neighborBlockState, LevelAccessor level, BlockPos currentPos, BlockPos neighborPos)
+    {
+        // can be air already if another component removed the block
+        if(blockState.getOptionalValue(BlockStateProperties.WATERLOGGED).orElse(false))
+            level.scheduleTick(currentPos, Fluids.WATER, Fluids.WATER.getTickDelay(level));
+
+        return blockState;
     }
 
     @Nullable

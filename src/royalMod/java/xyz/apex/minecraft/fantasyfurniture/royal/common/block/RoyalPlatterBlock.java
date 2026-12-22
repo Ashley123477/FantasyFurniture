@@ -1,5 +1,8 @@
 package xyz.apex.minecraft.fantasyfurniture.royal.common.block;
 
+import java.util.List;
+import net.minecraft.world.level.storage.loot.LootParams;
+import xyz.apex.minecraft.fantasyfurniture.common.block.StackedDecorationBlock;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
@@ -139,6 +142,12 @@ public final class RoyalPlatterBlock extends BaseBlockComponentHolder
         spawnItemRightAbove(level, pos, popped);
 
         return InteractionResult.sidedSuccess(level.isClientSide);
+    }
+
+    @Override
+    protected List<ItemStack> getDrops(BlockState blockState, LootParams.Builder params)
+    {
+        return StackedDecorationBlock.withStackCount(super.getDrops(blockState, params), this, blockState.getValue(PLATTER) + 1);
     }
 
     private void spawnItemRightAbove(Level level, BlockPos pos, ItemStack stack)
